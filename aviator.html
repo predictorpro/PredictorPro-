@@ -1,431 +1,157 @@
 <!DOCTYPE html>
-<html lang="es-PE" class="dark">
+<html lang="es-PE" dir="ltr" class="dark">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title id="docTitle">PredictorPro – Aviador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
 
   <style>
-    /* ===== Фон страницы (паттерн), поверх — liquid glass (как Apple of Fortune) ===== */
-    body.diamond-bg{ background: none !important; position: relative; }
-    body.diamond-bg::before{
-      content:""; position: fixed; inset:0; z-index:-1; pointer-events:none;
-      background-color:#fff;
+    :root {
+      color-scheme: dark;
+      --pp-header-h: 72px;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Единый фирменный фон */
+    body.diamond-bg {
+      background-color: #030706;
       background-image:
-        linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 65%),
-        repeating-linear-gradient(45deg, rgba(22,163,74,.12) 0 12px, rgba(22,163,74,0) 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,.12) 0 12px, rgba(22,163,74,0) 12px 24px),
-        linear-gradient(to bottom, #ecfdf5, #d1fae5);
-      background-size:auto,40px 40px,40px 40px,auto;
-      background-position: top left, center, center, center;
-    }
-    .dark body.diamond-bg::before{
-      background-color:#000;
-      background-image:
-        linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0) 65%),
-        repeating-linear-gradient(45deg, rgba(22,163,74,.2) 0 12px, rgba(22,163,74,0) 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,.2) 0 12px, rgba(22,163,74,0) 12px 24px),
-        linear-gradient(to bottom, #052e16, #065f46);
-      background-size:auto,40px 40px,40px 40px,auto;
-      background-position: top left, center, center, center;
+        radial-gradient(circle at 50% 10%, rgba(16, 185, 129, 0.20) 0%, rgba(5, 46, 22, 0.08) 38%, rgba(0, 0, 0, 0) 68%),
+        linear-gradient(to bottom, rgba(3, 7, 6, 0.92) 0%, rgba(3, 7, 6, 0.74) 45%, rgba(4, 30, 19, 0.58) 100%),
+        repeating-linear-gradient(45deg, rgba(34, 197, 94, 0.11) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(34, 197, 94, 0.11) 0 1px, transparent 1px 28px),
+        linear-gradient(to bottom, #020504, #052e16 70%, #064e3b 100%);
+      background-size: auto, auto, 40px 40px, 40px 40px, auto;
+      background-attachment: fixed;
     }
 
-    /* ======= Apple Liquid Glass — базовые утилиты ======= */
-    .lgx-blur{ backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .lgx-sheen{ position:relative; overflow:hidden; }
-    .lgx-sheen::before{
-      content:""; position:absolute; left:-30%; top:-40%; width:160%; height:160%;
-      background: radial-gradient(140px 180px at 25% 30%, rgba(255,255,255,.35), transparent 60%);
-      filter: blur(12px); pointer-events: none; mix-blend-mode: screen;
-    }
-    @media (max-width: 640px){
-      .lgx-sheen::before{
-        left:-35%; top:-45%; width:170%; height:170%;
-        background: radial-gradient(120px 150px at 28% 28%, rgba(255,255,255,.32), transparent 62%);
-      }
-    }
-    .lgx-card{
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.08));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow:
-        0 10px 30px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.22),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-    }
-    .dark .lgx-card{
-      background: linear-gradient(135deg, rgba(0,0,0,.38), rgba(0,0,0,.2));
-      border-color: rgba(34,197,94,.55);
-    }
-    .lgx-chip{
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.08));
-      border: 1px solid rgba(34,197,94,.5);
-      box-shadow:
-        0 8px 24px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.25),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-    }
-    .dark .lgx-chip{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.55);
+    html[dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
     }
 
-    .lgx-btn{
-      border-radius: 1rem; font-weight: 600;
-      background: linear-gradient(135deg, rgba(34,197,94,.28), rgba(34,197,94,.12));
-      border: 1px solid rgba(34,197,94,.55);
-      box-shadow:
-        0 10px 28px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.25),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-      touch-action: manipulation;
-      transform: translate3d(0,0,0);
-    }
-    .lgx-btn:hover{ transform: translate3d(0,-1px,0); border-color: rgba(34,197,94,.7); }
-    .lgx-btn:active{ transform: translate3d(0,0,0); }
-    .lgx-btn.solid{ background: linear-gradient(135deg, rgba(16,185,129,.40), rgba(16,185,129,.18)); }
-
-    .lgx-nav{
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      border-bottom: 1px solid rgba(34,197,94,.4);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18);
-    }
-    .dark .lgx-nav{
-      background: linear-gradient(135deg, rgba(0,0,0,.5), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.5);
+    /* Стеклянные поверхности */
+    .glass-bar {
+      background: rgba(5, 11, 9, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.18);
     }
 
-    .nav-badge{
-      border-radius: 9999px;
-      padding: .45rem .65rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      border: 1px solid rgba(34,197,94,.40);
-      box-shadow:
-        0 8px 22px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.22);
-      transition: transform .18s ease;
-      transform: translate3d(0,0,0);
-    }
-    .dark .nav-badge{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.5);
-    }
-    .nav-badge:hover{ transform: translate3d(0,-1px,0); }
-
-    .online-pill{
-      border: 0 !important;
-      padding: .30rem .55rem !important;
-      gap: .45rem !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)) !important;
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.22),
-        inset 0 -1px 0 rgba(255,255,255,.10) !important;
+    .glass-card {
       position: relative;
-      overflow: hidden;
-      height: 2.25rem;
-      display: inline-flex;
-      align-items: center;
-      width: auto;
-    }
-    .online-pill::before{
-      content:""; position:absolute; left:-35%; top:-55%; width:170%; height:170%;
-      background: radial-gradient(140px 180px at 28% 28%, rgba(255,255,255,.30), transparent 62%);
-      filter: blur(12px);
-      pointer-events:none;
-      mix-blend-mode: screen;
-      opacity: .9;
-    }
-    .dark .online-pill{
-      background: linear-gradient(135deg, rgba(0,0,0,.48), rgba(0,0,0,.28)) !important;
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.12),
-        inset 0 -1px 0 rgba(255,255,255,.06) !important;
-    }
-    .dark .online-pill::before{ opacity: .55; }
-
-    .online-dot{
-      position: relative; width: .75rem; height: .75rem; border-radius: 9999px;
-      background: radial-gradient(circle at 40% 40%, #22c55e, #16a34a);
-      box-shadow: 0 0 10px rgba(34,197,94,.7);
-      flex: 0 0 auto;
-    }
-    .online-dot::after{
-      content:""; position:absolute; inset: -6px;
-      border-radius: 9999px; border: 2px solid rgba(34,197,94,.45);
-      animation: online-pulse 1.6s infinite ease-out;
-    }
-    @keyframes online-pulse{
-      0%{ transform: scale(.6); opacity:.8; }
-      70%{ transform: scale(1.25); opacity:0; }
-      100%{ transform: scale(1.25); opacity:0; }
+      background: rgba(9, 16, 14, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.82);
     }
 
-    .online-signal{
-      --cx: 50%;
-      --cy: 50%;
-      position: relative;
-      width: 1.65rem;
-      height: 1.65rem;
-      display: inline-block;
-      flex: 0 0 auto;
-    }
-    .online-signal .wave{
-      position:absolute;
-      left: var(--cx);
-      top: var(--cy);
-      width: .28rem;
-      height: .28rem;
-      border-radius: 9999px;
-      border: 2px solid rgba(34,197,94,.40);
-      transform: translate(-50%,-50%) scale(.25);
-      opacity: 0;
-      animation: wave-out 1.6s infinite ease-out;
-      pointer-events: none;
-    }
-    .online-signal .wave2{ animation-delay: .53s; opacity:0; }
-    .online-signal .wave3{ animation-delay: 1.06s; opacity:0; }
-    @keyframes wave-out{
-      0%{ transform: translate(-50%,-50%) scale(.35); opacity:.55; }
-      70%{ transform: translate(-50%,-50%) scale(4.2); opacity:0; }
-      100%{ transform: translate(-50%,-50%) scale(4.2); opacity:0; }
-    }
-    .online-signal .online-dot{
+    .glass-card::before {
+      content: "";
       position: absolute;
-      left: var(--cx);
-      top: var(--cy);
-      transform: translate(-50%,-50%);
-      width: .52rem;
-      height: .52rem;
-      box-shadow: 0 0 12px rgba(34,197,94,.72);
+      inset: 0 12% auto 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.55), transparent);
+      pointer-events: none;
+      z-index: 4;
     }
-    .online-signal .online-dot::after{
-      inset: -7px;
-      border-color: rgba(34,197,94,.42);
-    }
-    #activeUsersCount{ line-height: 1; display: inline-flex; align-items: center; }
 
-    .online-tooltip{
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Тултип онлайна */
+    .online-tooltip {
       position: absolute;
       top: calc(100% + 8px);
-      right: 0;
-      padding: .35rem .55rem;
-      border-radius: .75rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow: 0 10px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      inset-inline-start: 0;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.65rem;
+      background: rgba(9, 17, 14, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
       font-size: 12px;
       font-weight: 600;
-      color: #166534;
+      color: #6ee7b7;
       white-space: nowrap;
       opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity .18s ease, transform .18s ease;
+      transform: translateY(-3px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
       pointer-events: none;
       z-index: 60;
     }
-    .dark .online-tooltip{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.55);
-      color: #4ade80;
-    }
-    .online-pill:hover .online-tooltip{
+    .online-pill:hover .online-tooltip {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .glass-menu{
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow: 0 12px 26px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.18);
-      border-radius: .75rem;
-      overflow: hidden;
-    }
-    .dark .glass-menu{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.55);
-    }
-    .glass-menu button:hover{ background: rgba(255,255,255,.16); }
-    .dark .glass-menu button:hover{ background: rgba(255,255,255,.08); }
-
-    .lang-modal-backdrop{
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(0,0,0,.18);
-    }
-    .dark .lang-modal-backdrop{ background: rgba(0,0,0,.35); }
-
-    :root{
-      --pp-btn-font: ui-rounded, -apple-system, system-ui, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif;
-      --pp-header-h: 0px;
-    }
-    button, .nav-badge, #supportLabelTop, #langCaption, #historyTitle{
-      font-family: var(--pp-btn-font);
-    }
-
-    * { -webkit-tap-highlight-color: transparent; }
-    button::-moz-focus-inner{ border:0; }
-
-    #fetchBtn{
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
-      outline: none !important;
-      position: relative;
-      overflow: hidden;
-
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-
-      background:
-        radial-gradient(180px 140px at 28% 24%, rgba(255,255,255,.18), transparent 62%),
-        linear-gradient(135deg, rgba(16,185,129,.40), rgba(16,185,129,.18)) !important;
-
-      will-change: transform;
-      touch-action: manipulation;
-    }
-    .dark #fetchBtn{
-      background:
-        radial-gradient(180px 140px at 28% 24%, rgba(255,255,255,.10), transparent 62%),
-        linear-gradient(135deg, rgba(16,185,129,.36), rgba(16,185,129,.16)) !important;
-    }
-    #fetchBtn:focus,
-    #fetchBtn:focus-visible,
-    #fetchBtn:active{ outline: none !important; }
-    #fetchBtn::before{ content:none !important; }
-    @media (max-width: 639px){
-      #fetchBtn{
-        transform: none !important;
-      }
-      #fetchBtn:hover{ transform: none !important; }
-      #fetchBtn:active{ transform: none !important; }
-    }
-    #fetchBtn:active{
-      transform: translate3d(0,1px,0) scale(.995) !important;
-      box-shadow:
-        0 8px 20px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.18),
-        inset 0 -1px 0 rgba(255,255,255,.10);
-    }
-    #fetchBtn[disabled]{ cursor: not-allowed; }
-    #fetchBtn[disabled]::after{
-      content:"";
-      position:absolute; inset:0;
-      border-radius: inherit;
-      background: rgba(0,0,0,.14);
-      pointer-events:none;
-    }
-
-    #langBtn, #faqButtonTop{ line-height: 0; }
-    #langCaption{ text-align:center; width:100%; pointer-events:none; }
-
-    .mobile-burger{
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: .6rem;
-      gap: .28rem;
-      flex-direction: column;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      border: 1px solid rgba(34,197,94,.40);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform .18s ease;
-      transform: translate3d(0,0,0);
-      touch-action: manipulation;
-    }
-    .dark .mobile-burger{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.5);
-    }
-    .mobile-burger:hover{ transform: translate3d(0,-1px,0); }
-
-    .mobile-burger .hm-line{
-      width: 1.3rem;
+    /* Бургер -> крестик */
+    .mobile-burger .hm-line {
+      width: 1.15rem;
       height: 2px;
       border-radius: 9999px;
-      background: rgba(22,163,74,.95);
-      transition: transform .18s ease, opacity .18s ease, width .18s ease;
+      background: #6ee7b7;
+      transition: transform 0.2s ease, opacity 0.2s ease, width 0.2s ease;
       transform-origin: center;
     }
-    .dark .mobile-burger .hm-line{ background: rgba(74,222,128,.95); }
+    .mobile-burger.open .hm-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .mobile-burger.open .hm-line:nth-child(2) { opacity: 0; width: 0.2rem; }
+    .mobile-burger.open .hm-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-    .mobile-burger.open .hm-line:nth-child(1){ transform: translateY(.42rem) rotate(45deg); }
-    .mobile-burger.open .hm-line:nth-child(2){ opacity: 0; width: .2rem; }
-    .mobile-burger.open .hm-line:nth-child(3){ transform: translateY(-.42rem) rotate(-45deg); }
-
-    @media (max-width: 639px){
-      #mobileMenuWrap{ opacity: 0; pointer-events: none; transition: opacity .18s ease; }
-      #mobileMenuWrap.open{ opacity: 1; pointer-events: auto; }
-      #mobileMenuPanel{ transform: translateX(120%); transition: transform .22s ease; }
-      #mobileMenuWrap.open #mobileMenuPanel{ transform: translateX(0); }
+    @media (max-width: 639px) {
+      #mobileMenuWrap {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      #mobileMenuWrap.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #mobileMenuPanel {
+        transform: translateY(-10px) scale(0.97);
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #mobileMenuWrap.open #mobileMenuPanel {
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .mobile-menu-item{
-      display:flex; align-items:center; gap:.75rem;
-      width:100%;
-      padding:.55rem .6rem;
-      border-radius: .85rem;
-      border: 1px solid rgba(34,197,94,.35);
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .dark .mobile-menu-item{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.45);
-    }
-    .mobile-menu-item:hover{ transform: translateY(-1px); border-color: rgba(34,197,94,.6); }
-    .mobile-menu-label{
-      font-weight: 700;
-      font-size: 13px;
-      color: #166534;
-      white-space: nowrap;
-    }
-    .dark .mobile-menu-label{ color: #4ade80; }
-
-    @media (max-width: 639px){
-      header .max-w-\[74rem\]{ padding-top: .65rem !important; padding-bottom: .65rem !important; }
+    /* ====== Квадратное окно графика Aviator ====== */
+    #forecastWindow {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 1.5rem;
+      clip-path: inset(0 round 1.5rem);
+      -webkit-clip-path: inset(0 round 1.5rem);
+      contain: paint;
     }
 
-    #langMenu{
-      position: fixed !important;
-      z-index: 2147483647 !important;
-      top: 0;
-      left: 0;
-    }
-    header{ z-index: 9990 !important; }
-
-    /* ====== ПОЛЕ ПРОГНОЗА = квадрат + график на всё поле ====== */
-    #forecastWindow{
-  padding: 0 !important;
-  overflow: hidden !important;
-  position: relative;
-  aspect-ratio: 1 / 1;
-  isolation: isolate;
-
-  /* анти-артефакт клиппинг для mobile */
-  border-radius: 1rem;
-  clip-path: inset(0 round 1rem);
-  -webkit-clip-path: inset(0 round 1rem);
-  contain: paint;
-}
-    #chartCanvas{
+    #chartCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -436,662 +162,582 @@
       backface-visibility: hidden;
     }
 
-    #forecastWindow::after{
-      content:"";
-      position:absolute; inset:0;
-      pointer-events:none;
+    #forecastWindow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(0,0,0,.00) 0px,
-        rgba(0,0,0,.00) 2px,
-        rgba(0,0,0,.10) 3px
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.10) 3px
       );
       mix-blend-mode: overlay;
-      opacity: .45;
+      opacity: 0.5;
       z-index: 2;
     }
-    .dark #forecastWindow::after{ opacity: .55; }
 
-    #chartRightGlow{
-      position:absolute; top:0; right:0; bottom:0; width: 14%;
-      background: linear-gradient(to left, rgba(34,197,94,.22), rgba(34,197,94,0));
-      opacity: .65;
-      pointer-events:none;
+    #chartRightGlow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 16%;
+      background: linear-gradient(to left, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0));
+      opacity: 0.6;
+      pointer-events: none;
       z-index: 1;
-      transition: transform .25s ease, opacity .25s ease;
-      transform: translate3d(0,0,0);
-    }
-    .dark #chartRightGlow{
-      background: linear-gradient(to left, rgba(34,197,94,.18), rgba(34,197,94,0));
-      opacity: .55;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform: translate3d(0, 0, 0);
     }
 
-    #forecastOverlay{
-      position:absolute; inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      pointer-events:none;
+    #forecastOverlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
       z-index: 3;
-      padding: .9rem;
+      padding: 0.9rem;
     }
 
-    #chartCanvas,
-#chartRightGlow,
-#forecastOverlay{
-  border-radius: inherit;
-}
-
-    .a-overlay-card{
-      min-width: 70%;
-      max-width: 92%;
-      padding: .9rem 1rem;
-      border-radius: 1rem;
-      border: 1px solid rgba(34,197,94,.55);
-      background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 14px 34px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.18);
+    .a-overlay-card {
+      width: 92%;
+      max-width: 94%;
+      padding: 1rem 1.05rem;
+      border-radius: 1.15rem;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      background: rgba(6, 13, 11, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
       position: relative;
       overflow: hidden;
     }
-    .dark .a-overlay-card{
-      background: linear-gradient(135deg, rgba(0,0,0,.42), rgba(0,0,0,.20));
-      border-color: rgba(34,197,94,.55);
-      box-shadow: 0 14px 34px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.10);
+
+    #resultLayer.a-overlay-card {
+      width: auto;
+      min-width: 74%;
+      padding: 1.25rem 1.35rem;
     }
 
-    .a-scan{
-      position:absolute; inset:-30%;
-      background: linear-gradient(90deg,
-        rgba(34,197,94,0) 0%,
-        rgba(34,197,94,.10) 45%,
-        rgba(34,197,94,.28) 50%,
-        rgba(34,197,94,.10) 55%,
-        rgba(34,197,94,0) 100%
+    .a-scan {
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(
+        90deg,
+        rgba(52, 211, 153, 0) 0%,
+        rgba(52, 211, 153, 0.08) 45%,
+        rgba(52, 211, 153, 0.24) 50%,
+        rgba(52, 211, 153, 0.08) 55%,
+        rgba(52, 211, 153, 0) 100%
       );
       transform: translateX(-40%);
-      animation: a-scan-move 1.2s linear infinite;
-      opacity: .55;
+      animation: a-scan-move 1.25s linear infinite;
+      opacity: 0.45;
     }
-    .dark .a-scan{ opacity: .45; }
-    @keyframes a-scan-move{
-      0%{ transform: translateX(-45%) rotate(-8deg); }
-      100%{ transform: translateX(45%) rotate(-8deg); }
+    @keyframes a-scan-move {
+      0%   { transform: translateX(-45%) rotate(-8deg); }
+      100% { transform: translateX(45%) rotate(-8deg); }
     }
 
-    .a-dots{
-      display:inline-flex;
-      gap:.25rem;
-      margin-left: .25rem;
+    .a-dots {
+      display: inline-flex;
+      gap: 0.22rem;
+      margin-inline-start: 0.25rem;
       transform: translateY(1px);
     }
-    .a-dots span{
-      width:.32rem; height:.32rem; border-radius:9999px;
-      background: rgba(34,197,94,.85);
-      opacity:.25;
+    .a-dots span {
+      width: 0.28rem;
+      height: 0.28rem;
+      border-radius: 9999px;
+      background: #34d399;
+      opacity: 0.28;
       animation: a-dot 1.1s infinite;
     }
-    .a-dots span:nth-child(2){ animation-delay: .16s; }
-    .a-dots span:nth-child(3){ animation-delay: .32s; }
-    @keyframes a-dot{
-      0%, 80%, 100% { opacity:.25; transform: translateY(0); }
-      40% { opacity:1; transform: translateY(-2px); }
+    .a-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .a-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes a-dot {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
     }
 
-    #analysisText{
+    #coefText {
       font-weight: 800;
-      letter-spacing: .3px;
-      color: #0f172a;
-      text-align:left;
-      text-shadow: 0 10px 28px rgba(0,0,0,.22);
-    }
-    .dark #analysisText{
-      color: #eafff2;
-      text-shadow: 0 10px 28px rgba(0,0,0,.45);
-    }
-
-    #coefText{
-      font-weight: 900;
-      font-size: clamp(28px, 8.2vw, 56px);
-      line-height: 1;
-      text-align:center;
-      color: #eafff2;
-      text-shadow:
-        0 10px 34px rgba(0,0,0,.60),
-        0 0 18px rgba(34,197,94,.35);
-      letter-spacing: .6px;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(32px, 9vw, 54px);
+      line-height: 1.05;
+      text-align: center;
+      color: #ecfdf5;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(52, 211, 153, 0.38);
+      letter-spacing: -0.02em;
       white-space: nowrap;
+      direction: ltr;
     }
 
-    /* =========================================================
-       ✅ VAR 1: Monte Carlo / Сходимость (массовые вычисления)
-       ========================================================= */
-    .mc-title-row{
-      display:flex;
-      align-items:center;
-      justify-content: space-between;
-      gap: .75rem;
-      margin-bottom: .25rem;
-    }
-    #mcTitle{
-      font-weight: 900;
-      letter-spacing: .35px;
-      color: #064e3b;
-      text-transform: uppercase;
-      font-size: 12px;
-      opacity: .95;
-    }
-    .dark #mcTitle{ color: #34d399; }
-
-    #mcStatus{
-      font-weight: 900;
-      font-size: 12px;
-      color: #166534;
-      letter-spacing: .2px;
-      padding: .25rem .55rem;
-      border-radius: 9999px;
-      border: 1px solid rgba(34,197,94,.35);
-      background: rgba(255,255,255,.08);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
-      white-space: nowrap;
-    }
-    .dark #mcStatus{
-      color: #4ade80;
-      border-color: rgba(34,197,94,.42);
-      background: rgba(0,0,0,.22);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-    }
-
-    .mc-grid{
-      display:flex;
-      gap: .75rem;
+    /* ====== Monte Carlo ====== */
+    .mc-grid {
+      display: flex;
+      gap: 0.65rem;
       align-items: stretch;
-      margin-top: .6rem;
+      margin-top: 0.55rem;
+      direction: ltr;
     }
-    .mc-stats{
-      flex: 1 1 55%;
-      display:flex;
+    .mc-stats {
+      flex: 1 1 54%;
+      display: flex;
       flex-direction: column;
-      gap: .4rem;
+      gap: 0.35rem;
       min-width: 0;
     }
-    .mc-row{
-      display:flex;
-      align-items:center;
+    .mc-row {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: .6rem;
-      padding: .28rem .45rem;
-      border-radius: .75rem;
-      border: 1px solid rgba(34,197,94,.22);
-      background: rgba(255,255,255,.06);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: 12px;
-      line-height: 1.2;
-      color: rgba(15,23,42,.92);
+      gap: 0.5rem;
+      padding: 0.28rem 0.5rem;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      background: rgba(0, 0, 0, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.25;
+      color: #d1fae5;
       white-space: nowrap;
     }
-    .dark .mc-row{
-      background: rgba(0,0,0,.22);
-      border-color: rgba(34,197,94,.26);
-      color: rgba(234,255,242,.9);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
-    }
-    .mc-row .k{ opacity: .82; }
-    .mc-row .v{ font-weight: 900; letter-spacing: .2px; }
+    .mc-row .k { color: #9ca3af; }
+    .mc-row .v { font-weight: 700; color: #ecfdf5; font-variant-numeric: tabular-nums; }
 
-    .mc-chartWrap{
-      flex: 1 1 45%;
-      border-radius: .85rem;
-      border: 1px solid rgba(34,197,94,.24);
-      background: rgba(0,0,0,.16);
+    .mc-chartWrap {
+      flex: 1 1 46%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(0, 0, 0, 0.42);
       overflow: hidden;
       position: relative;
-      min-height: 112px;
+      min-height: 106px;
     }
-    .dark .mc-chartWrap{
-      background: rgba(0,0,0,.32);
-      border-color: rgba(34,197,94,.28);
-    }
-    .mc-chartWrap::after{
-      content:"";
-      position:absolute; inset:0;
-      background: radial-gradient(160px 120px at 28% 22%, rgba(34,197,94,.22), transparent 62%);
+    .mc-chartWrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(150px 110px at 28% 22%, rgba(16, 185, 129, 0.20), transparent 62%);
       mix-blend-mode: screen;
-      pointer-events:none;
-      opacity: .9;
+      pointer-events: none;
     }
-    #mcChart{
+    #mcChart {
       width: 100%;
       height: 100%;
-      display:block;
+      display: block;
     }
 
-    .mc-progress{
-      height: 9px;
+    .mc-progress {
+      height: 7px;
       border-radius: 9999px;
       overflow: hidden;
-      margin-top: .65rem;
-      border: 1px solid rgba(34,197,94,.22);
-      background: rgba(0,0,0,.16);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+      margin-top: 0.6rem;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      background: rgba(0, 0, 0, 0.4);
     }
-    .dark .mc-progress{
-      background: rgba(0,0,0,.26);
-      border-color: rgba(34,197,94,.26);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
-    }
-    #mcBar{
+    #mcBar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, rgba(34,197,94,.25), rgba(34,197,94,.88), rgba(34,197,94,.25));
+      background: linear-gradient(90deg, #059669, #34d399, #6ee7b7);
       border-radius: 9999px;
       transform: translateZ(0);
     }
 
-    #mcStream{
-      margin-top: .6rem;
-      padding: .5rem .6rem;
-      border-radius: .85rem;
-      border: 1px solid rgba(34,197,94,.20);
-      background: rgba(255,255,255,.05);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: 11px;
-      line-height: 1.25;
-      color: rgba(15,23,42,.86);
-      max-height: 6.8em;
+    #mcStream {
+      margin-top: 0.55rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      background: rgba(0, 0, 0, 0.36);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      line-height: 1.28;
+      color: rgba(167, 243, 208, 0.82);
+      max-height: 6.6em;
       overflow: hidden;
       white-space: pre;
-      opacity: .95;
-    }
-    .dark #mcStream{
-      background: rgba(0,0,0,.22);
-      border-color: rgba(34,197,94,.24);
-      color: rgba(234,255,242,.82);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
-      opacity: .92;
+      direction: ltr;
+      text-align: left;
     }
 
-    #resultLayer.result-pulse::after{
-      content:"";
-      position:absolute;
-      inset:-2px;
+    #resultLayer.result-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
       border-radius: inherit;
-      border: 1px solid rgba(34,197,94,.78);
-      box-shadow: 0 0 26px rgba(34,197,94,.25);
+      border: 1.5px solid rgba(52, 211, 153, 0.85);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.32);
       opacity: 0;
-      pointer-events:none;
-      animation: rp 0.9s ease-out 1;
+      pointer-events: none;
+      animation: rp 0.85s ease-out 1;
     }
-    @keyframes rp{
-      0%   { opacity: 0; transform: scale(.985); }
-      18%  { opacity: 1; transform: scale(1.00); }
-      100% { opacity: 0; transform: scale(1.05); }
+    @keyframes rp {
+      0%   { opacity: 0; transform: scale(0.98); }
+      20%  { opacity: 1; transform: scale(1.0); }
+      100% { opacity: 0; transform: scale(1.04); }
     }
 
-    @media (max-width: 380px){
-      .a-overlay-card{ min-width: 88%; max-width: 96%; padding: .8rem .85rem; }
-      .mc-grid{ flex-direction: column; }
-      .mc-chartWrap{ min-height: 92px; }
+    @media (max-width: 380px) {
+      .a-overlay-card { width: 95%; padding: 0.8rem; }
+      .mc-grid { flex-direction: column; }
+      .mc-chartWrap { min-height: 84px; }
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col bg-white dark:bg-black text-gray-900 dark:text-white transition-colors relative diamond-bg" style="min-height:100dvh;">
+<body class="min-h-screen flex flex-col text-white diamond-bg selection:bg-emerald-500/30 selection:text-emerald-200" style="min-height:100dvh;">
 
-</body>
-  <header class="fixed top-0 left-0 right-0 z-30 lgx-nav lgx-blur">
-    <div class="max-w-[74rem] mx-auto px-4 py-2 flex items-center justify-between gap-3 sm:gap-4 flex-wrap">
-      <div class="flex items-center gap-3 sm:gap-4">
+  <!-- Шапка -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-bar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-3">
+
+      <!-- Левая часть: логотип + онлайн -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <a href="main.html"
-           class="shrink-0 inline-flex items-center justify-center p-0 transition-transform hover:scale-[1.02] focus:outline-none"
+           class="shrink-0 inline-flex items-center gap-2.5 group focus:outline-none"
            aria-label="Home">
           <img
             src="images/logo-predictorpro-liquid.png"
             alt="PredictorPro"
-            onerror="this.onerror=null; this.src='images/PredictorPro.jpg';"
-            class="h-[4.25rem] sm:h-[5.25rem] lg:h-[5.75rem] w-auto select-none pointer-events-none -my-2" />
+            onerror="this.onerror=null; this.src='images/PredictorPro.jpg'; this.classList.add('rounded-full','border','border-emerald-400/50');"
+            class="h-11 sm:h-13 w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]" />
         </a>
 
-        <div class="nav-badge online-pill text-[13px] font-semibold text-green-700 dark:text-green-400 relative">
-          <span class="online-signal" aria-hidden="true">
-            <span class="wave wave1"></span>
-            <span class="wave wave2"></span>
-            <span class="wave wave3"></span>
-            <span class="online-dot"></span>
+        <div class="online-pill relative inline-flex items-center gap-2 h-9 px-3 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs sm:text-sm font-semibold select-none">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]"></span>
           </span>
           <span id="activeUsersCount" class="tabular-nums leading-none">—</span>
-          <span id="onlineTooltip" class="online-tooltip">Users online</span>
+          <span id="onlineTooltip" class="online-tooltip">Usuarios en línea</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 sm:gap-4">
+      <!-- Правая часть -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div id="desktopTopActions" class="hidden sm:flex items-center gap-2.5">
+          <!-- Язык -->
+          <button id="langBtn"
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-label="Select language"
+                  class="h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-emerald-400/25 hover:border-emerald-400/50 text-gray-100 text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langBtnLabel">Español</span>
+            <span id="langCaption" class="sr-only">Idioma</span>
+          </button>
+
+          <!-- FAQ -->
+          <button id="faqButtonTop"
+                  type="button"
+                  aria-label="FAQ"
+                  class="h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-emerald-400/45 text-gray-100 text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+            </svg>
+            <span>FAQ</span>
+          </button>
+
+          <!-- Поддержка -->
+          <a href="https://t.me/Pedro_PredictorPro_bot"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Support chat"
+             class="support-top h-10 px-4 rounded-full bg-gradient-to-r from-emerald-500/20 to-green-500/20 hover:from-emerald-500/35 hover:to-green-500/35 border border-emerald-400/40 text-emerald-200 text-sm font-semibold inline-flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span id="supportLabelTop">Soporte</span>
+          </a>
+        </div>
+
+        <!-- Мобильный бургер -->
         <button id="mobileMenuToggle"
-                class="sm:hidden mobile-burger focus:outline-none"
+                type="button"
                 aria-label="Menu"
                 aria-expanded="false"
-                type="button">
+                class="sm:hidden mobile-burger w-10 h-10 rounded-xl bg-white/[0.06] border border-emerald-400/30 flex flex-col items-center justify-center gap-[4px] transition-colors hover:bg-white/[0.12] cursor-pointer">
           <span class="hm-line"></span>
           <span class="hm-line"></span>
           <span class="hm-line"></span>
         </button>
-
-        <div id="desktopTopActions" class="hidden sm:flex items-center gap-3 sm:gap-4">
-          <div class="relative flex flex-col items-center w-16 sm:w-20">
-            <button id="langBtn"
-                    class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                    aria-haspopup="true" aria-expanded="false" aria-label="Select language"
-                    type="button">
-              <img
-                src="images/lang-button.png"
-                alt=""
-                class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none" />
-              <span id="langBtnLabel" class="sr-only">Español</span>
-            </button>
-            <span id="langCaption" class="mt-1 text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none">
-              Idioma
-            </span>
-
-            <div id="langMenu" class="hidden w-32 glass-menu text-sm py-1">
-              <button data-lang="ar" class="w-full text-right px-3 py-2 focus:outline-none" type="button">العربية</button>
-              <button data-lang="es" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Español</button>
-              <button data-lang="en" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">English</button>
-              <button data-lang="pl" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Polski</button>
-              <button data-lang="fr" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Français</button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="flex flex-col items-center gap-1 w-16 sm:w-20">
-              <button id="faqButtonTop"
-                      class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                      aria-label="FAQ"
-                      type="button">
-                <img
-                  src="images/faq-logo.png"
-                  alt=""
-                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-                  onerror="(function(img){
-                    const list=[
-                      'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-                      'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-                      'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-                    ];
-                    const i=(parseInt(img.dataset.try||'0',10));
-                    if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-                    else { img.style.display='none'; }
-                  })(this);" />
-              </button>
-              <span class="text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">FAQ</span>
-            </div>
-
-            <div class="flex flex-col items-center gap-1 w-16 sm:w-20">
-              <a href="https://t.me/Pedro_PredictorPro_bot"
-                 class="support-top inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Support chat">
-                <img
-                  src="images/support-icon.png"
-                  alt="Support"
-                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-                  onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';"
-                />
-              </a>
-              <span id="supportLabelTop" class="text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">
-                Soporte
-              </span>
-            </div>
-          </div>
-
-        </div>
       </div>
     </div>
   </header>
 
-  <div id="mobileMenuWrap" class="sm:hidden fixed inset-0 z-[9988]">
-    <div id="mobileMenuBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Мобильное меню -->
+  <div id="mobileMenuWrap" class="sm:hidden fixed inset-0 z-50">
+    <div id="mobileMenuBg" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
 
     <div id="mobileMenuPanel"
-         class="absolute right-4 w-56 lgx-card lgx-blur lgx-sheen p-3"
-         style="top: calc(var(--pp-header-h) + .5rem);">
-      <div class="flex flex-col gap-2">
-        <button id="mobileLangBtn" class="mobile-menu-item focus:outline-none" aria-label="Language" type="button">
-          <img src="images/lang-button.png" alt="" class="w-10 h-10 object-contain pointer-events-none select-none">
-          <span id="mobileLangText" class="mobile-menu-label">Idioma</span>
+         class="absolute end-4 w-60 rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/25 shadow-2xl shadow-black/80 p-2.5"
+         style="top: calc(var(--pp-header-h) + 0.5rem);">
+      <div class="flex flex-col gap-1.5">
+        <button id="mobileLangBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/5 hover:border-emerald-400/30 text-sm font-semibold text-gray-100 transition-colors cursor-pointer">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="mobileLangText">Idioma</span>
+          </span>
+          <span id="mobileLangValue" class="text-xs text-emerald-300 font-medium">Español</span>
         </button>
 
-        <button id="mobileFaqBtn" class="mobile-menu-item focus:outline-none" aria-label="FAQ" type="button">
-          <img src="images/faq-logo.png" alt="" class="w-10 h-10 object-contain pointer-events-none select-none"
-               onerror="(function(img){
-                 const list=[
-                   'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-                   'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-                   'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-                 ];
-                 const i=(parseInt(img.dataset.try||'0',10));
-                 if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-                 else { img.style.display='none'; }
-               })(this);">
-          <span class="mobile-menu-label">FAQ</span>
+        <button id="mobileFaqBtn" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/5 hover:border-emerald-400/30 text-sm font-semibold text-gray-100 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+          </svg>
+          <span>FAQ</span>
         </button>
 
         <a id="mobileSupportBtn"
            href="https://t.me/Pedro_PredictorPro_bot"
-           target="_blank" rel="noopener noreferrer"
-           class="mobile-menu-item focus:outline-none"
-           aria-label="Support chat">
-          <img src="images/support-icon.png" alt="Support" class="w-10 h-10 object-contain pointer-events-none select-none"
-               onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';">
-          <span id="mobileSupportText" class="mobile-menu-label">Soporte</span>
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-sm font-semibold text-emerald-200 transition-colors">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="mobileSupportText">Soporte</span>
         </a>
       </div>
     </div>
   </div>
 
-  <div id="langOverlay" class="hidden fixed inset-0 z-[9998] flex items-center justify-center px-4">
-    <div id="langOverlayBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Модалка выбора языка -->
+  <div id="langOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="langOverlayBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="relative w-full max-w-xs sm:max-w-sm glass-menu">
-      <button id="langBackBtn" class="relative w-full px-3 py-2 font-semibold focus:outline-none" type="button">
-        <span class="pp-back-icon absolute left-3 top-1/2 -translate-y-1/2 text-green-700 dark:text-green-400" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="relative w-full max-w-xs rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <button id="langBackBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-        </span>
-        <span id="langBackText" class="block w-full text-center">Back</span>
-      </button>
-      <div class="h-px bg-black/10 dark:bg-white/10"></div>
+          <span id="langBackText">Atrás</span>
+        </button>
+        <span id="langModalTitle" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Idioma</span>
+      </div>
 
-      <div id="langModalList" class="py-1 text-sm">
-        <button data-lang="ar" class="w-full text-right px-3 py-2 focus:outline-none" type="button">العربية</button>
-        <button data-lang="es" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Español</button>
-        <button data-lang="en" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">English</button>
-        <button data-lang="pl" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Polski</button>
-        <button data-lang="fr" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Français</button>
+      <div id="langModalList" class="p-2 space-y-1 text-sm">
+        <button data-lang="ar" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">العربية</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="es" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Español</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="en" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">English</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="pl" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Polski</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="fr" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Français</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <div id="faqOverlay" class="hidden fixed inset-0 z-[9997] flex items-center justify-center px-4">
-    <div id="faqOverlayBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Модалка FAQ -->
+  <div id="faqOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="faqOverlayBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="relative w-full max-w-xs sm:max-w-sm glass-menu">
-      <button id="faqBackBtn" class="relative w-full px-3 py-2 font-semibold focus:outline-none" type="button">
-        <span class="pp-back-icon absolute left-3 top-1/2 -translate-y-1/2 text-green-700 dark:text-green-400" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="relative w-full max-w-md rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <button id="faqBackBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-        </span>
-        <span id="faqBackText" class="block w-full text-center">Back</span>
-      </button>
-      <div class="h-px bg-black/10 dark:bg-white/10"></div>
-
-      <div id="faqPanel" class="p-4 max-h-[70vh] overflow-auto">
-        <h3 id="faqTitle" class="text-lg font-semibold mb-2">Reglas del juego «Aviador»</h3>
-        <p id="faqText" class="text-sm">
-          El juego «Aviador» ofrece pronósticos de coeficientes para la próxima ronda.
-          Haga clic en «Obtener pronóstico», espere los resultados y asegure sus ganancias.
-          Cuanto más use la herramienta, más precisas serán nuestras señales.
-        </p>
+          <span id="faqBackText">Atrás</span>
+        </button>
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">FAQ</span>
       </div>
-    </div>
-  </div>
 
-  <main class="flex-1 flex flex-col items-center pt-28 sm:pt-36 lg:pt-48 pb-8 sm:pb-10 px-4">
-    <div class="w-full max-w-md space-y-6">
-
-      <div id="forecastWindow" class="lgx-card lgx-blur lgx-sheen">
-        <canvas id="chartCanvas"></canvas>
-        <div id="chartRightGlow"></div>
-
-        <h2 id="forecastTitle" class="sr-only">Pronóstico «Aviador»</h2>
-        <p id="aviatorForecast" class="sr-only"></p>
-
-        <div id="forecastOverlay">
-          <div id="analysisLayer" class="hidden a-overlay-card">
-            <div class="a-scan" aria-hidden="true"></div>
-
-            <div class="mc-title-row">
-              <span id="mcTitle">Monte Carlo</span>
-              <span id="mcStatus">Sampling…</span>
-            </div>
-
-            <div id="analysisText">
-              <span id="analysisLabel">Analizando datos</span>
-              <span class="a-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            </div>
-
-            <div class="mc-grid">
-              <div class="mc-stats">
-                <div class="mc-row"><span class="k" id="mcLabelSamples">Samples</span><span class="v" id="mcSamples">—</span></div>
-                <div class="mc-row"><span class="k" id="mcLabelMean">Mean μ</span><span class="v" id="mcMean">—</span></div>
-                <div class="mc-row"><span class="k" id="mcLabelSigma">Spread σ</span><span class="v" id="mcSigma">—</span></div>
-                <div class="mc-row"><span class="k" id="mcLabelConf">95% CI</span><span class="v" id="mcConf">—</span></div>
-              </div>
-
-              <div class="mc-chartWrap">
-                <canvas id="mcChart"></canvas>
-              </div>
-            </div>
-
-            <div class="mc-progress" aria-hidden="true">
-              <div id="mcBar"></div>
-            </div>
-
-            <pre id="mcStream">—</pre>
-          </div>
-
-          <div id="resultLayer" class="hidden a-overlay-card">
-            <div id="coefText">—</div>
-
-            <!-- ✅ Процент успеха (для всех диапазонов 1.00×–50.00×) -->
-            <div id="successText"
-                 class="hidden mt-2 text-[13px] sm:text-sm font-extrabold text-green-950 dark:text-green-200 text-center"
-                 style="text-shadow: 0 10px 28px rgba(0,0,0,.32);"></div>
-
-            <!-- ✅ Совет (для 1.00×–2.00×, 2.01×–3.00×, 3.01×–5.00×, 5.01×–10.00×, 10.01×–20.00× и 20.01×–50.00×) -->
-            <div id="tipText"
-                 class="hidden mt-1 text-[13px] sm:text-sm font-semibold text-slate-900 dark:text-slate-100 text-center"
-                 style="text-shadow: 0 10px 28px rgba(0,0,0,.22);"></div>
-          </div>
+      <div id="faqPanel" class="p-5 max-h-[72vh] overflow-y-auto space-y-3">
+        <h3 id="faqTitle" class="text-lg font-bold text-white">Reglas del juego «Aviador»</h3>
+        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-4">
+          <p id="faqText" class="text-sm text-gray-300 leading-relaxed">
+            El juego «Aviador» ofrece pronósticos de coeficientes para la próxima ronda.
+          </p>
         </div>
       </div>
+    </div>
+  </div>
 
-      <button id="fetchBtn"
-              class="lgx-btn solid w-full py-3 text-[15px] sm:text-base text-green-950 dark:text-white"
-              type="button">
-        Obtener pronóstico
-      </button>
+  <!-- Основной контент -->
+  <main class="flex-1 w-full max-w-md mx-auto flex flex-col items-center justify-center pt-24 sm:pt-28 pb-10 px-4 gap-4">
 
-      <div id="historyContainer" class="hidden w-full">
-        <h3 id="historyTitle" class="text-sm sm:text-base font-semibold mb-2 text-black dark:text-white text-center">
+    <!-- Верхняя строка модуля -->
+    <div class="w-full flex items-center justify-between gap-3 animate-fade-up">
+      <a href="main.html"
+         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-semibold text-gray-200 transition-all">
+        <svg class="w-4 h-4 text-emerald-400 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span id="navBackLabel">Atrás</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <h1 id="forecastTitle" class="text-sm sm:text-base font-bold text-white tracking-tight">Pronóstico «Aviador»</h1>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 uppercase tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Live</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Квадратное окно графика и прогнозов -->
+    <div id="forecastWindow" class="w-full glass-card animate-fade-up">
+      <canvas id="chartCanvas"></canvas>
+      <div id="chartRightGlow"></div>
+      <p id="aviatorForecast" class="sr-only"></p>
+
+      <div id="forecastOverlay">
+        <!-- Слой анализа Monte Carlo -->
+        <div id="analysisLayer" class="hidden a-overlay-card">
+          <div class="a-scan" aria-hidden="true"></div>
+
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="mcTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Monte Carlo</span>
+            <span id="mcStatus" class="text-[11px] font-bold text-emerald-300 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 whitespace-nowrap">Muestreo…</span>
+          </div>
+
+          <div id="analysisText" class="text-sm font-bold text-white flex items-center">
+            <span id="analysisLabel">Analizando datos</span>
+            <span class="a-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+
+          <div class="mc-grid">
+            <div class="mc-stats">
+              <div class="mc-row"><span class="k" id="mcLabelSamples">Muestras</span><span class="v" id="mcSamples">—</span></div>
+              <div class="mc-row"><span class="k" id="mcLabelMean">Media μ</span><span class="v" id="mcMean">—</span></div>
+              <div class="mc-row"><span class="k" id="mcLabelSigma">Dispersión σ</span><span class="v" id="mcSigma">—</span></div>
+              <div class="mc-row"><span class="k" id="mcLabelConf">IC 95%</span><span class="v" id="mcConf">—</span></div>
+            </div>
+
+            <div class="mc-chartWrap">
+              <canvas id="mcChart"></canvas>
+            </div>
+          </div>
+
+          <div class="mc-progress" aria-hidden="true">
+            <div id="mcBar"></div>
+          </div>
+
+          <pre id="mcStream">—</pre>
+        </div>
+
+        <!-- Слой результата -->
+        <div id="resultLayer" class="hidden a-overlay-card text-center">
+          <div id="coefText">—</div>
+
+          <div class="mt-3 flex justify-center">
+            <span id="successText"
+                  class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold border"></span>
+          </div>
+
+          <p id="tipText"
+             class="hidden mt-2.5 text-xs sm:text-sm font-medium text-gray-200 leading-snug"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кнопка получения прогноза -->
+    <button id="fetchBtn"
+            type="button"
+            class="w-full h-12 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 active:scale-[0.99] text-gray-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 hover:shadow-emerald-500/40 transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed animate-fade-up"
+            style="animation-delay: 0.05s;">
+      Obtener pronóstico
+    </button>
+
+    <!-- История прогнозов -->
+    <section id="historyContainer" class="hidden w-full glass-card rounded-2xl p-4 animate-fade-up" style="animation-delay: 0.08s;">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 id="historyTitle" class="text-xs sm:text-sm font-bold text-gray-200">
           Historial de los últimos pronósticos
         </h3>
-
-        <div class="lgx-card lgx-blur lgx-sheen p-3">
-          <ul id="historyList" class="w-full space-y-2 max-h-60 overflow-y-auto"></ul>
-        </div>
+        <span id="historyCount" class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-emerald-300 tabular-nums">
+          0
+        </span>
       </div>
+      <ul id="historyList" class="flex flex-wrap gap-2" dir="ltr"></ul>
+    </section>
 
-    </div>
   </main>
 
-  <div class="w-full lgx-nav lgx-blur" style="
-  border-bottom: 0 !important;
-  box-shadow: none !important;
-  border-top: 1px solid rgba(34,197,94,.35);
-  margin: 0;
-">
-  <div class="max-w-[74rem] mx-auto px-4 py-2 text-center text-[12px] sm:text-sm font-semibold text-gray-700 dark:text-gray-300 select-none">
-    Copyright © 2025-2026 "Predictor-Pro". <span id="rightsLabel">All rights reserved.</span>
-  </div>
-</div>
+  <!-- Футер -->
+  <footer id="pageFooterBar" class="w-full mt-auto shrink-0 border-t border-emerald-500/15 bg-black/45 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 text-center text-xs sm:text-sm font-medium text-gray-400 select-none">
+      Copyright © 2025-2026 <span class="text-gray-200 font-semibold">"Predictor-Pro"</span>. <span id="rightsLabel">Todos los derechos reservados.</span>
+    </div>
+  </footer>
 
   <script>
     document.documentElement.classList.add('dark');
 
+    /* ==== I18N (5 языков) ==== */
     const I18N = {
       ar: {
-        langName:'العربية', langTag:'ar-DZ', dir:'rtl',
-        title:'PredictorPro – أفياتور', back:'رجوع', usersOnline:'المستخدمون عبر الإنترنت',
-        support:'الدعم', langCaption:'اللغة', forecastTitle:'توقع «أفياتور»',
-        btnGet:'الحصول على التوقع', wait:'جارٍ تحليل البيانات',
-        faqTitle:'قواعد لعبة «أفياتور»', faqText:'تعرض لعبة «أفياتور» توقعات للمعامل في الجولة التالية.',
-        historyTitle:'سجل آخر التوقعات', rights:'جميع الحقوق محفوظة.',
-        mcTitle:'Monte Carlo', mcStatus:'أخذ عينات…', mcLocking:'تثبيت…', mcLocked:'تم',
-        mcSamples:'العينات', mcMean:'المتوسط μ', mcSigma:'الانحراف σ', mcCI:'فاصل 95%',
-
-        successLabel:'نسبة النجاح',
-
-        // 1.00×–2.00×
-        tips:[
+        langName: 'العربية', langTag: 'ar-DZ', dir: 'rtl',
+        title: 'PredictorPro – أفياتور', back: 'رجوع', usersOnline: 'المستخدمون عبر الإنترنت',
+        support: 'الدعم', langCaption: 'اللغة', forecastTitle: 'توقع «أفياتور»',
+        btnGet: 'الحصول على التوقع', wait: 'جارٍ تحليل البيانات',
+        faqTitle: 'قواعد لعبة «أفياتور»', faqText: 'تعرض لعبة «أفياتور» توقعات للمعامل في الجولة التالية. اضغط على «الحصول على التوقع» وانتظر النتيجة لتثبيت أرباحك.',
+        historyTitle: 'سجل آخر التوقعات', rights: 'جميع الحقوق محفوظة.',
+        mcTitle: 'Monte Carlo', mcStatus: 'أخذ عينات…', mcLocking: 'تثبيت…', mcLocked: 'تم',
+        mcSamples: 'العينات', mcMean: 'المتوسط μ', mcSigma: 'الانحراف σ', mcCI: 'فاصل 95%',
+        successLabel: 'نسبة النجاح',
+        tips: [
           'فرصة مليحة باش تسكّر بربح.',
           'سيڨنال مليح للّعب بحذر.',
           'دروك راه وقت مليح باش تدخل.',
           'كاين شانس كبير تربح.',
           'فرصة مليحة باش تدير الرهان.'
         ],
-
-        // 2.01×–3.00×
-        tips_2_3:[
+        tips_2_3: [
           'توازن الريسك والربح راهو مليح دروك.',
           'احتمال تربح بهدوء راهو كبير.',
           'ريسك متوسط — الوقت مناسب.',
           'خير تمشي بالخطة بلا استعجال.',
           'تقدر تدخل بريسك معتدل.'
         ],
-
-        // 3.01×–5.00×
-        tips_3_5:[
+        tips_3_5: [
           'ثبّت بكري — ما تجرّش للحدّ.',
           'خير نقص قيمة الرهان.',
           'كاين شانس، بصح هاد الرانج يحتاج حذر.',
           'الريسك فوق المتوسط — راهن غير بالخطة.',
           'كاين بوتنسيال، بصح ما تعليش التوقعات.'
         ],
-
-        // 5.01×–10.00×
-        tips_5_10:[
+        tips_5_10: [
           'الريسك عالي — راهن غير بأقل مبلغ.',
           'ادخل غير مع احترام صارم للخطة.',
           'البوتنسيال عالي، بصح الريسك ولى جدي.',
           'الرهان ممكن، بصح لازم هامش أمان في الريسك.',
           'ما تعليش التوقعات — هاد الرانج فيه خطورة.'
         ],
-
-        // 10.01×–20.00×
-        tips_10_20:[
+        tips_10_20: [
           'خطر عالي بزاف — الدخول غير بأقل مبلغ.',
           'ما تزيدش المبلغ — احتمال الخطر عالي بزاف.',
           'إذا عندك شك — خير تفوت هاد الكوت.',
           'هذي منطقة خطر مرتفع — الحذر ضروري.',
           'تم رصد معامل عالي — احتمال النجاح منخفض.'
         ],
-
-        // 20.01×–50.00×
-        tips_20_50:[
+        tips_20_50: [
           'خطر مرتفع بزاف بزاف — الدخول غير منصوح.',
           'احتمال النجاح ضعيف بزاف — خير تفوت.',
           'ما تزيدش المبلغ — الخسارة في هاد الرانج تجي بسرعة.',
@@ -1099,66 +745,52 @@
           'تم رصد معامل مرتفع بزاف — فرصة النجاح شبه منعدمة.'
         ]
       },
-
       es: {
-        langName:'Español', langTag:'es-PE', dir:'ltr',
-        title:'PredictorPro – Aviador', back:'Atrás', usersOnline:'Usuarios en línea',
-        support:'Soporte', langCaption:'Idioma', forecastTitle:'Pronóstico «Aviador»',
-        btnGet:'Obtener pronóstico', wait:'Analizando datos',
-        faqTitle:'Reglas del juego «Aviador»', faqText:'El juego «Aviador» ofrece pronósticos de coeficientes para la próxima ronda.',
-        historyTitle:'Historial de los últimos pronósticos', rights:'Todos los derechos reservados.',
-        mcTitle:'Monte Carlo', mcStatus:'Muestreo…', mcLocking:'Fijando…', mcLocked:'Bloqueado',
-        mcSamples:'Muestras', mcMean:'Media μ', mcSigma:'Dispersión σ', mcCI:'IC 95%',
-
-        successLabel:'Porcentaje de éxito',
-
-        // 1.00×–2.00×
-        tips:[
+        langName: 'Español', langTag: 'es-PE', dir: 'ltr',
+        title: 'PredictorPro – Aviador', back: 'Atrás', usersOnline: 'Usuarios en línea',
+        support: 'Soporte', langCaption: 'Idioma', forecastTitle: 'Pronóstico «Aviador»',
+        btnGet: 'Obtener pronóstico', wait: 'Analizando datos',
+        faqTitle: 'Reglas del juego «Aviador»', faqText: 'El juego «Aviador» ofrece pronósticos de coeficientes para la próxima ronda. Haz clic en «Obtener pronóstico», espera los resultados y asegura tus ganancias.',
+        historyTitle: 'Historial de los últimos pronósticos', rights: 'Todos los derechos reservados.',
+        mcTitle: 'Monte Carlo', mcStatus: 'Muestreo…', mcLocking: 'Fijando…', mcLocked: 'Bloqueado',
+        mcSamples: 'Muestras', mcMean: 'Media μ', mcSigma: 'Dispersión σ', mcCI: 'IC 95%',
+        successLabel: 'Porcentaje de éxito',
+        tips: [
           'Buen chance de cerrar en positivo.',
           'Buena señal para jugar con cuidado.',
           'Ahora es un buen momento para entrar.',
           'Alta probabilidad de ganancia.',
           'Buena oportunidad para apostar.'
         ],
-
-        // 2.01×–3.00×
-        tips_2_3:[
+        tips_2_3: [
           'El equilibrio entre riesgo y ganancia es bueno ahora.',
           'La probabilidad de un resultado positivo tranquilo es alta.',
           'Riesgo medio: el momento es adecuado.',
           'Mejor seguir el plan sin prisa.',
           'Se puede entrar con un riesgo moderado.'
         ],
-
-        // 3.01×–5.00×
-        tips_3_5:[
+        tips_3_5: [
           'Cierra antes — no lo lleves al límite.',
           'Mejor reducir el monto de la apuesta.',
           'Hay oportunidad, pero este rango exige cautela.',
           'El riesgo es superior al promedio — apuesta solo con plan.',
           'Hay potencial, pero no subas demasiado las expectativas.'
         ],
-
-        // 5.01×–10.00×
-        tips_5_10:[
+        tips_5_10: [
           'El riesgo es alto: apuesta solo el monto mínimo.',
           'Entra solo con cumplimiento estricto del plan.',
           'El potencial es alto, pero el riesgo ya es serio.',
           'La apuesta es posible, pero solo con margen de riesgo.',
           'No eleves las expectativas: este es un rango riesgoso.'
         ],
-
-        // 10.01×–20.00×
-        tips_10_20:[
+        tips_10_20: [
           'Riesgo muy alto: entra solo con el monto mínimo.',
           'No aumentes el monto: la probabilidad de riesgo es demasiado alta.',
           'Si tienes dudas, mejor omite este coeficiente.',
           'Esta es una zona de riesgo elevado: la cautela es obligatoria.',
           'Coeficiente alto detectado: baja probabilidad de éxito.'
         ],
-
-        // 20.01×–50.00×
-        tips_20_50:[
+        tips_20_50: [
           'Riesgo críticamente alto: no se recomienda entrar.',
           'La probabilidad de éxito es extremadamente baja: mejor omitir.',
           'No aumentes el monto: las pérdidas en este rango ocurren rápido.',
@@ -1166,66 +798,52 @@
           'Coeficiente extremadamente alto detectado: la probabilidad de éxito es mínima.'
         ]
       },
-
       en: {
-        langName:'English', langTag:'en', dir:'ltr',
-        title:'PredictorPro – Aviator', back:'Back', usersOnline:'Users online',
-        support:'Support', langCaption:'Language', forecastTitle:'Aviator Forecast',
-        btnGet:'Get prediction', wait:'Analyzing data',
-        faqTitle:'Aviator Game Rules', faqText:'The “Aviator” game provides odds forecasts for the next round.',
-        historyTitle:'Recent prediction history', rights:'All rights reserved.',
-        mcTitle:'Monte Carlo', mcStatus:'Sampling…', mcLocking:'Locking…', mcLocked:'Locked',
-        mcSamples:'Samples', mcMean:'Mean μ', mcSigma:'Spread σ', mcCI:'95% CI',
-
-        successLabel:'Success rate',
-
-        // 1.00×–2.00×
-        tips:[
+        langName: 'English', langTag: 'en', dir: 'ltr',
+        title: 'PredictorPro – Aviator', back: 'Back', usersOnline: 'Users online',
+        support: 'Support', langCaption: 'Language', forecastTitle: 'Aviator Forecast',
+        btnGet: 'Get prediction', wait: 'Analyzing data',
+        faqTitle: 'Aviator Game Rules', faqText: 'The “Aviator” module provides odds forecasts for the next round. Press “Get prediction”, wait for the convergence result, and secure your profit.',
+        historyTitle: 'Recent prediction history', rights: 'All rights reserved.',
+        mcTitle: 'Monte Carlo', mcStatus: 'Sampling…', mcLocking: 'Locking…', mcLocked: 'Locked',
+        mcSamples: 'Samples', mcMean: 'Mean μ', mcSigma: 'Spread σ', mcCI: '95% CI',
+        successLabel: 'Success rate',
+        tips: [
           'Good chance to close in profit.',
           'Good signal for a careful play.',
           'Now is a good time to enter.',
           'High chance of profit.',
           'Good opportunity to place a bet.'
         ],
-
-        // 2.01×–3.00×
-        tips_2_3:[
+        tips_2_3: [
           'The risk–reward balance looks good right now.',
           'The chance of a calm profit is high.',
           'Medium risk — good timing.',
           'Better to follow the plan, no rush.',
           'You can enter with moderate risk.'
         ],
-
-        // 3.01×–5.00×
-        tips_3_5:[
+        tips_3_5: [
           'Cash out earlier — do not push it to the limit.',
           'Better reduce the stake amount.',
           'There is a chance, but this range requires caution.',
           'Risk is above average — bet only with a plan.',
           'There is potential, but do not raise expectations too much.'
         ],
-
-        // 5.01×–10.00×
-        tips_5_10:[
+        tips_5_10: [
           'Risk is high — bet only the minimum amount.',
           'Enter only with strict plan discipline.',
           'Potential is high, but the risk is already serious.',
           'A bet is possible, but only with risk buffer.',
           'Do not raise expectations — this is a risky range.'
         ],
-
-        // 10.01×–20.00×
-        tips_10_20:[
+        tips_10_20: [
           'Very high risk — enter only with the minimum amount.',
           'Do not increase the stake — the risk probability is too high.',
           'If you have doubts, it is better to skip this coefficient.',
           'This is a high-risk zone — caution is mandatory.',
           'High coefficient detected — low probability of success.'
         ],
-
-        // 20.01×–50.00×
-        tips_20_50:[
+        tips_20_50: [
           'Critically high risk — entry is not recommended.',
           'Probability of success is extremely low — better skip it.',
           'Do not increase the stake — losses in this range happen quickly.',
@@ -1233,66 +851,52 @@
           'Extremely high coefficient detected — chance of success is minimal.'
         ]
       },
-
       pl: {
-        langName:'Polski', langTag:'pl', dir:'ltr',
-        title:'PredictorPro – Aviator', back:'Wstecz', usersOnline:'Użytkownicy online',
-        support:'Wsparcie', langCaption:'Język', forecastTitle:'Prognoza „Aviator”',
-        btnGet:'Pobierz prognozę', wait:'Analizowanie danych',
-        faqTitle:'Zasady gry „Aviator”', faqText:'Gra „Aviator” podaje prognozy kursów na następną rundę.',
-        historyTitle:'Historia ostatnich prognoz', rights:'Wszelkie prawa zastrzeżone.',
-        mcTitle:'Monte Carlo', mcStatus:'Próbkowanie…', mcLocking:'Zamykanie…', mcLocked:'Zablokowane',
-        mcSamples:'Próbki', mcMean:'Średnia μ', mcSigma:'Rozrzut σ', mcCI:'PU 95%',
-
-        successLabel:'Procent skuteczności',
-
-        // 1.00×–2.00×
-        tips:[
+        langName: 'Polski', langTag: 'pl', dir: 'ltr',
+        title: 'PredictorPro – Aviator', back: 'Wstecz', usersOnline: 'Użytkownicy online',
+        support: 'Wsparcie', langCaption: 'Język', forecastTitle: 'Prognoza „Aviator”',
+        btnGet: 'Pobierz prognozę', wait: 'Analizowanie danych',
+        faqTitle: 'Zasady gry „Aviator”', faqText: 'Gra „Aviator” podaje prognozy kursów na następną rundę. Kliknij „Pobierz prognozę”, poczekaj na wynik i zabezpiecz zysk.',
+        historyTitle: 'Historia ostatnich prognoz', rights: 'Wszelkie prawa zastrzeżone.',
+        mcTitle: 'Monte Carlo', mcStatus: 'Próbkowanie…', mcLocking: 'Zamykanie…', mcLocked: 'Zablokowane',
+        mcSamples: 'Próbki', mcMean: 'Średnia μ', mcSigma: 'Rozrzut σ', mcCI: 'PU 95%',
+        successLabel: 'Procent skuteczności',
+        tips: [
           'Duża szansa na zamknięcie na plusie.',
           'Dobry sygnał do ostrożnej gry.',
           'To dobry moment na wejście.',
           'Wysoka szansa na zysk.',
           'Dobra okazja do postawienia stawki.'
         ],
-
-        // 2.01×–3.00×
-        tips_2_3:[
+        tips_2_3: [
           'Balans ryzyka i zysku jest teraz dobry.',
           'Szansa na spokojny plus jest wysoka.',
           'Średnie ryzyko — dobry moment.',
           'Lepiej trzymać się planu bez pośpiechu.',
           'Można wejść z umiarkowanym ryzykiem.'
         ],
-
-        // 3.01×–5.00×
-        tips_3_5:[
+        tips_3_5: [
           'Zrealizuj wcześniej — nie ciągnij do granicy.',
           'Lepiej zmniejszyć kwotę stawki.',
           'Szansa jest, ale ten zakres wymaga ostrożności.',
           'Ryzyko powyżej średniej — stawiaj tylko według planu.',
           'Potencjał jest, ale nie zawyżaj oczekiwań.'
         ],
-
-        // 5.01×–10.00×
-        tips_5_10:[
+        tips_5_10: [
           'Ryzyko jest wysokie — stawiaj tylko minimalną kwotę.',
           'Wchodź tylko przy ścisłym trzymaniu się planu.',
           'Potencjał jest wysoki, ale ryzyko jest już poważne.',
           'Stawka jest możliwa, ale tylko z zapasem na ryzyko.',
           'Nie zawyżaj oczekiwań — to ryzykowny zakres.'
         ],
-
-        // 10.01×–20.00×
-        tips_10_20:[
+        tips_10_20: [
           'Bardzo wysokie ryzyko — wchodź tylko minimalną kwotą.',
           'Nie zwiększaj kwoty — prawdopodobieństwo ryzyka jest zbyt wysokie.',
           'Jeśli masz wątpliwości — lepiej pominąć ten współczynnik.',
           'To strefa podwyższonego ryzyka — ostrożność jest obowiązkowa.',
           'Wykryto wysoki współczynnik — niskie prawdopodobieństwo sukcesu.'
         ],
-
-        // 20.01×–50.00×
-        tips_20_50:[
+        tips_20_50: [
           'Krytycznie wysokie ryzyko — wejście nie jest zalecane.',
           'Prawdopodobieństwo sukcesu jest skrajnie niskie — lepiej pominąć.',
           'Nie zwiększaj kwoty — straty w tym zakresie pojawiają się szybko.',
@@ -1300,66 +904,52 @@
           'Wykryto ekstremalnie wysoki współczynnik — szansa sukcesu jest minimalna.'
         ]
       },
-
       fr: {
-        langName:'Français', langTag:'fr', dir:'ltr',
-        title:'PredictorPro – Aviator', back:'Retour', usersOnline:'Utilisateurs en ligne',
-        support:'Support', langCaption:'Langue', forecastTitle:'Prévision « Aviator »',
-        btnGet:'Obtenir une prévision', wait:'Analyse des données',
-        faqTitle:'Règles du jeu « Aviator »', faqText:'Le jeu « Aviator » fournit des prévisions de cotes pour la prochaine manche.',
-        historyTitle:'Historique des dernières prévisions', rights:'Tous droits réservés.',
-        mcTitle:'Monte Carlo', mcStatus:'Échantillonnage…', mcLocking:'Verrouillage…', mcLocked:'Verrouillé',
-        mcSamples:'Échantillons', mcMean:'Moyenne μ', mcSigma:'Dispersion σ', mcCI:'IC 95%',
-
-        successLabel:'Taux de réussite',
-
-        // 1.00×–2.00×
-        tips:[
+        langName: 'Français', langTag: 'fr', dir: 'ltr',
+        title: 'PredictorPro – Aviator', back: 'Retour', usersOnline: 'Utilisateurs en ligne',
+        support: 'Support', langCaption: 'Langue', forecastTitle: 'Prévision « Aviator »',
+        btnGet: 'Obtenir une prévision', wait: 'Analyse des données',
+        faqTitle: 'Règles du jeu « Aviator »', faqText: 'Le jeu « Aviator » fournit des prévisions de cotes pour la prochaine manche. Cliquez sur « Obtenir une prévision », attendez le résultat et sécurisez vos gains.',
+        historyTitle: 'Historique des dernières prévisions', rights: 'Tous droits réservés.',
+        mcTitle: 'Monte Carlo', mcStatus: 'Échantillonnage…', mcLocking: 'Verrouillage…', mcLocked: 'Verrouillé',
+        mcSamples: 'Échantillons', mcMean: 'Moyenne μ', mcSigma: 'Dispersion σ', mcCI: 'IC 95%',
+        successLabel: 'Taux de réussite',
+        tips: [
           'Bonne chance de clôturer en profit.',
           'Bon signal pour jouer prudemment.',
           'C’est un bon moment pour entrer.',
           'Forte chance de gain.',
           'Bonne opportunité pour miser.'
         ],
-
-        // 2.01×–3.00×
-        tips_2_3:[
+        tips_2_3: [
           'L’équilibre risque/gain est bon en ce moment.',
           'La probabilité d’un gain tranquille est élevée.',
           'Risque moyen — le moment est propice.',
           'Mieux vaut suivre le plan sans se presser.',
           'On peut entrer avec un risque modéré.'
         ],
-
-        // 3.01×–5.00×
-        tips_3_5:[
+        tips_3_5: [
           'Encaisse plus tôt — ne pousse pas jusqu’à la limite.',
           'Mieux vaut réduire le montant de la mise.',
           'Il y a une chance, mais cette plage demande de la prudence.',
           'Risque au-dessus de la moyenne — mise seulement selon le plan.',
           'Il y a du potentiel, mais ne hausse pas trop les attentes.'
         ],
-
-        // 5.01×–10.00×
-        tips_5_10:[
+        tips_5_10: [
           'Le risque est élevé — mise seulement le minimum.',
           'Entre uniquement avec un respect strict du plan.',
           'Le potentiel est élevé, mais le risque est déjà sérieux.',
           'La mise est possible, mais seulement avec une marge de risque.',
           'Ne hausse pas les attentes — cette plage est risquée.'
         ],
-
-        // 10.01×–20.00×
-        tips_10_20:[
+        tips_10_20: [
           'Risque très élevé — entre seulement avec la mise minimale.',
           'N’augmente pas la mise — la probabilité de risque est trop élevée.',
           'Si tu as des doutes, mieux vaut passer cette cote.',
           'C’est une zone de risque élevé — la prudence est obligatoire.',
           'Cote élevée détectée — faible probabilité de réussite.'
         ],
-
-        // 20.01×–50.00×
-        tips_20_50:[
+        tips_20_50: [
           'Risque critique — l’entrée n’est pas recommandée.',
           'La probabilité de réussite est extrêmement faible — mieux vaut passer.',
           'N’augmente pas la mise — les pertes dans cette plage arrivent vite.',
@@ -1371,45 +961,39 @@
 
     const htmlEl = document.documentElement;
     const docTitle = document.getElementById('docTitle');
-
     const langBtn = document.getElementById('langBtn');
     const langBtnLabel = document.getElementById('langBtnLabel');
     const langCaptionEl = document.getElementById('langCaption');
-
+    const langModalTitle = document.getElementById('langModalTitle');
     const supportLabelTop = document.getElementById('supportLabelTop');
     const onlineTooltipEl = document.getElementById('onlineTooltip');
-
+    const navBackLabel = document.getElementById('navBackLabel');
     const forecastTitleEl = document.getElementById('forecastTitle');
-    const fetchBtn        = document.getElementById('fetchBtn');
-    const historyTitleEl  = document.getElementById('historyTitle');
-
+    const fetchBtn = document.getElementById('fetchBtn');
+    const historyTitleEl = document.getElementById('historyTitle');
+    const historyCountEl = document.getElementById('historyCount');
     const faqTitleEl = document.getElementById('faqTitle');
-    const faqTextEl  = document.getElementById('faqText');
-
+    const faqTextEl = document.getElementById('faqText');
     const rightsEl = document.getElementById('rightsLabel');
-
     const mobileLangText = document.getElementById('mobileLangText');
+    const mobileLangValue = document.getElementById('mobileLangValue');
     const mobileSupportText = document.getElementById('mobileSupportText');
-
     const langBackText = document.getElementById('langBackText');
-    const faqBackText  = document.getElementById('faqBackText');
+    const faqBackText = document.getElementById('faqBackText');
 
     const analysisLayer = document.getElementById('analysisLayer');
-    const resultLayer   = document.getElementById('resultLayer');
+    const resultLayer = document.getElementById('resultLayer');
     const analysisLabel = document.getElementById('analysisLabel');
-    const coefTextEl    = document.getElementById('coefText');
-
+    const coefTextEl = document.getElementById('coefText');
     const successTextEl = document.getElementById('successText');
-    const tipTextEl     = document.getElementById('tipText');
+    const tipTextEl = document.getElementById('tipText');
 
-    // Monte Carlo elements
     const mcTitleEl = document.getElementById('mcTitle');
     const mcStatusEl = document.getElementById('mcStatus');
     const mcLabelSamplesEl = document.getElementById('mcLabelSamples');
     const mcLabelMeanEl = document.getElementById('mcLabelMean');
     const mcLabelSigmaEl = document.getElementById('mcLabelSigma');
     const mcLabelConfEl = document.getElementById('mcLabelConf');
-
     const mcSamplesEl = document.getElementById('mcSamples');
     const mcMeanEl = document.getElementById('mcMean');
     const mcSigmaEl = document.getElementById('mcSigma');
@@ -1420,45 +1004,31 @@
 
     let currentLang = 'es';
     let WAIT_BASE = I18N.es.wait;
-
-    let MC_TXT = {
-      status: I18N.es.mcStatus,
-      locking: I18N.es.mcLocking,
-      locked: I18N.es.mcLocked
-    };
-
-    let SUCCESS_LABEL = I18N.es.successLabel || 'Success rate';
-
-    // ✅ советы по диапазонам (1_2, 2_3, 3_5, 5_10, 10_20, 20_50)
+    let MC_TXT = { status: I18N.es.mcStatus, locking: I18N.es.mcLocking, locked: I18N.es.mcLocked };
+    let SUCCESS_LABEL = I18N.es.successLabel;
     let TIP_MAP = { '1_2': [], '2_3': [], '3_5': [], '5_10': [], '10_20': [], '20_50': [] };
-
-    // last meta to refresh on language change
     let lastResultMeta = null;
 
-    function showAnalyzing(){
+    function showAnalyzing() {
       resultLayer.classList.add('hidden');
       resultLayer.classList.remove('result-pulse');
       setResultMeta(null);
       analysisLayer.classList.remove('hidden');
     }
 
-    function showResult(coef, meta){
+    function showResult(coef, meta) {
       stopMonteCarloOverlay();
       analysisLayer.classList.add('hidden');
-
       coefTextEl.textContent = coef;
-
       setResultMeta(meta);
-
       resultLayer.classList.remove('hidden');
-
       resultLayer.classList.remove('result-pulse');
       void resultLayer.offsetWidth;
       resultLayer.classList.add('result-pulse');
-      setTimeout(() => resultLayer.classList.remove('result-pulse'), 950);
+      setTimeout(() => resultLayer.classList.remove('result-pulse'), 900);
     }
 
-    function hideOverlays(){
+    function hideOverlays() {
       stopMonteCarloOverlay();
       analysisLayer.classList.add('hidden');
       resultLayer.classList.add('hidden');
@@ -1466,72 +1036,65 @@
       setResultMeta(null);
     }
 
-    function applyLang(code){
-      const dict = I18N[code] || I18N.es;
-      currentLang = (I18N[code] ? code : 'es');
+    function applyLang(code) {
+      currentLang = I18N[code] ? code : 'es';
+      const dict = I18N[currentLang];
 
       htmlEl.lang = dict.langTag;
-      htmlEl.dir  = dict.dir;
-
+      htmlEl.dir = dict.dir;
       docTitle.textContent = dict.title;
 
       langBtnLabel.textContent = dict.langName;
-      langBtn.setAttribute('aria-label', dict.langName);
+      langBtn.setAttribute('aria-label', dict.langCaption);
+      langCaptionEl.textContent = dict.langCaption;
+      langModalTitle.textContent = dict.langCaption;
 
-      langCaptionEl.textContent = dict.langCaption || 'Language';
+      supportLabelTop.textContent = dict.support;
+      mobileSupportText.textContent = dict.support;
+      mobileLangText.textContent = dict.langCaption;
+      mobileLangValue.textContent = dict.langName;
+      onlineTooltipEl.textContent = dict.usersOnline;
+      navBackLabel.textContent = dict.back;
+      langBackText.textContent = dict.back;
+      faqBackText.textContent = dict.back;
 
-      supportLabelTop.textContent = dict.support || 'Support';
-      mobileSupportText.textContent = dict.support || 'Support';
-      mobileLangText.textContent = dict.langCaption || 'Language';
+      forecastTitleEl.textContent = dict.forecastTitle;
+      fetchBtn.textContent = dict.btnGet;
+      historyTitleEl.textContent = dict.historyTitle;
+      faqTitleEl.textContent = dict.faqTitle;
+      faqTextEl.textContent = dict.faqText;
+      rightsEl.textContent = dict.rights;
 
-      onlineTooltipEl.textContent = dict.usersOnline || 'Users online';
-
-      langBackText.textContent = dict.back || 'Back';
-      faqBackText.textContent  = dict.back || 'Back';
-
-      forecastTitleEl.textContent = dict.forecastTitle || '';
-
-      fetchBtn.textContent = dict.btnGet || 'Get prediction';
-      historyTitleEl.textContent = dict.historyTitle || 'History';
-
-      faqTitleEl.textContent = dict.faqTitle || 'FAQ';
-      faqTextEl.textContent  = dict.faqText || '';
-
-      rightsEl.textContent = dict.rights || '';
-
-      WAIT_BASE = dict.wait || 'Analyzing data';
+      WAIT_BASE = dict.wait;
       analysisLabel.textContent = WAIT_BASE;
 
-      mcTitleEl.textContent = dict.mcTitle || 'Monte Carlo';
-      mcLabelSamplesEl.textContent = dict.mcSamples || 'Samples';
-      mcLabelMeanEl.textContent = dict.mcMean || 'Mean μ';
-      mcLabelSigmaEl.textContent = dict.mcSigma || 'Spread σ';
-      mcLabelConfEl.textContent = dict.mcCI || '95% CI';
-
-      MC_TXT = {
-        status: dict.mcStatus || 'Sampling…',
-        locking: dict.mcLocking || 'Locking…',
-        locked: dict.mcLocked || 'Locked'
-      };
-
-      SUCCESS_LABEL = dict.successLabel || 'Success rate';
+      mcTitleEl.textContent = dict.mcTitle;
+      mcLabelSamplesEl.textContent = dict.mcSamples;
+      mcLabelMeanEl.textContent = dict.mcMean;
+      mcLabelSigmaEl.textContent = dict.mcSigma;
+      mcLabelConfEl.textContent = dict.mcCI;
+      MC_TXT = { status: dict.mcStatus, locking: dict.mcLocking, locked: dict.mcLocked };
+      SUCCESS_LABEL = dict.successLabel;
 
       TIP_MAP = {
-        '1_2': Array.isArray(dict.tips) ? dict.tips.slice() : [],
-        '2_3': Array.isArray(dict.tips_2_3) ? dict.tips_2_3.slice() : [],
-        '3_5': Array.isArray(dict.tips_3_5) ? dict.tips_3_5.slice() : [],
-        '5_10': Array.isArray(dict.tips_5_10) ? dict.tips_5_10.slice() : [],
-        '10_20': Array.isArray(dict.tips_10_20) ? dict.tips_10_20.slice() : [],
-        '20_50': Array.isArray(dict.tips_20_50) ? dict.tips_20_50.slice() : []
+        '1_2': dict.tips.slice(),
+        '2_3': dict.tips_2_3.slice(),
+        '3_5': dict.tips_3_5.slice(),
+        '5_10': dict.tips_5_10.slice(),
+        '10_20': dict.tips_10_20.slice(),
+        '20_50': dict.tips_20_50.slice()
       };
 
-      if (lastResultMeta){
-        setResultMeta(lastResultMeta);
-      } else {
-        setResultMeta(null);
-      }
+      langModalList.querySelectorAll('.lang-item').forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('bg-emerald-500/15', isActive);
+        btn.classList.toggle('text-emerald-300', isActive);
+        const dot = btn.querySelector('.lang-check');
+        if (dot) dot.classList.toggle('hidden', !isActive);
+      });
 
-      try { localStorage.setItem('preferredLang', currentLang); } catch(_){}
+      setResultMeta(lastResultMeta);
+      try { localStorage.setItem('preferredLang', currentLang); } catch (_) {}
     }
 
     /* ==== Онлайн-индикатор ==== */
@@ -1539,72 +1102,52 @@
     const MIN_USERS = 20;
     const MAX_USERS = 80;
     const LS_KEY = 'pp_online_users_v1';
-    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
-    let saved = null;
-    try { saved = parseInt(localStorage.getItem(LS_KEY), 10); } catch(_) {}
-    let currentUsers = Number.isFinite(saved) ? clamp(saved, MIN_USERS, MAX_USERS)
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+    let savedUsers = null;
+    try { savedUsers = parseInt(localStorage.getItem(LS_KEY), 10); } catch (_) {}
+    let currentUsers = Number.isFinite(savedUsers)
+      ? clamp(savedUsers, MIN_USERS, MAX_USERS)
       : Math.floor(MIN_USERS + Math.random() * (MAX_USERS - MIN_USERS + 1));
     usersEl.textContent = currentUsers;
-    try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch(_) {}
+    try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch (_) {}
+
     function updateUsers() {
       const step = 1 + Math.floor(Math.random() * 3);
-      const dir  = Math.random() < 0.5 ? -1 : 1;
+      const dir = Math.random() < 0.5 ? -1 : 1;
       currentUsers = clamp(currentUsers + dir * step, MIN_USERS, MAX_USERS);
       usersEl.textContent = currentUsers;
-      try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch(_) {}
+      try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch (_) {}
     }
     setInterval(updateUsers, 5000);
 
-    /* ===== Язык: модалка по центру ===== */
+    /* ==== Модалки и мобильное меню ==== */
     const langOverlay = document.getElementById('langOverlay');
     const langOverlayBg = document.getElementById('langOverlayBg');
     const langBackBtn = document.getElementById('langBackBtn');
     const langModalList = document.getElementById('langModalList');
 
-    function openLangMenu(){
-      langOverlay.classList.remove('hidden');
-      langBtn.setAttribute('aria-expanded','true');
-    }
-    function closeLangMenu(){
-      langOverlay.classList.add('hidden');
-      langBtn.setAttribute('aria-expanded','false');
-    }
+    function openLangMenu() { langOverlay.classList.remove('hidden'); langBtn.setAttribute('aria-expanded', 'true'); }
+    function closeLangMenu() { langOverlay.classList.add('hidden'); langBtn.setAttribute('aria-expanded', 'false'); }
 
-    langBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = !langOverlay.classList.contains('hidden');
-      if (isOpen) closeLangMenu(); else openLangMenu();
-    });
+    langBtn.addEventListener('click', (e) => { e.stopPropagation(); langOverlay.classList.contains('hidden') ? openLangMenu() : closeLangMenu(); });
     langBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLangMenu(); });
-    langOverlayBg.addEventListener('click', () => closeLangMenu());
-
-    langModalList.addEventListener('click', (e) => e.stopPropagation());
-    langModalList.querySelectorAll('button[data-lang]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const code = btn.getAttribute('data-lang') || 'es';
-        applyLang(code);
-        closeLangMenu();
-      });
+    langOverlayBg.addEventListener('click', closeLangMenu);
+    langModalList.querySelectorAll('button[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => { applyLang(btn.getAttribute('data-lang') || 'es'); closeLangMenu(); });
     });
 
-    /* ===== FAQ ===== */
     const faqOverlay = document.getElementById('faqOverlay');
     const faqOverlayBg = document.getElementById('faqOverlayBg');
     const faqBackBtn = document.getElementById('faqBackBtn');
     const faqBtnTopEl = document.getElementById('faqButtonTop');
 
-    function openFaq(){ faqOverlay.classList.remove('hidden'); }
-    function closeFaq(){ faqOverlay.classList.add('hidden'); }
-    function toggleFaq(){
-      const isOpen = !faqOverlay.classList.contains('hidden');
-      if (isOpen) closeFaq(); else openFaq();
-    }
-    faqBtnTopEl.addEventListener('click', (e) => { e.stopPropagation(); toggleFaq(); });
+    function openFaq() { faqOverlay.classList.remove('hidden'); }
+    function closeFaq() { faqOverlay.classList.add('hidden'); }
+    faqBtnTopEl.addEventListener('click', (e) => { e.stopPropagation(); faqOverlay.classList.contains('hidden') ? openFaq() : closeFaq(); });
     faqBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeFaq(); });
-    faqOverlayBg.addEventListener('click', () => closeFaq());
-    document.getElementById('faqPanel').addEventListener('click', (e) => e.stopPropagation());
+    faqOverlayBg.addEventListener('click', closeFaq);
 
-    /* ===== Mobile menu ===== */
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const mobileMenuWrap = document.getElementById('mobileMenuWrap');
     const mobileMenuBg = document.getElementById('mobileMenuBg');
@@ -1612,84 +1155,58 @@
     const mobileFaqBtn = document.getElementById('mobileFaqBtn');
     const mobileSupportBtn = document.getElementById('mobileSupportBtn');
 
-    function openMobileMenu(){
-      mobileMenuWrap.classList.add('open');
-      mobileMenuToggle.classList.add('open');
-      mobileMenuToggle.setAttribute('aria-expanded','true');
-    }
-    function closeMobileMenu(){
-      mobileMenuWrap.classList.remove('open');
-      mobileMenuToggle.classList.remove('open');
-      mobileMenuToggle.setAttribute('aria-expanded','false');
-    }
-    function toggleMobileMenu(){
-      const isOpen = mobileMenuWrap.classList.contains('open');
-      if (isOpen) closeMobileMenu(); else openMobileMenu();
-    }
+    function openMobileMenu() { mobileMenuWrap.classList.add('open'); mobileMenuToggle.classList.add('open'); mobileMenuToggle.setAttribute('aria-expanded', 'true'); }
+    function closeMobileMenu() { mobileMenuWrap.classList.remove('open'); mobileMenuToggle.classList.remove('open'); mobileMenuToggle.setAttribute('aria-expanded', 'false'); }
 
-    mobileMenuToggle.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileMenu(); });
-    mobileMenuBg.addEventListener('click', () => closeMobileMenu());
-
+    mobileMenuToggle.addEventListener('click', (e) => { e.stopPropagation(); mobileMenuWrap.classList.contains('open') ? closeMobileMenu() : openMobileMenu(); });
+    mobileMenuBg.addEventListener('click', closeMobileMenu);
     mobileLangBtn.addEventListener('click', () => { closeMobileMenu(); openLangMenu(); });
-    mobileFaqBtn.addEventListener('click', () => { closeMobileMenu(); toggleFaq(); });
-    mobileSupportBtn.addEventListener('click', () => closeMobileMenu());
+    mobileFaqBtn.addEventListener('click', () => { closeMobileMenu(); openFaq(); });
+    mobileSupportBtn.addEventListener('click', closeMobileMenu);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape'){
-        closeLangMenu();
-        closeFaq();
-        closeMobileMenu();
-      }
+      if (e.key === 'Escape') { closeLangMenu(); closeFaq(); closeMobileMenu(); }
     });
 
-    (function syncHeaderHeight(){
-      const root = document.documentElement;
+    (function syncHeaderHeight() {
       const headerEl = document.querySelector('header');
       if (!headerEl) return;
-      function update(){
-        const hh = headerEl.getBoundingClientRect().height;
-        root.style.setProperty('--pp-header-h', hh + 'px');
-      }
+      const update = () => { document.documentElement.style.setProperty('--pp-header-h', headerEl.getBoundingClientRect().height + 'px'); };
       window.addEventListener('resize', update);
       requestAnimationFrame(update);
-      setTimeout(update, 0);
     })();
 
-    (function initLang(){
+    (function initLang() {
       let code = 'es';
       try {
         const savedLang = localStorage.getItem('preferredLang');
         if (savedLang && I18N[savedLang]) code = savedLang;
-      } catch(_){}
+      } catch (_) {}
       applyLang(code);
     })();
 
     /* =========================================================
-       ✅ ГРАФИК: НЕ СБРАСЫВАЕТСЯ ПРИ F5 (localStorage state)
-       + оптимизация: меньше Math.random в фоне (bitPool + rand())
+       Живой свечной график + бинарный фон (сохраняется при F5)
        ========================================================= */
-    (function initVideoLikeChart(){
+    (function initVideoLikeChart() {
       const canvas = document.getElementById('chartCanvas');
       if (!canvas) return;
-
       const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
 
       const STORAGE_KEY = 'pp_aviator_chart_state_v2';
       const SAVE_EVERY_MS = 2000;
 
-      function safeParse(s){
-        try { return JSON.parse(s); } catch(_) { return null; }
-      }
-      function mulberry32(a){
-        return function(){
+      function safeParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
+      function mulberry32(a) {
+        return function () {
           let t = a += 0x6D2B79F5;
           t = Math.imul(t ^ (t >>> 15), t | 1);
           t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       }
-      function makeSeed(){
-        const x = (Date.now() ^ (Math.random()*1e9)) >>> 0;
+      function makeSeed() {
+        const x = (Date.now() ^ (Math.random() * 1e9)) >>> 0;
         return (x || 0xA5A5A5A5) >>> 0;
       }
 
@@ -1697,78 +1214,58 @@
       let W = 0, H = 0;
 
       const state = {
-        candles: [],
-        offsetX: 0,
-        lastT: performance.now(),
-        speed: 22,
-        step: 14,
-        w: 8,
-        base: 100,
-        seed: makeSeed(),
-        rng: null,
-        cols: 0,
-        colX: [],
-        colY: [],
-        colSpeed: [],
-        colPhase: [],
-        fontSize: 12,
-        lastRealTime: Date.now()
+        candles: [], offsetX: 0, lastT: performance.now(),
+        speed: 22, step: 14, w: 8, base: 100,
+        seed: makeSeed(), rng: null,
+        cols: 0, colX: [], colY: [], colSpeed: [], colPhase: [],
+        fontSize: 12, lastRealTime: Date.now()
       };
       state.rng = mulberry32(state.seed);
-
-      function rand(){ return state.rng(); }
+      function rand() { return state.rng(); }
 
       const BIT_POOL_SIZE = 2048;
-      const bitPool = new Array(BIT_POOL_SIZE);
-      for (let i=0; i<BIT_POOL_SIZE; i++) bitPool[i] = (rand() < 0.5) ? '0' : '1';
+      const bitPool = Array.from({ length: BIT_POOL_SIZE }, () => (rand() < 0.5 ? '0' : '1'));
       let bitIdx = 0;
 
       const dotPatternCanvas = document.createElement('canvas');
       dotPatternCanvas.width = 8;
       dotPatternCanvas.height = 8;
       const pctx = dotPatternCanvas.getContext('2d');
-      pctx.clearRect(0,0,8,8);
       pctx.fillStyle = 'rgba(255,255,255,.22)';
-      pctx.fillRect(1,1,1,1);
-      pctx.fillRect(5,3,1,1);
-      pctx.fillRect(3,6,1,1);
+      pctx.fillRect(1, 1, 1, 1);
+      pctx.fillRect(5, 3, 1, 1);
+      pctx.fillRect(3, 6, 1, 1);
       let dotPattern = null;
 
       let restored = false;
-      const savedState = safeParse((function(){ try { return localStorage.getItem(STORAGE_KEY); } catch(_) { return null; } })());
+      const savedState = safeParse((() => { try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; } })());
 
-      function isValidSaved(s){
-        return s && typeof s === 'object'
-          && Array.isArray(s.candles)
-          && typeof s.offsetX === 'number'
-          && typeof s.seed === 'number'
-          && typeof s.lastRealTime === 'number';
+      function isValidSaved(s) {
+        return s && typeof s === 'object' && Array.isArray(s.candles)
+          && typeof s.offsetX === 'number' && typeof s.seed === 'number' && typeof s.lastRealTime === 'number';
       }
 
-      function restore(){
+      function restore() {
         if (!isValidSaved(savedState)) return;
         state.seed = (savedState.seed >>> 0) || makeSeed();
         state.rng = mulberry32(state.seed);
-
         state.candles = savedState.candles
-          .filter(c => c && typeof c.open==='number' && typeof c.close==='number' && typeof c.high==='number' && typeof c.low==='number')
+          .filter(c => c && typeof c.open === 'number' && typeof c.close === 'number' && typeof c.high === 'number' && typeof c.low === 'number')
           .slice(0, 800);
         state.offsetX = Number.isFinite(savedState.offsetX) ? savedState.offsetX : 0;
-        state.base = Number.isFinite(savedState.base) ? savedState.base : (100 + rand()*20);
-
-        if (Array.isArray(savedState.colY) && Array.isArray(savedState.colSpeed) && Array.isArray(savedState.colPhase) && Array.isArray(savedState.colX)){
-          state.colX = savedState.colX.map(n => +n).filter(Number.isFinite).slice(0, 500);
-          state.colY = savedState.colY.map(n => +n).filter(Number.isFinite).slice(0, 500);
-          state.colSpeed = savedState.colSpeed.map(n => +n).filter(Number.isFinite).slice(0, 500);
-          state.colPhase = savedState.colPhase.map(n => +n).filter(Number.isFinite).slice(0, 500);
+        state.base = Number.isFinite(savedState.base) ? savedState.base : (100 + rand() * 20);
+        if (Array.isArray(savedState.colY) && Array.isArray(savedState.colSpeed) && Array.isArray(savedState.colPhase) && Array.isArray(savedState.colX)) {
+          state.colX = savedState.colX.map(Number).filter(Number.isFinite).slice(0, 500);
+          state.colY = savedState.colY.map(Number).filter(Number.isFinite).slice(0, 500);
+          state.colSpeed = savedState.colSpeed.map(Number).filter(Number.isFinite).slice(0, 500);
+          state.colPhase = savedState.colPhase.map(Number).filter(Number.isFinite).slice(0, 500);
         }
         state.fontSize = Number.isFinite(savedState.fontSize) ? savedState.fontSize : state.fontSize;
-
         state.lastRealTime = Number.isFinite(savedState.lastRealTime) ? savedState.lastRealTime : Date.now();
         restored = state.candles.length > 10;
       }
 
-      function rndHeavy(){
+      function rndHeavy() {
         const r = rand();
         if (r < 0.70) return (rand() - 0.5) * 1.4;
         if (r < 0.92) return (rand() - 0.5) * 3.2;
@@ -1776,246 +1273,173 @@
         return (rand() - 0.5) * 10.0;
       }
 
-      function genCandle(prevClose){
+      function genCandle(prevClose) {
         const o = prevClose;
-        const delta = rndHeavy();
-        const c = prevClose + delta;
-
+        const c = prevClose + rndHeavy();
         const wig = Math.abs(rndHeavy()) * 0.9 + 0.6;
-        const hi = Math.max(o,c) + wig * (0.7 + rand());
-        const lo = Math.min(o,c) - wig * (0.7 + rand());
-
-        return { open:o, close:c, high:hi, low:lo };
+        return { open: o, close: c, high: Math.max(o, c) + wig * (0.7 + rand()), low: Math.min(o, c) - wig * (0.7 + rand()) };
       }
 
-      function ensureCandlesLen(need){
-        if (state.candles.length === 0){
-          state.base = 100 + rand()*20;
+      function ensureCandlesLen(need) {
+        if (!state.candles.length) {
+          state.base = 100 + rand() * 20;
           let prev = state.base;
-          for (let i=0; i<need; i++){
-            const c = genCandle(prev);
-            state.candles.push(c);
-            prev = c.close;
-          }
+          for (let i = 0; i < need; i++) { const c = genCandle(prev); state.candles.push(c); prev = c.close; }
           return;
         }
-        if (state.candles.length < need){
+        if (state.candles.length < need) {
           let prev = state.candles[state.candles.length - 1]?.close ?? state.base;
-          while (state.candles.length < need){
-            const c = genCandle(prev);
-            state.candles.push(c);
-            prev = c.close;
-          }
-        } else if (state.candles.length > need){
+          while (state.candles.length < need) { const c = genCandle(prev); state.candles.push(c); prev = c.close; }
+        } else if (state.candles.length > need) {
           state.candles = state.candles.slice(state.candles.length - need);
         }
       }
 
-      function initBinaryCols(){
+      function initBinaryCols() {
         state.fontSize = Math.max(11, Math.min(14, Math.floor(W / 30))) || 12;
         const colW = Math.max(10, Math.floor(state.fontSize * 0.95));
-
         const targetCols = Math.max(10, Math.floor(W / colW));
         state.cols = targetCols;
 
-        function padOrTrim(arr, makeFn){
+        function padOrTrim(arr, makeFn) {
           if (!Array.isArray(arr)) arr = [];
-          if (arr.length < targetCols){
-            for (let i=arr.length; i<targetCols; i++) arr.push(makeFn(i));
-          } else if (arr.length > targetCols){
-            arr = arr.slice(0, targetCols);
-          }
-          return arr;
+          while (arr.length < targetCols) arr.push(makeFn(arr.length));
+          return arr.slice(0, targetCols);
         }
 
-        state.colX = padOrTrim(state.colX, (i)=> i*colW + (rand()*2 - 1));
-        state.colY = padOrTrim(state.colY, (_)=> rand() * H);
-        state.colSpeed = padOrTrim(state.colSpeed, (_)=> 18 + rand() * 34);
-        state.colPhase = padOrTrim(state.colPhase, (_)=> rand() * Math.PI * 2);
-
-        for (let i=0; i<targetCols; i++){
-          state.colX[i] = i*colW + (rand()*2 - 1);
-        }
+        state.colX = padOrTrim(state.colX, i => i * colW + (rand() * 2 - 1));
+        state.colY = padOrTrim(state.colY, () => rand() * H);
+        state.colSpeed = padOrTrim(state.colSpeed, () => 18 + rand() * 34);
+        state.colPhase = padOrTrim(state.colPhase, () => rand() * Math.PI * 2);
+        for (let i = 0; i < targetCols; i++) state.colX[i] = i * colW + (rand() * 2 - 1);
       }
 
-      function resize(){
+      function resize() {
         const rect = canvas.getBoundingClientRect();
         W = Math.max(1, Math.floor(rect.width));
         H = Math.max(1, Math.floor(rect.height));
         dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-
-        canvas.width  = Math.floor(W * dpr);
+        canvas.width = Math.floor(W * dpr);
         canvas.height = Math.floor(H * dpr);
         canvas.style.width = W + 'px';
         canvas.style.height = H + 'px';
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         dotPattern = ctx.createPattern(dotPatternCanvas, 'repeat');
-
-        const need = Math.ceil(W / state.step) + 12;
-
-        ensureCandlesLen(need);
+        ensureCandlesLen(Math.ceil(W / state.step) + 12);
         if (!Number.isFinite(state.offsetX)) state.offsetX = 0;
-        state.offsetX = ((state.offsetX % state.step) + state.step) % state.step;
-        state.offsetX = -state.offsetX;
-
+        state.offsetX = -(((state.offsetX % state.step) + state.step) % state.step);
         initBinaryCols();
       }
 
-      function drawPanel(){
-        const g = ctx.createLinearGradient(0,0,0,H);
-        g.addColorStop(0, 'rgba(2,6,23,.92)');
-        g.addColorStop(1, 'rgba(1,15,9,.92)');
+      function drawPanel() {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(3, 8, 12, 0.96)');
+        g.addColorStop(1, 'rgba(2, 16, 11, 0.96)');
         ctx.fillStyle = g;
-        ctx.fillRect(0,0,W,H);
+        ctx.fillRect(0, 0, W, H);
       }
 
-      function drawBinaryBackground(dt){
+      function drawBinaryBackground(dt) {
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
-
-        const font = `${state.fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`;
-        ctx.font = font;
+        ctx.font = `${state.fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
         ctx.textBaseline = 'top';
-
         const tailLen = 9;
         const lineH = Math.floor(state.fontSize * 1.12);
 
-        for (let i=0; i<state.cols; i++){
+        for (let i = 0; i < state.cols; i++) {
           state.colY[i] += state.colSpeed[i] * dt;
-          state.colPhase[i] += dt * (0.9 + (rand()*0.4));
-          const xJit = Math.sin(state.colPhase[i]) * 0.6;
-
-          if (state.colY[i] > H + tailLen * lineH){
+          state.colPhase[i] += dt * (0.9 + rand() * 0.4);
+          if (state.colY[i] > H + tailLen * lineH) {
             state.colY[i] = -rand() * H * 0.35;
             state.colSpeed[i] = 18 + rand() * 34;
           }
-
-          const x = state.colX[i] + xJit;
+          const x = state.colX[i] + Math.sin(state.colPhase[i]) * 0.6;
           const headY = state.colY[i];
-
-          for (let t=0; t<tailLen; t++){
+          for (let t = 0; t < tailLen; t++) {
             const y = headY - t * lineH;
             if (y < -lineH || y > H) continue;
-
             bitIdx = (bitIdx + 1) & (BIT_POOL_SIZE - 1);
             const bit = bitPool[bitIdx];
-
-            const a = Math.max(0, 0.55 - t * 0.055);
-            const glow = Math.max(0, 0.38 - t * 0.04);
-
+            const a = Math.max(0, 0.48 - t * 0.05);
             ctx.save();
             ctx.globalAlpha = a;
-
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = `rgba(34,197,94,${glow})`;
-            ctx.fillStyle = `rgba(34,197,94,${a})`;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = `rgba(16, 185, 129, ${Math.max(0, 0.34 - t * 0.036)})`;
+            ctx.fillStyle = `rgba(52, 211, 153, ${a})`;
             ctx.fillText(bit, x, y);
-
-            if (t === 0 && rand() < 0.35){
-              ctx.globalAlpha = 0.22;
-              ctx.shadowBlur = 10;
-              ctx.shadowColor = 'rgba(255,255,255,.25)';
-              ctx.fillStyle = 'rgba(255,255,255,.22)';
-              ctx.fillText(bit, x + 0.2, y);
-            }
             ctx.restore();
           }
         }
-
         ctx.restore();
 
         ctx.save();
-        const fade = ctx.createLinearGradient(0,0,0,H);
-        fade.addColorStop(0, 'rgba(0,0,0,.35)');
+        const fade = ctx.createLinearGradient(0, 0, 0, H);
+        fade.addColorStop(0, 'rgba(0,0,0,.38)');
         fade.addColorStop(0.35, 'rgba(0,0,0,.10)');
-        fade.addColorStop(1, 'rgba(0,0,0,.22)');
+        fade.addColorStop(1, 'rgba(0,0,0,.24)');
         ctx.fillStyle = fade;
-        ctx.fillRect(0,0,W,H);
+        ctx.fillRect(0, 0, W, H);
         ctx.restore();
       }
 
-      function drawPerspectiveGrid(){
+      function drawPerspectiveGrid() {
         ctx.save();
-        ctx.globalAlpha = 0.32;
-
+        ctx.globalAlpha = 0.28;
         const slope = -0.20;
-        const spacing = Math.max(22, Math.floor(H/11));
+        const spacing = Math.max(22, Math.floor(H / 11));
         ctx.lineWidth = 1;
-
-        for (let y = -H; y < H*2; y += spacing){
+        for (let y = -H; y < H * 2; y += spacing) {
           ctx.beginPath();
-          ctx.strokeStyle = 'rgba(34,197,94,.28)';
+          ctx.strokeStyle = 'rgba(16,185,129,.26)';
           ctx.moveTo(0, y);
-          ctx.lineTo(W, y + W*slope);
+          ctx.lineTo(W, y + W * slope);
           ctx.stroke();
         }
-
-        const vSpacing = Math.max(28, Math.floor(W/9));
-        for (let x = -W; x < W*2; x += vSpacing){
+        const vSpacing = Math.max(28, Math.floor(W / 9));
+        for (let x = -W; x < W * 2; x += vSpacing) {
           ctx.beginPath();
-          ctx.strokeStyle = 'rgba(34,197,94,.18)';
+          ctx.strokeStyle = 'rgba(16,185,129,.16)';
           ctx.moveTo(x, 0);
-          ctx.lineTo(x + H*0.35, H);
+          ctx.lineTo(x + H * 0.35, H);
           ctx.stroke();
         }
-
-        ctx.globalAlpha = 0.48;
-        ctx.strokeStyle = 'rgba(34,197,94,.45)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(0, H*0.25);
-        ctx.lineTo(W, H*0.25 + W*slope);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(0, H*0.55);
-        ctx.lineTo(W, H*0.55 + W*slope);
-        ctx.stroke();
-
         ctx.restore();
       }
 
-      function drawCandles(){
+      function drawCandles() {
         const topPad = 14;
         const midSplit = Math.floor(H * 0.62);
         const bottomTop = midSplit + 8;
 
         let minV = Infinity, maxV = -Infinity;
-        for (const c of state.candles){
+        for (const c of state.candles) {
           minV = Math.min(minV, c.low);
           maxV = Math.max(maxV, c.high);
         }
         const pad = (maxV - minV) * 0.12 + 0.8;
         minV -= pad; maxV += pad;
 
-        function yFor(v){
-          const t = (v - minV) / (maxV - minV + 1e-9);
-          return topPad + (1 - t) * (midSplit - topPad);
-        }
+        const yFor = v => topPad + (1 - (v - minV) / (maxV - minV + 1e-9)) * (midSplit - topPad);
 
-        for (let i=0; i<state.candles.length; i++){
+        for (let i = 0; i < state.candles.length; i++) {
           const c = state.candles[i];
           const x = state.offsetX + i * state.step;
           if (x < -state.step || x > W + state.step) continue;
 
           const up = c.close >= c.open;
-          const wickCol = up ? 'rgba(34,197,94,.95)' : 'rgba(239,68,68,.95)';
-          const bodyCol = up ? 'rgba(34,197,94,.85)' : 'rgba(239,68,68,.85)';
+          const wickCol = up ? 'rgba(52,211,153,.95)' : 'rgba(248,113,113,.95)';
+          const bodyCol = up ? 'rgba(16,185,129,.88)' : 'rgba(239,68,68,.85)';
 
-          const yO = yFor(c.open);
-          const yC = yFor(c.close);
-          const yH = yFor(c.high);
-          const yL = yFor(c.low);
-
+          const yO = yFor(c.open), yC = yFor(c.close), yH = yFor(c.high), yL = yFor(c.low);
           ctx.save();
-          ctx.shadowBlur = 14;
-          ctx.shadowColor = up ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.45)';
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = up ? 'rgba(16,185,129,.45)' : 'rgba(239,68,68,.42)';
           ctx.strokeStyle = wickCol;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.moveTo(x + state.w/2, yH);
-          ctx.lineTo(x + state.w/2, yL);
+          ctx.moveTo(x + state.w / 2, yH);
+          ctx.lineTo(x + state.w / 2, yL);
           ctx.stroke();
           ctx.restore();
 
@@ -2023,25 +1447,18 @@
           const bodyH = Math.max(3, Math.abs(yO - yC));
           ctx.save();
           ctx.fillStyle = bodyCol;
-          ctx.globalAlpha = 0.95;
           ctx.fillRect(x, bodyTop, state.w, bodyH);
-
-          if (dotPattern){
-            ctx.globalAlpha = 0.55;
-            ctx.fillStyle = dotPattern;
-            ctx.fillRect(x, bodyTop, state.w, bodyH);
-          }
-
-          ctx.globalAlpha = 0.75;
-          ctx.strokeStyle = up ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.18)';
+          if (dotPattern) { ctx.globalAlpha = 0.45; ctx.fillStyle = dotPattern; ctx.fillRect(x, bodyTop, state.w, bodyH); }
+          ctx.globalAlpha = 0.7;
+          ctx.strokeStyle = 'rgba(255,255,255,.20)';
           ctx.lineWidth = 1;
           ctx.strokeRect(x + 0.5, bodyTop + 0.5, state.w - 1, bodyH - 1);
           ctx.restore();
         }
 
         ctx.save();
-        ctx.globalAlpha = 0.55;
-        ctx.strokeStyle = 'rgba(34,197,94,.40)';
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = 'rgba(52,211,153,.35)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, bottomTop);
@@ -2050,169 +1467,122 @@
         ctx.restore();
       }
 
-      function drawLowerLine(){
+      function drawLowerLine() {
         const midSplit = Math.floor(H * 0.62);
         const baseY = midSplit + 10;
         const lowH = H - baseY;
-
         const closes = state.candles.map(c => c.close);
-
-        let minV = Math.min(...closes);
-        let maxV = Math.max(...closes);
+        let minV = Math.min(...closes), maxV = Math.max(...closes);
         const pad = (maxV - minV) * 0.18 + 0.8;
         minV -= pad; maxV += pad;
 
-        function yFor(v){
-          const t = (v - minV) / (maxV - minV + 1e-9);
-          return baseY + (1 - t) * (lowH - 14);
-        }
+        const yFor = v => baseY + (1 - (v - minV) / (maxV - minV + 1e-9)) * (lowH - 14);
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(255,255,255,.22)';
+        ctx.strokeStyle = 'rgba(255,255,255,.20)';
         ctx.lineWidth = 1;
-        ctx.setLineDash([2,6]);
+        ctx.setLineDash([2, 6]);
         ctx.beginPath();
-        for (let i=0; i<closes.length; i++){
-          const x = state.offsetX + i * state.step + state.w/2;
-          const y = yFor(closes[i]);
+        closes.forEach((v, i) => {
+          const x = state.offsetX + i * state.step + state.w / 2;
+          const y = yFor(v);
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
+        });
         ctx.stroke();
         ctx.restore();
 
         ctx.save();
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = 'rgba(34,197,94,.40)';
-        ctx.strokeStyle = 'rgba(34,197,94,.95)';
-        ctx.lineWidth = 3.2;
-        ctx.lineJoin = 'miter';
-        ctx.lineCap  = 'butt';
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = 'rgba(52,211,153,.42)';
+        ctx.strokeStyle = 'rgba(52,211,153,.95)';
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
-        for (let i=0; i<closes.length; i++){
-          const x = state.offsetX + i * state.step + state.w/2;
-          const y = yFor(closes[i]);
+        closes.forEach((v, i) => {
+          const x = state.offsetX + i * state.step + state.w / 2;
+          const y = yFor(v);
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
+        });
         ctx.stroke();
         ctx.restore();
       }
 
-      function fastForwardByElapsed(elapsedMs){
-        const MAX_CATCHUP_MS = 30 * 60 * 1000;
-        const ms = Math.max(0, Math.min(MAX_CATCHUP_MS, elapsedMs));
+      function fastForwardByElapsed(elapsedMs) {
+        const ms = Math.max(0, Math.min(30 * 60 * 1000, elapsedMs));
         const elapsedSec = ms / 1000;
-
         state.offsetX -= state.speed * elapsedSec;
-
-        let shifts = Math.floor((-state.offsetX) / state.step);
-        if (shifts > 2400) shifts = 2400;
-
-        if (shifts > 0){
+        let shifts = Math.min(2400, Math.floor((-state.offsetX) / state.step));
+        if (shifts > 0) {
           state.offsetX += shifts * state.step;
-
-          for (let i=0; i<shifts; i++){
+          for (let i = 0; i < shifts; i++) {
             const prev = state.candles[state.candles.length - 1]?.close ?? state.base;
             state.candles.shift();
             state.candles.push(genCandle(prev));
           }
         }
-
-        for (let i=0; i<state.cols; i++){
-          state.colY[i] += state.colSpeed[i] * elapsedSec;
-        }
-
+        for (let i = 0; i < state.cols; i++) state.colY[i] += state.colSpeed[i] * elapsedSec;
         while (state.offsetX <= -state.step) state.offsetX += state.step;
       }
 
-      function saveStateNow(){
+      function saveStateNow() {
         const payload = {
-          seed: state.seed >>> 0,
-          offsetX: state.offsetX,
-          base: state.base,
+          seed: state.seed >>> 0, offsetX: state.offsetX, base: state.base,
           candles: state.candles.slice(-400),
-          colX: state.colX.slice(0, 240),
-          colY: state.colY.slice(0, 240),
-          colSpeed: state.colSpeed.slice(0, 240),
-          colPhase: state.colPhase.slice(0, 240),
-          fontSize: state.fontSize,
-          lastRealTime: Date.now()
+          colX: state.colX.slice(0, 240), colY: state.colY.slice(0, 240),
+          colSpeed: state.colSpeed.slice(0, 240), colPhase: state.colPhase.slice(0, 240),
+          fontSize: state.fontSize, lastRealTime: Date.now()
         };
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch(_){}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
       }
 
-      function tick(t){
+      function tick(t) {
         const dt = Math.min(0.06, (t - state.lastT) / 1000);
         state.lastT = t;
-
         state.offsetX -= state.speed * dt;
-        while (state.offsetX <= -state.step){
+        while (state.offsetX <= -state.step) {
           state.offsetX += state.step;
           const prev = state.candles[state.candles.length - 1]?.close ?? state.base;
           state.candles.shift();
           state.candles.push(genCandle(prev));
         }
-
-        ctx.clearRect(0,0,W,H);
-
+        ctx.clearRect(0, 0, W, H);
         drawPanel();
         drawBinaryBackground(dt);
         drawPerspectiveGrid();
         drawCandles();
         drawLowerLine();
-
         requestAnimationFrame(tick);
       }
 
       restore();
       resize();
-
-      if (restored){
-        const now = Date.now();
-        const elapsed = now - state.lastRealTime;
-        fastForwardByElapsed(elapsed);
-      } else {
-        saveStateNow();
-      }
+      if (restored) fastForwardByElapsed(Date.now() - state.lastRealTime);
+      else saveStateNow();
 
       window.addEventListener('resize', resize);
-
       setInterval(saveStateNow, SAVE_EVERY_MS);
       window.addEventListener('beforeunload', saveStateNow);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') saveStateNow();
-      });
-
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveStateNow(); });
       requestAnimationFrame(tick);
     })();
 
-    (function chartGlowParallax(){
+    /* ==== Параллакс свечения ==== */
+    (function chartGlowParallax() {
       const box = document.getElementById('forecastWindow');
       const glow = document.getElementById('chartRightGlow');
       if (!box || !glow) return;
-
-      function move(x, y){
+      function move(x, y) {
         const r = box.getBoundingClientRect();
         const px = (x - r.left) / Math.max(1, r.width);
         const py = (y - r.top) / Math.max(1, r.height);
-        const tx = (px - 0.5) * 10;
-        const ty = (py - 0.5) * 6;
-        glow.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        glow.style.transform = `translate3d(${(px - 0.5) * 10}px, ${(py - 0.5) * 6}px, 0)`;
         glow.style.opacity = String(0.55 + px * 0.25);
       }
-
-      box.addEventListener('mousemove', (e)=> move(e.clientX, e.clientY));
-      box.addEventListener('touchmove', (e)=>{
-        const t = e.touches && e.touches[0];
-        if (t) move(t.clientX, t.clientY);
-      }, {passive:true});
-
-      box.addEventListener('mouseleave', ()=>{
-        glow.style.transform = 'translate3d(0,0,0)';
-        glow.style.opacity = '';
-      });
+      box.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+      box.addEventListener('touchmove', e => { if (e.touches?.[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      box.addEventListener('mouseleave', () => { glow.style.transform = 'translate3d(0,0,0)'; glow.style.opacity = ''; });
     })();
 
-    // --------- ЛОГИКА ПРОГНОЗОВ ----------
+    /* ==== История и генерация сигналов ==== */
     const historyContainer = document.getElementById('historyContainer');
     const historyList = document.getElementById('historyList');
     const MAX_HISTORY = 10;
@@ -2220,96 +1590,69 @@
     let isBusy = false;
 
     const HIST_KEY = 'pp_aviator_history_v1';
-    function saveHistory(){
-      try { localStorage.setItem(HIST_KEY, JSON.stringify(history)); } catch(_){}
-    }
-    function loadHistory(){
+    function saveHistory() { try { localStorage.setItem(HIST_KEY, JSON.stringify(history)); } catch (_) {} }
+    function loadHistory() {
       try {
-        const s = localStorage.getItem(HIST_KEY);
-        const arr = JSON.parse(s || '[]');
+        const arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
         if (Array.isArray(arr)) history = arr.slice(0, MAX_HISTORY);
-      } catch(_){}
+      } catch (_) {}
     }
-    function renderHistory(){
+
+    function renderHistory() {
       historyList.innerHTML = '';
-      history.forEach(item => {
+      history.forEach((item, idx) => {
         const li = document.createElement('li');
         li.textContent = item;
-        li.className = 'lgx-chip px-4 py-2 text-sm text-gray-900 dark:text-white';
+        li.className = idx === 0
+          ? 'px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs sm:text-sm font-bold tabular-nums shadow-sm'
+          : 'px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-gray-200 text-xs sm:text-sm font-semibold tabular-nums';
         historyList.appendChild(li);
       });
+      if (historyCountEl) historyCountEl.textContent = String(history.length);
       if (history.length) historyContainer.classList.remove('hidden');
     }
     loadHistory();
     renderHistory();
 
-    function hardBlur(btn){
-      try { btn.blur(); } catch(_){}
-      requestAnimationFrame(() => { try { btn.blur(); } catch(_){} });
-      setTimeout(() => { try { btn.blur(); } catch(_){} }, 0);
-    }
-    fetchBtn.addEventListener('pointerdown', () => hardBlur(fetchBtn));
-    fetchBtn.addEventListener('mousedown',   () => hardBlur(fetchBtn));
-    fetchBtn.addEventListener('touchstart',  () => hardBlur(fetchBtn), {passive:true});
-
-    function genCoefValue(){
+    function genCoefValue() {
       const r = Math.random();
       let low, high;
-      if (r < 0.72)       { low = 1;  high = 2;  }
-      else if (r < 0.945) { low = 2;  high = 3;  }
-      else if (r < 0.99)  { low = 3;  high = 5;  }
+      if (r < 0.72)       { low = 1;  high = 2; }
+      else if (r < 0.945) { low = 2;  high = 3; }
+      else if (r < 0.99)  { low = 3;  high = 5; }
       else if (r < 0.997) { low = 5;  high = 10; }
       else if (r < 0.9993){ low = 10; high = 20; }
       else                { low = 20; high = 50; }
-      const v = (Math.random() * (high - low) + low);
-      return Math.round(v * 100) / 100;
-    }
-    function formatCoef(v){
-      return `> ${v.toFixed(2)}×`;
+      return Math.round((Math.random() * (high - low) + low) * 100) / 100;
     }
 
-    /* =========================================================
-       ✅ ПРОЦЕНТ УСПЕХА ДЛЯ ВСЕХ ДИАПАЗОНОВ 1.00×–50.00×
-       1.00–2.00  => 85.3–96.8
-       2.01–3.00  => 60.3–85.2
-       3.01–5.00  => 40.3–60.2
-       5.01–10.00 => 30.3–40.2
-       10.01–20.00=> 20.3–30.2
-       20.01–50.00=> 10.3–20.2
-       ========================================================= */
-    function randRange1Dec(a, b){
-      const p = a + Math.random() * (b - a);
-      return Math.round(p * 10) / 10; // 1 знак
-    }
+    function formatCoef(v) { return `> ${v.toFixed(2)}×`; }
+    function randRange1Dec(a, b) { return Math.round((a + Math.random() * (b - a)) * 10) / 10; }
 
-    function getSuccessRange(val){
-      if (val >= 1.00 && val <= 2.00) return { key:'1_2',   min:85.3, max:96.8 };
-      if (val >  2.00 && val <= 3.00) return { key:'2_3',   min:60.3, max:85.2 };
-      if (val >  3.00 && val <= 5.00) return { key:'3_5',   min:40.3, max:60.2 };
-      if (val >  5.00 && val <= 10.00) return { key:'5_10', min:30.3, max:40.2 };
-      if (val > 10.00 && val <= 20.00) return { key:'10_20',min:20.3, max:30.2 };
-      if (val > 20.00 && val <= 50.00) return { key:'20_50',min:10.3, max:20.2 };
+    function getSuccessRange(val) {
+      if (val >= 1.00 && val <= 2.00)  return { key: '1_2',   min: 85.3, max: 96.8, tone: 'good' };
+      if (val >  2.00 && val <= 3.00)  return { key: '2_3',   min: 60.3, max: 85.2, tone: 'good' };
+      if (val >  3.00 && val <= 5.00)  return { key: '3_5',   min: 40.3, max: 60.2, tone: 'warn' };
+      if (val >  5.00 && val <= 10.00) return { key: '5_10',  min: 30.3, max: 40.2, tone: 'warn' };
+      if (val > 10.00 && val <= 20.00) return { key: '10_20', min: 20.3, max: 30.2, tone: 'high' };
+      if (val > 20.00 && val <= 50.00) return { key: '20_50', min: 10.3, max: 20.2, tone: 'high' };
       return null;
     }
 
-    function buildResultMeta(val){
+    function buildResultMeta(val) {
       const r = getSuccessRange(val);
       if (!r) return null;
-
       const p = randRange1Dec(r.min, r.max);
-
-      const list = (TIP_MAP && TIP_MAP[r.key]) ? TIP_MAP[r.key] : [];
+      const list = TIP_MAP[r.key] || [];
       const tipIdx = list.length ? Math.floor(Math.random() * list.length) : null;
-
-      return { p, tipIdx, rangeKey: r.key };
+      return { p, tipIdx, rangeKey: r.key, tone: r.tone };
     }
 
-    function setResultMeta(meta){
+    function setResultMeta(meta) {
       lastResultMeta = meta;
-
       if (!successTextEl || !tipTextEl) return;
 
-      if (!meta){
+      if (!meta) {
         successTextEl.textContent = '';
         tipTextEl.textContent = '';
         successTextEl.classList.add('hidden');
@@ -2317,14 +1660,23 @@
         return;
       }
 
-      // ✅ percent always
-      successTextEl.classList.remove('hidden');
-      const pTxt = meta.p.toFixed(1);
-      successTextEl.textContent = `${SUCCESS_LABEL} ${pTxt}%`;
+      successTextEl.classList.remove(
+        'hidden',
+        'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-300',
+        'bg-amber-500/15', 'border-amber-400/40', 'text-amber-300',
+        'bg-red-500/15', 'border-red-400/40', 'text-red-300'
+      );
+      if (meta.tone === 'high') {
+        successTextEl.classList.add('bg-red-500/15', 'border-red-400/40', 'text-red-300');
+      } else if (meta.tone === 'warn') {
+        successTextEl.classList.add('bg-amber-500/15', 'border-amber-400/40', 'text-amber-300');
+      } else {
+        successTextEl.classList.add('bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-300');
+      }
+      successTextEl.textContent = `${SUCCESS_LABEL} ${meta.p.toFixed(1)}%`;
 
-      // ✅ tip by rangeKey, if available
-      const list = (TIP_MAP && TIP_MAP[meta.rangeKey]) ? TIP_MAP[meta.rangeKey] : [];
-      if (!list.length || meta.tipIdx === null || meta.tipIdx === undefined){
+      const list = TIP_MAP[meta.rangeKey] || [];
+      if (!list.length || meta.tipIdx === null || meta.tipIdx === undefined) {
         tipTextEl.textContent = '';
         tipTextEl.classList.add('hidden');
       } else {
@@ -2333,41 +1685,19 @@
       }
     }
 
-    /* =========================================================
-       ✅ VAR 1 JS: Monte Carlo overlay (сходимость)
-       ========================================================= */
+    /* ==== Monte Carlo симуляция ==== */
     const MC = {
-      running: false,
-      raf: 0,
-      timer: 0,
-      start: 0,
-      dur: 0,
-      lockAt: 0,
-      target: 0,
-      n: 0,
-      mean: 0,
-      m2: 0,
-      dMean: 0,
-      dSigma: 0,
-      dConf: 0,
-      pts: [],
-      ctx: null,
-      dpr: 1,
-      cw: 0,
-      ch: 0,
-      lines: [],
-      streamTick: 0
+      running: false, raf: 0, timer: 0, start: 0, dur: 0, lockAt: 0, target: 0,
+      n: 0, mean: 0, m2: 0, dMean: 0, dSigma: 0, dConf: 0,
+      pts: [], ctx: null, dpr: 1, cw: 0, ch: 0
     };
 
-    function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
-    function lerp(a,b,t){ return a + (b-a)*t; }
-    function fmtInt(n){
-      const s = Math.floor(n).toString();
-      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    }
-    function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function fmtInt(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
 
-    function heavyNoise(scale){
+    function heavyNoise(scale) {
       const r = Math.random();
       let z = (Math.random() - 0.5) * 2;
       if (r < 0.70) z *= 0.8;
@@ -2377,39 +1707,25 @@
       return z * scale;
     }
 
-    function mcResize(){
+    function mcResize() {
       if (!mcChartCanvas) return;
       const rect = mcChartCanvas.getBoundingClientRect();
       const w = Math.max(1, Math.floor(rect.width));
       const h = Math.max(1, Math.floor(rect.height));
       const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-
-      MC.dpr = dpr;
-      MC.cw = w;
-      MC.ch = h;
-
+      MC.dpr = dpr; MC.cw = w; MC.ch = h;
       mcChartCanvas.width = Math.floor(w * dpr);
       mcChartCanvas.height = Math.floor(h * dpr);
       mcChartCanvas.style.width = w + 'px';
       mcChartCanvas.style.height = h + 'px';
-
-      const ctx = mcChartCanvas.getContext('2d', { alpha: true, desynchronized: true });
-      MC.ctx = ctx;
-      ctx.setTransform(dpr,0,0,dpr,0,0);
+      MC.ctx = mcChartCanvas.getContext('2d', { alpha: true, desynchronized: true });
+      MC.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function mcReset(){
-      MC.n = 0;
-      MC.mean = 0;
-      MC.m2 = 0;
-      MC.pts = [];
-      MC.lines = [];
-      MC.streamTick = 0;
-
+    function mcReset() {
+      MC.n = 0; MC.mean = 0; MC.m2 = 0; MC.pts = [];
       MC.dMean = MC.target + (Math.random() - 0.5) * 0.8;
-      MC.dSigma = 1.2;
-      MC.dConf = 1.0;
-
+      MC.dSigma = 1.2; MC.dConf = 1.0;
       mcSamplesEl.textContent = '—';
       mcMeanEl.textContent = '—';
       mcSigmaEl.textContent = '—';
@@ -2419,66 +1735,47 @@
       mcStatusEl.textContent = MC_TXT.status;
     }
 
-    function mcAddSample(x){
+    function mcAddSample(x) {
       MC.n += 1;
       const delta = x - MC.mean;
       MC.mean += delta / MC.n;
-      const delta2 = x - MC.mean;
-      MC.m2 += delta * delta2;
+      MC.m2 += delta * (x - MC.mean);
     }
 
-    function mcSigma(){
-      if (MC.n < 2) return 0;
-      return Math.sqrt(MC.m2 / (MC.n - 1));
-    }
+    function mcSigma() { return MC.n < 2 ? 0 : Math.sqrt(MC.m2 / (MC.n - 1)); }
 
-    function mcDrawChart(){
+    function mcDrawChart() {
       const ctx = MC.ctx;
       if (!ctx) return;
-
       const W = MC.cw, H = MC.ch;
-      ctx.clearRect(0,0,W,H);
-
-      const g = ctx.createLinearGradient(0,0,0,H);
-      g.addColorStop(0, 'rgba(0,0,0,.25)');
-      g.addColorStop(1, 'rgba(0,0,0,.08)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0,0,W,H);
+      ctx.clearRect(0, 0, W, H);
 
       ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.strokeStyle = 'rgba(34,197,94,.18)';
+      ctx.globalAlpha = 0.45;
+      ctx.strokeStyle = 'rgba(52,211,153,.18)';
       ctx.lineWidth = 1;
-      const gx = Math.max(24, Math.floor(W/6));
-      const gy = Math.max(18, Math.floor(H/4));
-      for (let x=0; x<=W; x+=gx){
-        ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
-      }
-      for (let y=0; y<=H; y+=gy){
-        ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-      }
+      const gx = Math.max(24, Math.floor(W / 6));
+      const gy = Math.max(18, Math.floor(H / 4));
+      for (let x = 0; x <= W; x += gx) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y <= H; y += gy) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
       ctx.restore();
 
       const pts = MC.pts;
-      if (!pts.length) return;
+      if (pts.length < 2) return;
 
       let minY = Infinity, maxY = -Infinity;
-      for (const p of pts){
-        minY = Math.min(minY, p.m - p.c*1.1);
-        maxY = Math.max(maxY, p.m + p.c*1.1);
+      for (const p of pts) {
+        minY = Math.min(minY, p.m - p.c * 1.1);
+        maxY = Math.max(maxY, p.m + p.c * 1.1);
       }
       minY = Math.min(minY, MC.target - 0.6);
       maxY = Math.max(maxY, MC.target + 0.6);
       const pad = (maxY - minY) * 0.18 + 0.01;
       minY -= pad; maxY += pad;
-
-      function yFor(v){
-        const t = (v - minY) / (maxY - minY + 1e-9);
-        return (1 - t) * (H - 14) + 7;
-      }
+      const yFor = v => (1 - (v - minY) / (maxY - minY + 1e-9)) * (H - 14) + 7;
 
       ctx.save();
-      ctx.setLineDash([3,6]);
+      ctx.setLineDash([3, 6]);
       ctx.strokeStyle = 'rgba(255,255,255,.22)';
       ctx.lineWidth = 1;
       const yt = yFor(MC.target);
@@ -2486,88 +1783,67 @@
       ctx.restore();
 
       ctx.save();
-      ctx.fillStyle = 'rgba(34,197,94,.18)';
+      ctx.fillStyle = 'rgba(16,185,129,.20)';
       ctx.beginPath();
-      for (let i=0; i<pts.length; i++){
-        const x = (i/(pts.length-1)) * W;
-        ctx.lineTo(x, yFor(pts[i].m + pts[i].c));
-      }
-      for (let i=pts.length-1; i>=0; i--){
-        const x = (i/(pts.length-1)) * W;
-        ctx.lineTo(x, yFor(pts[i].m - pts[i].c));
-      }
+      for (let i = 0; i < pts.length; i++) ctx.lineTo((i / (pts.length - 1)) * W, yFor(pts[i].m + pts[i].c));
+      for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo((i / (pts.length - 1)) * W, yFor(pts[i].m - pts[i].c));
       ctx.closePath();
       ctx.fill();
       ctx.restore();
 
       ctx.save();
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = 'rgba(34,197,94,.30)';
-      ctx.strokeStyle = 'rgba(34,197,94,.95)';
-      ctx.lineWidth = 2.4;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = 'rgba(52,211,153,.35)';
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      for (let i=0; i<pts.length; i++){
-        const x = (i/(pts.length-1)) * W;
-        const y = yFor(pts[i].m);
-        if (i===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
+      pts.forEach((p, i) => {
+        const x = (i / (pts.length - 1)) * W;
+        const y = yFor(p.m);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
       ctx.stroke();
       ctx.restore();
 
-      const last = pts[pts.length-1];
+      const last = pts[pts.length - 1];
       ctx.save();
-      ctx.fillStyle = 'rgba(255,255,255,.28)';
+      ctx.fillStyle = '#6ee7b7';
       ctx.beginPath();
-      ctx.arc(W - 8, yFor(last.m), 3.6, 0, Math.PI*2);
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(34,197,94,.95)';
-      ctx.beginPath();
-      ctx.arc(W - 8, yFor(last.m), 2.2, 0, Math.PI*2);
+      ctx.arc(W - 6, yFor(last.m), 3, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    function mcUpdateStream(p){
+    function mcUpdateStream(p) {
       const n = MC.n || 0;
       const mu = MC.dMean || 0;
       const sg = MC.dSigma || 0;
-
       const baseIdx = Math.max(0, n - 4000);
-      const lines = [];
-      const cool = (1 - p);
       const scale = lerp(1.6, 0.18, easeOutCubic(p));
-
-      for (let i=0; i<5; i++){
+      const lines = [];
+      for (let i = 0; i < 4; i++) {
         const idx = baseIdx + Math.floor(Math.random() * 4000);
-        const x = clamp( (MC.target + heavyNoise(scale)), 1.0, 50.0 ).toFixed(2);
-        const w = (Math.random()*0.98 + 0.02).toFixed(3);
+        const x = clamp(MC.target + heavyNoise(scale), 1.0, 50.0).toFixed(2);
+        const w = (Math.random() * 0.98 + 0.02).toFixed(3);
         const err = Math.abs(parseFloat(x) - mu).toFixed(2);
-        lines.push(`mc[${idx.toString().padStart(6,'0')}]  x=${x}  w=${w}  err=${err}`);
+        lines.push(`mc[${idx.toString().padStart(6, '0')}]  x=${x}  w=${w}  err=${err}`);
       }
-
-      const score = (Math.max(0, 1 - sg*0.25) * 100).toFixed(1);
-      const band = MC.dConf.toFixed(2);
-
-      lines.push(`μ=${mu.toFixed(2)}  σ=${sg.toFixed(2)}  CI95=±${band}  score=${score}%`);
-      lines.push(`reduce(var)=${(1 - cool).toFixed(3)}  stabilize=on  seed=${(Math.floor(MC.target*1000)%9973).toString().padStart(4,'0')}`);
-
+      const score = (Math.max(0, 1 - sg * 0.25) * 100).toFixed(1);
+      lines.push(`μ=${mu.toFixed(2)}  σ=${sg.toFixed(2)}  CI95=±${MC.dConf.toFixed(2)}  score=${score}%`);
       mcStreamEl.textContent = lines.join('\n');
     }
 
-    function stopMonteCarloOverlay(){
+    function stopMonteCarloOverlay() {
       if (!MC.running) return;
       MC.running = false;
-      try { cancelAnimationFrame(MC.raf); } catch(_){}
-      try { clearInterval(MC.timer); } catch(_){}
-      MC.raf = 0;
-      MC.timer = 0;
+      try { cancelAnimationFrame(MC.raf); } catch (_) {}
+      try { clearInterval(MC.timer); } catch (_) {}
+      MC.raf = 0; MC.timer = 0;
       window.removeEventListener('resize', mcResize);
     }
 
-    function startMonteCarloOverlay(durationMs, target){
+    function startMonteCarloOverlay(durationMs, target) {
       stopMonteCarloOverlay();
-
       MC.running = true;
       MC.start = performance.now();
       MC.dur = Math.max(1200, durationMs || 5200);
@@ -2576,19 +1852,15 @@
 
       mcResize();
       mcReset();
-
       window.addEventListener('resize', mcResize);
 
       MC.timer = setInterval(() => {
         if (!MC.running) return;
-        const now = performance.now();
-        const p = clamp01((now - MC.start) / MC.dur);
-        mcUpdateStream(p);
+        mcUpdateStream(clamp01((performance.now() - MC.start) / MC.dur));
       }, 90);
 
-      function frame(){
+      function frame() {
         if (!MC.running) return;
-
         const now = performance.now();
         const t = clamp01((now - MC.start) / MC.dur);
         const p = easeOutCubic(t);
@@ -2599,19 +1871,13 @@
 
         mcBarEl.style.width = (t * 100).toFixed(1) + '%';
 
-        const batch = Math.floor(lerp(260, 90, p) + Math.random()*40);
+        const batch = Math.floor(lerp(260, 90, p) + Math.random() * 40);
         const noiseScale = lerp(1.8, 0.14, p);
-
-        for (let i=0; i<batch; i++){
-          const x = clamp(MC.target + heavyNoise(noiseScale), 1.0, 50.0);
-          mcAddSample(x);
-        }
+        for (let i = 0; i < batch; i++) mcAddSample(clamp(MC.target + heavyNoise(noiseScale), 1.0, 50.0));
 
         const sigma = mcSigma();
-        const conf = (MC.n > 10) ? (1.96 * sigma / Math.sqrt(MC.n)) : (sigma || 0);
-
-        const sMean = (MC.n > 0) ? MC.mean : MC.target;
-        MC.dMean = lerp(MC.dMean, sMean, 0.10 + p*0.08);
+        const conf = MC.n > 10 ? (1.96 * sigma / Math.sqrt(MC.n)) : (sigma || 0);
+        MC.dMean = lerp(MC.dMean, MC.n > 0 ? MC.mean : MC.target, 0.10 + p * 0.08);
         MC.dSigma = lerp(MC.dSigma, sigma, 0.10);
         MC.dConf = lerp(MC.dConf, conf, 0.12);
 
@@ -2622,23 +1888,17 @@
 
         MC.pts.push({ m: MC.dMean, c: Math.max(0.03, MC.dConf) });
         if (MC.pts.length > 120) MC.pts.shift();
-
         mcDrawChart();
-
         MC.raf = requestAnimationFrame(frame);
       }
 
       MC.raf = requestAnimationFrame(frame);
     }
 
-    /* =======================
-       КЛИК: выдача прогноза
-       ======================= */
+    /* ==== Выдача прогноза ==== */
     fetchBtn.addEventListener('click', () => {
-      hardBlur(fetchBtn);
       if (isBusy) return;
       isBusy = true;
-
       fetchBtn.disabled = true;
       hideOverlays();
       showAnalyzing();
@@ -2656,21 +1916,17 @@
 
       setTimeout(() => {
         const coef = formatCoef(targetVal);
-
         if (navigator.vibrate) navigator.vibrate([10, 30, 10]);
 
-        const meta = buildResultMeta(targetVal);
-        showResult(coef, meta);
+        showResult(coef, buildResultMeta(targetVal));
 
         history.unshift(coef);
         if (history.length > MAX_HISTORY) history.pop();
-
         saveHistory();
         renderHistory();
 
         fetchBtn.disabled = false;
         isBusy = false;
-        hardBlur(fetchBtn);
       }, ANALYZE_MS);
     });
   </script>
