@@ -1,1102 +1,920 @@
 <!DOCTYPE html>
-<html lang="es-PE" class="dark">
+<html lang="es-PE" dir="ltr" class="dark">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title id="docTitle">PredictorPro – Página principal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
 
   <style>
-    /* ===== Фон страницы (паттерн), поверх — liquid glass (как Apple of Fortune) ===== */
-    body.diamond-bg{ background: none !important; position: relative; }
-    body.diamond-bg::before{
-      content:""; position: fixed; inset:0; z-index:-1; pointer-events:none;
-      background-color:#fff;
+    :root {
+      color-scheme: dark;
+      --pp-header-h: 72px;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Единый фирменный фон со страницей входа */
+    body.diamond-bg {
+      background-color: #030706;
       background-image:
-        linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 65%),
-        repeating-linear-gradient(45deg, rgba(22,163,74,.12) 0 12px, rgba(22,163,74,0) 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,.12) 0 12px, rgba(22,163,74,0) 12px 24px),
-        linear-gradient(to bottom, #ecfdf5, #d1fae5);
-      background-size:auto,40px 40px,40px 40px,auto;
-      background-position: top left, center, center, center;
-    }
-    .dark body.diamond-bg::before{
-      background-color:#000;
-      background-image:
-        linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0) 65%),
-        repeating-linear-gradient(45deg, rgba(22,163,74,.2) 0 12px, rgba(22,163,74,0) 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,.2) 0 12px, rgba(22,163,74,0) 12px 24px),
-        linear-gradient(to bottom, #052e16, #065f46);
-      background-size:auto,40px 40px,40px 40px,auto;
-      background-position: top left, center, center, center;
+        radial-gradient(circle at 50% 8%, rgba(16, 185, 129, 0.20) 0%, rgba(5, 46, 22, 0.08) 38%, rgba(0, 0, 0, 0) 68%),
+        linear-gradient(to bottom, rgba(3, 7, 6, 0.92) 0%, rgba(3, 7, 6, 0.74) 45%, rgba(4, 30, 19, 0.58) 100%),
+        repeating-linear-gradient(45deg, rgba(34, 197, 94, 0.11) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(34, 197, 94, 0.11) 0 1px, transparent 1px 28px),
+        linear-gradient(to bottom, #020504, #052e16 70%, #064e3b 100%);
+      background-size: auto, auto, 40px 40px, 40px 40px, auto;
+      background-attachment: fixed;
     }
 
-    /* ======= Apple Liquid Glass — базовые утилиты ======= */
-    .lgx-blur{ backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .lgx-sheen{ position:relative; overflow:hidden; }
-    .lgx-sheen::before{
-      content:""; position:absolute; left:-30%; top:-40%; width:160%; height:160%;
-      background: radial-gradient(140px 180px at 25% 30%, rgba(255,255,255,.35), transparent 60%);
-      filter: blur(12px); pointer-events: none; mix-blend-mode: screen;
-    }
-    @media (max-width: 640px){
-      .lgx-sheen::before{
-        left:-35%; top:-45%; width:170%; height:170%;
-        background: radial-gradient(120px 150px at 28% 28%, rgba(255,255,255,.32), transparent 62%);
-      }
-    }
-    .lgx-card{
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.08));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow:
-        0 10px 30px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.22),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-    }
-    .dark .lgx-card{
-      background: linear-gradient(135deg, rgba(0,0,0,.38), rgba(0,0,0,.2));
-      border-color: rgba(34,197,94,.55);
-    }
-    .lgx-chip{
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.08));
-      border: 1px solid rgba(34,197,94,.5);
-      box-shadow:
-        0 8px 24px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.25),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-    }
-    .dark .lgx-chip{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.55);
+    html[dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
     }
 
-    .lgx-btn{
-      border-radius: 1rem; font-weight: 600;
-      background: linear-gradient(135deg, rgba(34,197,94,.28), rgba(34,197,94,.12));
-      border: 1px solid rgba(34,197,94,.55);
-      box-shadow:
-        0 10px 28px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.25),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-      touch-action: manipulation;
-      transform: translate3d(0,0,0);
-    }
-    .lgx-btn:hover{ transform: translate3d(0,-1px,0); border-color: rgba(34,197,94,.7); }
-    .lgx-btn:active{ transform: translate3d(0,0,0); }
-    .lgx-btn.solid{ background: linear-gradient(135deg, rgba(16,185,129,.40), rgba(16,185,129,.18)); }
-
-    .lgx-nav{
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      border-bottom: 1px solid rgba(34,197,94,.4);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18);
-    }
-    .dark .lgx-nav{
-      background: linear-gradient(135deg, rgba(0,0,0,.5), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.5);
+    /* Стеклянные поверхности */
+    .glass-bar {
+      background: rgba(5, 11, 9, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.18);
     }
 
-    /* ======= НОВЫЙ ДИЗАЙН КНОПОК ВЕРХНЕГО БАРА (как AOF) ======= */
-    .nav-badge{
-      border-radius: 9999px;
-      padding: .45rem .65rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      border: 1px solid rgba(34,197,94,.40);
-      box-shadow:
-        0 8px 22px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.22);
-      transition: transform .18s ease;
-      transform: translate3d(0,0,0);
-    }
-    .dark .nav-badge{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.5);
-    }
-    .nav-badge:hover{ transform: translate3d(0,-1px,0); }
-
-    /* ===== ONLINE WAVES + GLASS INDICATOR + TOOLTIP (как AOF) ===== */
-    .online-pill{
-      border: 0 !important;
-      padding: .30rem .55rem !important;
-      gap: .45rem !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)) !important;
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.22),
-        inset 0 -1px 0 rgba(255,255,255,.10) !important;
+    .glass-card {
       position: relative;
-      overflow: hidden;
-      height: 2.25rem;
-      display: inline-flex;
-      align-items: center;
-      width: auto;
-    }
-    .online-pill::before{
-      content:""; position:absolute; left:-35%; top:-55%; width:170%; height:170%;
-      background: radial-gradient(140px 180px at 28% 28%, rgba(255,255,255,.30), transparent 62%);
-      filter: blur(12px);
-      pointer-events:none;
-      mix-blend-mode: screen;
-      opacity: .9;
-    }
-    .dark .online-pill{
-      background: linear-gradient(135deg, rgba(0,0,0,.48), rgba(0,0,0,.28)) !important;
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.12),
-        inset 0 -1px 0 rgba(255,255,255,.06) !important;
-    }
-    .dark .online-pill::before{ opacity: .55; }
-
-    .online-dot{
-      position: relative; width: .75rem; height: .75rem; border-radius: 9999px;
-      background: radial-gradient(circle at 40% 40%, #22c55e, #16a34a);
-      box-shadow: 0 0 10px rgba(34,197,94,.7);
-      flex: 0 0 auto;
-    }
-    .online-dot::after{
-      content:""; position:absolute; inset: -6px;
-      border-radius: 9999px; border: 2px solid rgba(34,197,94,.45);
-      animation: online-pulse 1.6s infinite ease-out;
-    }
-    @keyframes online-pulse{
-      0%{ transform: scale(.6); opacity:.8; }
-      70%{ transform: scale(1.25); opacity:0; }
-      100%{ transform: scale(1.25); opacity:0; }
+      background: rgba(9, 16, 14, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 185, 129, 0.20);
+      box-shadow: 0 20px 55px -15px rgba(0, 0, 0, 0.78);
     }
 
-    .online-signal{
-      --cx: 50%;
-      --cy: 50%;
-      position: relative;
-      width: 1.65rem;
-      height: 1.65rem;
-      display: inline-block;
-      flex: 0 0 auto;
-    }
-    .online-signal .wave{
-      position:absolute;
-      left: var(--cx);
-      top: var(--cy);
-      width: .28rem;
-      height: .28rem;
-      border-radius: 9999px;
-      border: 2px solid rgba(34,197,94,.40);
-      transform: translate(-50%,-50%) scale(.25);
-      opacity: 0;
-      animation: wave-out 1.6s infinite ease-out;
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 12% auto 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.5), transparent);
       pointer-events: none;
     }
-    .online-signal .wave2{ animation-delay: .53s; opacity:0; }
-    .online-signal .wave3{ animation-delay: 1.06s; opacity:0; }
-    @keyframes wave-out{
-      0%{ transform: translate(-50%,-50%) scale(.35); opacity:.55; }
-      70%{ transform: translate(-50%,-50%) scale(4.2); opacity:0; }
-      100%{ transform: translate(-50%,-50%) scale(4.2); opacity:0; }
-    }
-    .online-signal .online-dot{
-      position: absolute;
-      left: var(--cx);
-      top: var(--cy);
-      transform: translate(-50%,-50%);
-      width: .52rem;
-      height: .52rem;
-      box-shadow: 0 0 12px rgba(34,197,94,.72);
-    }
-    .online-signal .online-dot::after{
-      inset: -7px;
-      border-color: rgba(34,197,94,.42);
-    }
-    #activeUsersCount{ line-height: 1; display: inline-flex; align-items: center; }
 
-    .online-tooltip{
+    /* Карточка игры */
+    .game-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(13, 24, 20, 0.84) 0%, rgba(7, 13, 11, 0.90) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.75);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(16, 185, 129, 0.28);
+    }
+
+    .game-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    /* Анимация появления */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Тултип онлайна */
+    .online-tooltip {
       position: absolute;
       top: calc(100% + 8px);
-      right: 0;
-      padding: .35rem .55rem;
-      border-radius: .75rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow: 0 10px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      inset-inline-start: 0;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.65rem;
+      background: rgba(9, 17, 14, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
       font-size: 12px;
       font-weight: 600;
-      color: #166534;
+      color: #6ee7b7;
       white-space: nowrap;
       opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity .18s ease, transform .18s ease;
+      transform: translateY(-3px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
       pointer-events: none;
       z-index: 60;
     }
-    .dark .online-tooltip{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.55);
-      color: #4ade80;
-    }
-    .online-pill:hover .online-tooltip{
+    .online-pill:hover .online-tooltip {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* ===== Language/FAQ overlay glass (как AOF) ===== */
-    .glass-menu{
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow: 0 12px 26px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.18);
-      border-radius: .75rem;
-      overflow: hidden;
-    }
-    .dark .glass-menu{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.55);
-    }
-    .glass-menu button:hover{ background: rgba(255,255,255,.16); }
-    .dark .glass-menu button:hover{ background: rgba(255,255,255,.08); }
-
-    /* ====== НОВОЕ: МОДАЛКА ВЫБОРА ЯЗЫКА/FAQ + ЗАМЫЛИВАНИЕ ФОНА (как AOF) ====== */
-    .lang-modal-backdrop{
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(0,0,0,.18);
-    }
-    .dark .lang-modal-backdrop{ background: rgba(0,0,0,.35); }
-
-    /* ====== УБРАТЬ "ПОЛОСУ" ОТ ФОКУСА (как AOF) ====== */
-    #langBtn:focus,
-    #langModalList button:focus,
-    #faqButtonTop:focus,
-    .support-top:focus,
-    #langBackBtn:focus,
-    #faqBackBtn:focus,
-    #mobileMenuToggle:focus,
-    #mobileLangBtn:focus,
-    #mobileFaqBtn:focus,
-    #mobileSupportBtn:focus{
-      outline: none !important;
-      box-shadow: none !important;
-    }
-    #langBtn:focus-visible,
-    #langModalList button:focus-visible,
-    #faqButtonTop:focus-visible,
-    .support-top:focus-visible,
-    #langBackBtn:focus-visible,
-    #faqBackBtn:focus-visible,
-    #mobileMenuToggle:focus-visible,
-    #mobileLangBtn:focus-visible,
-    #mobileFaqBtn:focus-visible,
-    #mobileSupportBtn:focus-visible{
-      outline: none !important;
-      box-shadow: 0 0 0 3px rgba(34,197,94,.35) !important;
-    }
-
-    /* ===== Font for ALL buttons (как AOF) ===== */
-    :root{
-      --pp-btn-font: ui-rounded, -apple-system, system-ui, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif;
-      --pp-header-h: 0px; /* для mobile menu */
-    }
-    button, .nav-badge, #supportLabelTop, #langCaption{
-      font-family: var(--pp-btn-font);
-    }
-
-    /* HARD KILL (как AOF) */
-    * { -webkit-tap-highlight-color: transparent; }
-    :focus,:focus-visible,:active{ outline:none !important; box-shadow:none !important; }
-    button,a,[role="button"],[tabindex]{ outline:none !important; box-shadow:none !important; -webkit-tap-highlight-color: transparent; }
-    button::-moz-focus-inner{ border:0; }
-
-    /* ===== Click zones: only image box ===== */
-    #langBtn, #faqButtonTop{ line-height: 0; }
-    #langCaption{ text-align:center; width:100%; pointer-events:none; }
-
-    /* ===== ДОБАВЛЕНО: MOBILE MENU (бургер -> крестик + выезд панели) ===== */
-    .mobile-burger{
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: .6rem;
-      gap: .28rem;
-      flex-direction: column;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      border: 1px solid rgba(34,197,94,.40);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform .18s ease;
-      transform: translate3d(0,0,0);
-      touch-action: manipulation;
-    }
-    .dark .mobile-burger{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.5);
-    }
-    .mobile-burger:hover{ transform: translate3d(0,-1px,0); }
-
-    .mobile-burger .hm-line{
-      width: 1.3rem;
+    /* Бургер -> крестик */
+    .mobile-burger .hm-line {
+      width: 1.15rem;
       height: 2px;
       border-radius: 9999px;
-      background: rgba(22,163,74,.95);
-      transition: transform .18s ease, opacity .18s ease, width .18s ease;
+      background: #6ee7b7;
+      transition: transform 0.2s ease, opacity 0.2s ease, width 0.2s ease;
       transform-origin: center;
     }
-    .dark .mobile-burger .hm-line{ background: rgba(74,222,128,.95); }
-
-    .mobile-burger.open .hm-line:nth-child(1){
-      transform: translateY(.42rem) rotate(45deg);
+    .mobile-burger.open .hm-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
     }
-    .mobile-burger.open .hm-line:nth-child(2){
+    .mobile-burger.open .hm-line:nth-child(2) {
       opacity: 0;
-      width: .2rem;
+      width: 0.2rem;
     }
-    .mobile-burger.open .hm-line:nth-child(3){
-      transform: translateY(-.42rem) rotate(-45deg);
+    .mobile-burger.open .hm-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
     }
 
-    /* контейнер меню: по умолчанию "выключен" */
-    @media (max-width: 639px){
-      #mobileMenuWrap{
+    /* Выезжающее мобильное меню */
+    @media (max-width: 639px) {
+      #mobileMenuWrap {
         opacity: 0;
         pointer-events: none;
-        transition: opacity .18s ease;
+        transition: opacity 0.2s ease;
       }
-      #mobileMenuWrap.open{
+      #mobileMenuWrap.open {
         opacity: 1;
         pointer-events: auto;
       }
-      #mobileMenuPanel{
-        transform: translateX(120%);
-        transition: transform .22s ease;
+      #mobileMenuPanel {
+        transform: translateY(-10px) scale(0.97);
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      #mobileMenuWrap.open #mobileMenuPanel{
-        transform: translateX(0);
-      }
-    }
-
-    .mobile-menu-item{
-      display:flex;
-      align-items:center;
-      gap:.75rem;
-      width:100%;
-      padding:.55rem .6rem;
-      border-radius: .85rem;
-      border: 1px solid rgba(34,197,94,.35);
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .dark .mobile-menu-item{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.45);
-    }
-    .mobile-menu-item:hover{ transform: translateY(-1px); border-color: rgba(34,197,94,.6); }
-    .mobile-menu-label{
-      font-weight: 700;
-      font-size: 13px;
-      color: #166534;
-      white-space: nowrap;
-    }
-    .dark .mobile-menu-label{ color: #4ade80; }
-
-    /* =========================================================
-       ✅ ИЗМЕНЕНИЕ: чуть увеличить верхний бар на мобайле (как AOF)
-       ========================================================= */
-    @media (max-width: 639px){
-      header .max-w-\[74rem\]{
-        padding-top: .65rem !important;
-        padding-bottom: .65rem !important;
+      #mobileMenuWrap.open #mobileMenuPanel {
+        transform: translateY(0) scale(1);
       }
     }
 
-    /* ===== Main blocks styled to match AOF ===== */
-    .pp-game-tile{
-      border-radius: 1.25rem;
-      border: 1px solid rgba(34,197,94,.45);
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.18);
-      overflow: hidden;
-      transition: transform .18s ease, border-color .18s ease;
-      transform: translate3d(0,0,0);
+    /* Активное состояние открытой новости */
+    .news-item.is-open .news-trigger {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.08);
     }
-    .dark .pp-game-tile{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.55);
+    .news-item.is-open .news-chevron {
+      transform: rotate(180deg);
+      color: #34d399;
     }
-    .pp-game-tile:hover{ transform: translate3d(0,-1px,0); border-color: rgba(34,197,94,.7); }
-
-    .pp-article-btn{
-      width: 100%;
-      text-align: left;
-      border-radius: 1rem;
-      padding: .9rem 1rem;
-      border: 1px solid rgba(34,197,94,.45);
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      box-shadow:
-        0 10px 24px rgba(0,0,0,.16),
-        inset 0 1px 0 rgba(255,255,255,.18);
-      transition: transform .18s ease, border-color .18s ease;
-      transform: translate3d(0,0,0);
-    }
-    .dark .pp-article-btn{
-      background: linear-gradient(135deg, rgba(0,0,0,.42), rgba(0,0,0,.22));
-      border-color: rgba(34,197,94,.55);
-    }
-    .pp-article-btn:hover{ transform: translate3d(0,-1px,0); border-color: rgba(34,197,94,.7); }
-
-    .pp-article-box{
-      border-radius: 1rem;
-      border: 1px solid rgba(34,197,94,.35);
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      overflow: hidden;
-    }
-    .dark .pp-article-box{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.45);
-    }
-
-    /* Язык-меню fixed (как AOF) */
-    #langMenu{
-      position: fixed !important;
-      z-index: 2147483647 !important;
-      top: 0;
-      left: 0;
-    }
-    header{ z-index: 9990 !important; }
-
-    /* ===== /HARD KILL ===== */
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col bg-white dark:bg-black text-gray-900 dark:text-white transition-colors relative diamond-bg" style="min-height:100dvh;">
+<body class="min-h-screen flex flex-col text-white diamond-bg selection:bg-emerald-500/30 selection:text-emerald-200" style="min-height:100dvh;">
 
-  <!-- Шапка (1-в-1 как Apple of Fortune) -->
-  <header class="fixed top-0 left-0 right-0 z-30 lgx-nav lgx-blur">
-    <div class="max-w-[74rem] mx-auto px-4 py-2 flex items-center justify-between gap-3 sm:gap-4 flex-wrap">
+  <!-- Верхняя шапка -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-bar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-3">
 
-      <!-- Логотип + Онлайн-индикатор слева -->
-      <div class="flex items-center gap-3 sm:gap-4">
-        <!-- КНОПКА-ЛОГОТИП (только изображение) -->
+      <!-- Левая часть: логотип + онлайн -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <a href="index.html"
-           class="shrink-0 inline-flex items-center justify-center p-0 transition-transform hover:scale-[1.02] focus:outline-none"
+           class="shrink-0 inline-flex items-center gap-2.5 group focus:outline-none"
            aria-label="Home">
           <img
             src="images/logo-predictorpro-liquid.png"
             alt="PredictorPro"
-            onerror="this.onerror=null; this.src='images/PredictorPro.jpg';"
-            class="h-[4.25rem] sm:h-[5.25rem] lg:h-[5.75rem] w-auto select-none pointer-events-none -my-2" />
+            onerror="this.onerror=null; this.src='images/PredictorPro.jpg'; this.classList.add('rounded-full','border','border-emerald-400/50');"
+            class="h-11 sm:h-13 w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]" />
         </a>
 
-        <!-- Онлайн-индикатор (1-в-1 AOF: без надписи + не сбрасывается при обновлении) -->
-        <div class="nav-badge online-pill text-[13px] font-semibold text-green-700 dark:text-green-400 relative">
-          <span class="online-signal" aria-hidden="true">
-            <span class="wave wave1"></span>
-            <span class="wave wave2"></span>
-            <span class="wave wave3"></span>
-            <span class="online-dot"></span>
+        <!-- Индикатор пользователей онлайн -->
+        <div class="online-pill relative inline-flex items-center gap-2 h-9 px-3 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs sm:text-sm font-semibold select-none">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]"></span>
           </span>
           <span id="activeUsersCount" class="tabular-nums leading-none">—</span>
-          <span id="onlineTooltip" class="online-tooltip">Users online</span>
+          <span id="onlineTooltip" class="online-tooltip">Usuarios en línea</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 sm:gap-4">
-        <!-- МОБИЛЬНОЕ МЕНЮ (бургер) -->
+      <!-- Правая часть: десктопные кнопки и мобильный бургер -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+
+        <!-- Десктоп -->
+        <div id="desktopTopActions" class="hidden sm:flex items-center gap-2.5">
+          <!-- Язык -->
+          <button id="langBtn"
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-label="Select language"
+                  class="h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-emerald-400/25 hover:border-emerald-400/50 text-gray-100 text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langBtnLabel">Español</span>
+            <span id="langCaption" class="sr-only">Idioma</span>
+          </button>
+
+          <!-- FAQ -->
+          <button id="faqButtonTop"
+                  type="button"
+                  aria-label="FAQ"
+                  class="h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-emerald-400/45 text-gray-100 text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <path d="M12 17h.01"/>
+            </svg>
+            <span>FAQ</span>
+          </button>
+
+          <!-- Поддержка -->
+          <a href="https://t.me/Pedro_PredictorPro_bot"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Support chat"
+             class="support-top h-10 px-4 rounded-full bg-gradient-to-r from-emerald-500/20 to-green-500/20 hover:from-emerald-500/35 hover:to-green-500/35 border border-emerald-400/40 text-emerald-200 text-sm font-semibold inline-flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span id="supportLabelTop">Soporte</span>
+          </a>
+        </div>
+
+        <!-- Мобильный бургер -->
         <button id="mobileMenuToggle"
-                class="sm:hidden mobile-burger focus:outline-none"
+                type="button"
                 aria-label="Menu"
                 aria-expanded="false"
-                type="button">
+                class="sm:hidden mobile-burger w-10 h-10 rounded-xl bg-white/[0.06] border border-emerald-400/30 flex flex-col items-center justify-center gap-[4px] transition-colors hover:bg-white/[0.12] cursor-pointer">
           <span class="hm-line"></span>
           <span class="hm-line"></span>
           <span class="hm-line"></span>
         </button>
-
-        <!-- ДЕСКТОПНЫЕ КНОПКИ (скрыты на мобайле) -->
-        <div id="desktopTopActions" class="hidden sm:flex items-center gap-3 sm:gap-4">
-
-          <!-- Выбор языка -->
-          <div class="relative flex flex-col items-center w-16 sm:w-20">
-            <button id="langBtn"
-                    class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                    aria-haspopup="true" aria-expanded="false" aria-label="Select language"
-                    type="button">
-              <img
-                src="images/lang-button.png"
-                alt=""
-                class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none" />
-              <span id="langBtnLabel" class="sr-only">Español</span>
-            </button>
-            <span id="langCaption" class="mt-1 text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none">
-              Idioma
-            </span>
-
-            <!-- оставлено в DOM (как AOF) -->
-            <div id="langMenu" class="hidden w-32 glass-menu text-sm py-1">
-              <button data-lang="ar" class="w-full text-right px-3 py-2 focus:outline-none" type="button">العربية</button>
-              <button data-lang="es" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Español</button>
-              <button data-lang="en" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">English</button>
-              <button data-lang="pl" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Polski</button>
-              <button data-lang="fr" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Français</button>
-            </div>
-          </div>
-
-          <!-- FAQ + SUPPORT (как AOF) -->
-          <div class="flex items-center gap-3">
-            <div class="flex flex-col items-center gap-1 w-16 sm:w-20">
-              <button id="faqButtonTop"
-                      class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                      aria-label="FAQ"
-                      type="button">
-                <img
-                  src="images/faq-logo.png"
-                  alt=""
-                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-                  onerror="(function(img){
-                    const list=[
-                      'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-                      'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-                      'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-                    ];
-                    const i=(parseInt(img.dataset.try||'0',10));
-                    if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-                    else { img.style.display='none'; }
-                  })(this);" />
-              </button>
-              <span class="text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">FAQ</span>
-            </div>
-
-            <div class="flex flex-col items-center gap-1 w-16 sm:w-20">
-              <a href="https://t.me/Pedro_PredictorPro_bot"
-                 class="support-top inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Support chat">
-                <img
-                  src="images/support-icon.png"
-                  alt="Support"
-                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-                  onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';"
-                />
-              </a>
-              <span id="supportLabelTop" class="text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">
-                Soporte
-              </span>
-            </div>
-          </div>
-
-        </div>
       </div>
     </div>
   </header>
 
-  <!-- МОБИЛЬНАЯ ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ (Язык/FAQ/Support) (1-в-1 AOF) -->
-  <div id="mobileMenuWrap" class="sm:hidden fixed inset-0 z-[9988]">
-    <div id="mobileMenuBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Мобильное меню -->
+  <div id="mobileMenuWrap" class="sm:hidden fixed inset-0 z-50">
+    <div id="mobileMenuBg" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
 
     <div id="mobileMenuPanel"
-         class="absolute right-4 w-56 lgx-card lgx-blur lgx-sheen p-3"
-         style="top: calc(var(--pp-header-h) + .5rem);">
-      <div class="flex flex-col gap-2">
-        <button id="mobileLangBtn" class="mobile-menu-item focus:outline-none" aria-label="Language" type="button">
-          <img src="images/lang-button.png" alt="" class="w-10 h-10 object-contain pointer-events-none select-none">
-          <span id="mobileLangText" class="mobile-menu-label">Idioma</span>
+         class="absolute end-4 w-60 rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/25 shadow-2xl shadow-black/80 p-2.5"
+         style="top: calc(var(--pp-header-h) + 0.5rem);">
+      <div class="flex flex-col gap-1.5">
+        <button id="mobileLangBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/5 hover:border-emerald-400/30 text-sm font-semibold text-gray-100 transition-colors cursor-pointer">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="mobileLangText">Idioma</span>
+          </span>
+          <span id="mobileLangValue" class="text-xs text-emerald-300 font-medium">Español</span>
         </button>
 
-        <button id="mobileFaqBtn" class="mobile-menu-item focus:outline-none" aria-label="FAQ" type="button">
-          <img src="images/faq-logo.png" alt="" class="w-10 h-10 object-contain pointer-events-none select-none"
-               onerror="(function(img){
-                 const list=[
-                   'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-                   'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-                   'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-                 ];
-                 const i=(parseInt(img.dataset.try||'0',10));
-                 if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-                 else { img.style.display='none'; }
-               })(this);">
-          <span class="mobile-menu-label">FAQ</span>
+        <button id="mobileFaqBtn" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/5 hover:border-emerald-400/30 text-sm font-semibold text-gray-100 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+          </svg>
+          <span>FAQ</span>
         </button>
 
         <a id="mobileSupportBtn"
            href="https://t.me/Pedro_PredictorPro_bot"
-           target="_blank" rel="noopener noreferrer"
-           class="mobile-menu-item focus:outline-none"
-           aria-label="Support chat">
-          <img src="images/support-icon.png" alt="Support" class="w-10 h-10 object-contain pointer-events-none select-none"
-               onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';">
-          <span id="mobileSupportText" class="mobile-menu-label">Soporte</span>
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-sm font-semibold text-emerald-200 transition-colors">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="mobileSupportText">Soporte</span>
         </a>
       </div>
     </div>
   </div>
-  <!-- /MOBILE MENU -->
 
-  <!-- МОДАЛКА ВЫБОРА ЯЗЫКА (по центру) + blur (1-в-1 AOF) -->
-  <div id="langOverlay" class="hidden fixed inset-0 z-[9998] flex items-center justify-center px-4">
-    <div id="langOverlayBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Модалка выбора языка -->
+  <div id="langOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="langOverlayBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="relative w-full max-w-xs sm:max-w-sm glass-menu">
-      <button id="langBackBtn" class="relative w-full px-3 py-2 font-semibold focus:outline-none" type="button">
-        <span class="pp-back-icon absolute left-3 top-1/2 -translate-y-1/2 text-green-700 dark:text-green-400" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="relative w-full max-w-xs rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <button id="langBackBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-        </span>
-        <span id="langBackText" class="block w-full text-center">Back</span>
-      </button>
-      <div class="h-px bg-black/10 dark:bg-white/10"></div>
+          <span id="langBackText">Atrás</span>
+        </button>
+        <span id="langModalTitle" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Idioma</span>
+      </div>
 
-      <div id="langModalList" class="py-1 text-sm">
-        <button data-lang="ar" class="w-full text-right px-3 py-2 focus:outline-none" type="button">العربية</button>
-        <button data-lang="es" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Español</button>
-        <button data-lang="en" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">English</button>
-        <button data-lang="pl" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Polski</button>
-        <button data-lang="fr" class="w-full text-left  px-3 py-2 focus:outline-none" type="button">Français</button>
+      <div id="langModalList" class="p-2 space-y-1 text-sm">
+        <button data-lang="ar" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">العربية</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="es" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Español</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="en" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">English</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="pl" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Polski</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="fr" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Français</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
       </div>
     </div>
   </div>
-  <!-- /LANG OVERLAY -->
 
-  <!-- FAQ (по центру) + blur (как AOF) -->
-  <div id="faqOverlay" class="hidden fixed inset-0 z-[9997] flex items-center justify-center px-4">
-    <div id="faqOverlayBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Модалка FAQ -->
+  <div id="faqOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="faqOverlayBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="relative w-full max-w-xs sm:max-w-sm glass-menu">
-      <button id="faqBackBtn" class="relative w-full px-3 py-2 font-semibold focus:outline-none" type="button">
-        <span class="pp-back-icon absolute left-3 top-1/2 -translate-y-1/2 text-green-700 dark:text-green-400" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="relative w-full max-w-md rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <button id="faqBackBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-        </span>
-        <span id="faqBackText" class="block w-full text-center">Back</span>
-      </button>
-      <div class="h-px bg-black/10 dark:bg-white/10"></div>
+          <span id="faqBackText">Atrás</span>
+        </button>
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">FAQ</span>
+      </div>
 
-      <div id="faqPanel" class="p-4 max-h-[70vh] overflow-auto">
-        <h3 id="faqTitle" class="text-lg font-semibold mb-2">FAQ</h3>
-        <p id="faqIntro1" class="text-sm mb-2">This section is under maintenance.</p>
-        <p id="faqIntro2" class="text-sm mb-4">Please try again later.</p>
+      <div id="faqPanel" class="p-5 max-h-[72vh] overflow-y-auto space-y-4">
+        <div>
+          <h3 id="faqTitle" class="text-lg font-bold text-white mb-1.5">Preguntas frecuentes</h3>
+          <p id="faqIntro1" class="text-sm text-gray-400 leading-relaxed">Esta sección está en mantenimiento.</p>
+          <p id="faqIntro2" class="text-sm text-gray-400 leading-relaxed">Vuelve a intentarlo más tarde. ¡Gracias!</p>
+        </div>
 
-        <h4 id="faqQ1" class="text-md font-semibold mb-1">How do the forecasts work?</h4>
-        <p id="faqA1" class="text-sm mb-3">We analyze data to choose the best moment.</p>
+        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 space-y-1">
+          <h4 id="faqQ1" class="text-sm font-semibold text-emerald-300">¿Cómo funcionan las previsiones?</h4>
+          <p id="faqA1" class="text-sm text-gray-300 leading-relaxed">Analizamos datos para elegir el mejor momento.</p>
+        </div>
 
-        <h4 id="faqQ2" class="text-md font-semibold mb-1">How accurate are they?</h4>
-        <p id="faqA2" class="text-sm">With proper bankroll management, accuracy can be high.</p>
+        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 space-y-1">
+          <h4 id="faqQ2" class="text-sm font-semibold text-emerald-300">¿Qué precisión tienen?</h4>
+          <p id="faqA2" class="text-sm text-gray-300 leading-relaxed">Con buena gestión del bankroll, mejora la estabilidad.</p>
+        </div>
       </div>
     </div>
   </div>
-  <!-- /FAQ OVERLAY -->
 
-  <!-- Основной контент (не трогал) -->
-  <main class="flex-1 flex flex-col items-center pt-28 sm:pt-36 lg:pt-48 pb-8 sm:pb-10 px-4">
-    <div class="w-full max-w-[58rem]">
+  <!-- Основной контент -->
+  <main class="flex-1 w-full max-w-5xl mx-auto pt-24 sm:pt-28 pb-12 px-4 sm:px-6 space-y-10 sm:space-y-12">
 
-      <!-- Cuadrícula de botones de juegos -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 lg:gap-10">
-        <!-- Aviador -->
-        <div class="flex flex-col items-center">
-          <a href="aviator.html"
-             class="pp-game-tile lgx-blur lgx-sheen w-full sm:w-40 aspect-square flex items-center justify-center">
-            <img src="images/awiator-1win.png" alt="Aviador" class="w-full h-full object-contain"/>
-          </a>
-          <span id="gameAviator" class="mt-2 text-base sm:text-lg font-semibold text-black dark:text-white">Aviator</span>
+    <!-- Секция игр -->
+    <section class="animate-fade-up">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <h1 id="gamesHeader" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            Juegos disponibles
+          </h1>
+          <p id="gamesSubheader" class="text-xs sm:text-sm text-gray-400 mt-0.5">
+            Selecciona una señal para comenzar
+          </p>
         </div>
-
-        <!-- Penalti -->
-        <div class="flex flex-col items-center">
-          <a href="penalty.html"
-             class="pp-game-tile lgx-blur lgx-sheen w-full sm:w-40 aspect-square flex items-center justify-center">
-            <img src="images/penaltyshootoutstreet_logo.png" alt="Penalti" class="w-full h-full object-contain"/>
-          </a>
-          <span id="gamePenalty" class="mt-2 text-base sm:text-lg font-semibold text-black dark:text-white">Penalty</span>
-        </div>
-
-        <!-- Minas -->
-        <div class="flex flex-col items-center">
-          <a href="mines.html"
-             class="pp-game-tile lgx-blur lgx-sheen w-full sm:w-40 aspect-square flex items-center justify-center">
-            <img src="images/images.png" alt="Minas" class="w-full h-full object-cover"/>
-          </a>
-          <span id="gameMines" class="mt-2 text-base sm:text-lg font-semibold text-black dark:text-white">Mines</span>
-        </div>
-
-        <!-- Manzanas de la Fortuna -->
-        <div class="flex flex-col items-center">
-          <a href="apple-of-fortune.html"
-             class="pp-game-tile lgx-blur lgx-sheen w-full sm:w-40 aspect-square flex items-center justify-center">
-            <img src="images/unnamed.png" alt="Manzanas de la Fortuna" class="w-full h-full object-contain"/>
-          </a>
-          <span id="gameApple" class="mt-2 text-base sm:text-lg font-semibold text-black dark:text-white">Apple Of Fortune</span>
-        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>4 / 4</span>
+        </span>
       </div>
 
-      <!-- Noticias del proyecto -->
-      <section class="mt-10 sm:mt-12 lgx-card lgx-blur lgx-sheen p-4 sm:p-6">
-        <h2 id="newsHeader" class="text-lg sm:text-xl font-semibold text-center text-black dark:text-white">
-          Noticias del proyecto
-        </h2>
-
-        <div class="mt-4 sm:mt-6 space-y-6">
-
-          <!-- Noticia 0 -->
-          <div>
-            <button id="news0Title" class="pp-article-btn toggle-btn focus:outline-none" type="button">
-              ¡Hermanoooos, victoria histórica de Jorge Reyes!
-            </button>
-            <p class="mt-1 ml-4 sm:ml-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">13.05.2025</p>
-
-            <div class="mt-2 px-4 sm:px-6 py-4 pp-article-box hidden article">
-              <img id="news0Img" src="images/vot8fd10b8.png" alt="Jorge con su nuevo auto" class="w-full mb-4 rounded-xl" />
-              <p id="news0p1" class="mb-2">
-                ¡Hermanoooos, hoy es fiesta total! 🎉 Quiero felicitar a mi alumno, mi amigo y mi hermano del alma — Jorge Reyes de Trujillo, que acaba de ganar el premio más grande en la historia de PredictorPro: ¡2 000 000 PEN! 😱💰
-              </p>
-              <p id="news0p2" class="mb-2">
-                Jorge estuvo conmigo desde el inicio. Era chofer y apenas le alcanzaba para el alquiler. Pero no se quejaba — escuchaba, aprendía y seguía las señales. Sin inventar nada. Y hoy, hermanos... ¡lo logró!
-              </p>
-              <p id="news0p3" class="mb-2">
-                🎁 En honor a su victoria, le regalo un auto nuevo, con las llaves entregadas en mano. Porque se lo merece, ¡carajo!
-              </p>
-              <p id="news0p4" class="mb-2">
-                🔥 Y para todos mis hermanos del canal, lanzo la semana del agradecimiento:<br>
-                ✅ Si recargas desde 50 PEN, recibes +500 PEN de regalo<br>
-                ⏳ Solo por 7 días. Solo para mi gente. Solo desde aquí.
-              </p>
-              <p id="news0p5">
-                Esto no es suerte. Es trabajo, fe y decisiones correctas. Jorge ya ganó. ¿Y tú? Es tu momento.
-              </p>
-            </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <!-- Aviator -->
+        <a href="aviator.html" class="game-card group rounded-2xl p-3 sm:p-4 flex flex-col">
+          <div class="relative aspect-square w-full rounded-xl bg-black/50 border border-white/5 overflow-hidden flex items-center justify-center p-2.5">
+            <img src="images/awiator-1win.png" alt="Aviator" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" />
+            <span class="active-badge absolute top-2 end-2 px-2 py-0.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
+              Activo
+            </span>
           </div>
-
-          <!-- Noticia 1 -->
-          <div>
-            <button id="news1Title" class="pp-article-btn toggle-btn focus:outline-none" type="button">
-              Aniversario del proyecto PredictorPro
-            </button>
-            <p class="mt-1 ml-4 sm:ml-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">10.05.2025</p>
-            <div class="mt-2 px-4 sm:px-6 py-4 pp-article-box hidden article">
-              <p id="news1p1" class="mb-2">
-                ¡Nuestro proyecto PredictorPro cumple un año! En este tiempo, cientos de participantes lograron resultados extraordinarios, cambiaron su vida y empezaron a ganar sumas importantes. Gracias a todos por su apoyo: ahora somos una gran familia que apunta a nuevas metas. Para celebrar, PredictorPro será gratuito durante todo un mes. ¡Les deseamos mucha suerte y grandes victorias!
-              </p>
-            </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span id="gameAviator" class="text-sm sm:text-base font-bold text-white truncate">Aviator</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-500/15 group-hover:bg-emerald-500 text-emerald-300 group-hover:text-gray-950 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-3.5 h-3.5 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
           </div>
+        </a>
 
-          <!-- Noticia 2 -->
-          <div>
-            <button id="news2Title" class="pp-article-btn toggle-btn focus:outline-none" type="button">
-              Actualización del juego «Minas»
-            </button>
-            <p class="mt-1 ml-4 sm:ml-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">08.05.2025</p>
-            <div class="mt-2 px-4 sm:px-6 py-4 pp-article-box hidden article">
-              <p id="news2p1">
-                Hoy mejoramos sustancialmente el sistema de predicciones para «Minas». Gracias a un análisis profundo de datos, nuestra precisión alcanza el 97 %. ¡Compruébalo tú mismo!
-              </p>
-            </div>
+        <!-- Penalty -->
+        <a href="penalty.html" class="game-card group rounded-2xl p-3 sm:p-4 flex flex-col">
+          <div class="relative aspect-square w-full rounded-xl bg-black/50 border border-white/5 overflow-hidden flex items-center justify-center p-2.5">
+            <img src="images/penaltyshootoutstreet_logo.png" alt="Penalty" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" />
+            <span class="active-badge absolute top-2 end-2 px-2 py-0.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
+              Activo
+            </span>
           </div>
-
-          <!-- Noticia 3 -->
-          <div>
-            <button id="news3Title" class="pp-article-btn toggle-btn focus:outline-none" type="button">
-              Anuncio de la nueva función «Historial de apuestas»
-            </button>
-            <p class="mt-1 ml-4 sm:ml-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">06.05.2025</p>
-            <div class="mt-2 px-4 sm:px-6 py-4 pp-article-box hidden article">
-              <p id="news3p1">
-                Lanzamos «Historial de apuestas»: ahora puedes revisar y analizar todas tus predicciones de cada sesión en un solo lugar.
-              </p>
-            </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span id="gamePenalty" class="text-sm sm:text-base font-bold text-white truncate">Penalty</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-500/15 group-hover:bg-emerald-500 text-emerald-300 group-hover:text-gray-950 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-3.5 h-3.5 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
           </div>
+        </a>
 
-          <!-- Noticia 4 -->
-          <div>
-            <button id="news4Title" class="pp-article-btn toggle-btn focus:outline-none" type="button">
-              Desarrollo de la aplicación móvil PredictorPro
-            </button>
-            <p class="mt-1 ml-4 sm:ml-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">04.05.2025</p>
-            <div class="mt-2 px-4 sm:px-6 py-4 pp-article-box hidden article">
-              <p id="news4p1">
-                Estamos desarrollando activamente la aplicación móvil PredictorPro. Lanzamiento previsto: 28 de mayo de 2025.
-              </p>
-            </div>
+        <!-- Mines -->
+        <a href="mines.html" class="game-card group rounded-2xl p-3 sm:p-4 flex flex-col">
+          <div class="relative aspect-square w-full rounded-xl bg-black/50 border border-white/5 overflow-hidden flex items-center justify-center">
+            <img src="images/images.png" alt="Mines" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="active-badge absolute top-2 end-2 px-2 py-0.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
+              Activo
+            </span>
           </div>
-
-          <!-- Noticia 5 -->
-          <div>
-            <button id="news5Title" class="pp-article-btn toggle-btn focus:outline-none" type="button">
-              Actualización de UI/UX: nuevos temas de diseño
-            </button>
-            <p class="mt-1 ml-4 sm:ml-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">30.04.2025</p>
-            <div class="mt-2 px-4 sm:px-6 py-4 pp-article-box hidden article">
-              <p id="news5p1">
-                Hemos renovado la interfaz: añadimos nuevos esquemas de color, mejoramos la navegación y optimizamos los controles para una experiencia más cómoda.
-              </p>
-            </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span id="gameMines" class="text-sm sm:text-base font-bold text-white truncate">Mines</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-500/15 group-hover:bg-emerald-500 text-emerald-300 group-hover:text-gray-950 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-3.5 h-3.5 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
           </div>
+        </a>
 
+        <!-- Apple Of Fortune -->
+        <a href="apple-of-fortune.html" class="game-card group rounded-2xl p-3 sm:p-4 flex flex-col">
+          <div class="relative aspect-square w-full rounded-xl bg-black/50 border border-white/5 overflow-hidden flex items-center justify-center p-2.5">
+            <img src="images/unnamed.png" alt="Apple Of Fortune" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" />
+            <span class="active-badge absolute top-2 end-2 px-2 py-0.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
+              Activo
+            </span>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span id="gameApple" class="text-sm sm:text-base font-bold text-white truncate">Apple Of Fortune</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-500/15 group-hover:bg-emerald-500 text-emerald-300 group-hover:text-gray-950 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-3.5 h-3.5 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Секция новостей проекта -->
+    <section class="glass-card rounded-3xl p-4 sm:p-6 md:p-7 animate-fade-up" style="animation-delay: 0.08s;">
+      <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+              <path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
+            </svg>
+          </span>
+          <h2 id="newsHeader" class="text-lg sm:text-xl font-bold text-white">
+            Noticias del proyecto
+          </h2>
         </div>
-      </section>
-    </div>
+        <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-semibold text-gray-300 tabular-nums">
+          6
+        </span>
+      </div>
+
+      <div class="space-y-3">
+
+        <!-- Noticia 0 -->
+        <article class="news-item">
+          <button type="button" class="news-trigger toggle-btn w-full text-start rounded-2xl px-4 py-3.5 bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/35 flex items-center justify-between gap-3 transition-all cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/25 text-[11px] font-semibold text-emerald-300 tabular-nums">
+                13.05.2025
+              </span>
+              <div id="news0Title" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                ¡Hermanoooos, victoria histórica de Jorge Reyes!
+              </div>
+            </div>
+            <svg class="news-chevron w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div class="article hidden mt-2 rounded-2xl bg-black/45 border border-emerald-500/20 px-4 sm:px-6 py-5 text-sm sm:text-[15px] text-gray-200 leading-relaxed space-y-3">
+            <img id="news0Img" src="images/vot8fd10b8.png" alt="Jorge con su nuevo auto" class="w-full rounded-xl border border-white/10 mb-2" />
+            <p id="news0p1">
+              ¡Hermanoooos, hoy es fiesta total! 🎉 Quiero felicitar a mi alumno, mi amigo y mi hermano del alma — Jorge Reyes de Trujillo, que acaba de ganar el premio más grande en la historia de PredictorPro: ¡2 000 000 PEN! 😱💰
+            </p>
+            <p id="news0p2">
+              Jorge estuvo conmigo desde el inicio. Era chofer y apenas le alcanzaba para el alquiler. Pero no se quejaba — escuchaba, aprendía y seguía las señales. Sin inventar nada. Y hoy, hermanos... ¡lo logró!
+            </p>
+            <p id="news0p3">
+              🎁 En honor a su victoria, le regalo un auto nuevo, con las llaves entregadas en mano. Porque se lo merece, ¡carajo!
+            </p>
+            <p id="news0p4" class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 p-3.5 text-emerald-100">
+              🔥 Y para todos mis hermanos del canal, lanzo la semana del agradecimiento:<br>
+              ✅ Si recargas desde 50 PEN, recibes +500 PEN de regalo<br>
+              ⏳ Solo por 7 días. Solo para mi gente. Solo desde aquí.
+            </p>
+            <p id="news0p5" class="font-medium text-white">
+              Esto no es suerte. Es trabajo, fe y decisiones correctas. Jorge ya ganó. ¿Y tú? Es tu momento.
+            </p>
+          </div>
+        </article>
+
+        <!-- Noticia 1 -->
+        <article class="news-item">
+          <button type="button" class="news-trigger toggle-btn w-full text-start rounded-2xl px-4 py-3.5 bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/35 flex items-center justify-between gap-3 transition-all cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white/[0.06] text-[11px] font-medium text-gray-400 tabular-nums">
+                10.05.2025
+              </span>
+              <div id="news1Title" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                Aniversario del proyecto PredictorPro
+              </div>
+            </div>
+            <svg class="news-chevron w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="article hidden mt-2 rounded-2xl bg-black/45 border border-emerald-500/20 px-4 sm:px-6 py-4 text-sm sm:text-[15px] text-gray-200 leading-relaxed">
+            <p id="news1p1">
+              ¡Nuestro proyecto PredictorPro cumple un año! En este tiempo, cientos de participantes lograron resultados extraordinarios, cambiaron su vida y empezaron a ganar sumas importantes. Gracias a todos por su apoyo: ahora somos una gran familia que apunta a nuevas metas. Para celebrar, PredictorPro será gratuito durante todo un mes. ¡Les deseamos mucha suerte y grandes victorias!
+            </p>
+          </div>
+        </article>
+
+        <!-- Noticia 2 -->
+        <article class="news-item">
+          <button type="button" class="news-trigger toggle-btn w-full text-start rounded-2xl px-4 py-3.5 bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/35 flex items-center justify-between gap-3 transition-all cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white/[0.06] text-[11px] font-medium text-gray-400 tabular-nums">
+                08.05.2025
+              </span>
+              <div id="news2Title" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                Actualización del juego «Minas»
+              </div>
+            </div>
+            <svg class="news-chevron w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="article hidden mt-2 rounded-2xl bg-black/45 border border-emerald-500/20 px-4 sm:px-6 py-4 text-sm sm:text-[15px] text-gray-200 leading-relaxed">
+            <p id="news2p1">
+              Hoy mejoramos sustancialmente el sistema de predicciones para «Minas». Gracias a un análisis profundo de datos, nuestra precisión alcanza el 97 %. ¡Compruébalo tú mismo!
+            </p>
+          </div>
+        </article>
+
+        <!-- Noticia 3 -->
+        <article class="news-item">
+          <button type="button" class="news-trigger toggle-btn w-full text-start rounded-2xl px-4 py-3.5 bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/35 flex items-center justify-between gap-3 transition-all cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white/[0.06] text-[11px] font-medium text-gray-400 tabular-nums">
+                06.05.2025
+              </span>
+              <div id="news3Title" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                Anuncio de la nueva función «Historial de apuestas»
+              </div>
+            </div>
+            <svg class="news-chevron w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="article hidden mt-2 rounded-2xl bg-black/45 border border-emerald-500/20 px-4 sm:px-6 py-4 text-sm sm:text-[15px] text-gray-200 leading-relaxed">
+            <p id="news3p1">
+              Lanzamos «Historial de apuestas»: ahora puedes revisar y analizar todas tus predicciones de cada sesión en un solo lugar.
+            </p>
+          </div>
+        </article>
+
+        <!-- Noticia 4 -->
+        <article class="news-item">
+          <button type="button" class="news-trigger toggle-btn w-full text-start rounded-2xl px-4 py-3.5 bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/35 flex items-center justify-between gap-3 transition-all cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white/[0.06] text-[11px] font-medium text-gray-400 tabular-nums">
+                04.05.2025
+              </span>
+              <div id="news4Title" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                Desarrollo de la aplicación móvil PredictorPro
+              </div>
+            </div>
+            <svg class="news-chevron w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="article hidden mt-2 rounded-2xl bg-black/45 border border-emerald-500/20 px-4 sm:px-6 py-4 text-sm sm:text-[15px] text-gray-200 leading-relaxed">
+            <p id="news4p1">
+              Estamos desarrollando activamente la aplicación móvil PredictorPro. Lanzamiento previsto: 28 de mayo de 2025.
+            </p>
+          </div>
+        </article>
+
+        <!-- Noticia 5 -->
+        <article class="news-item">
+          <button type="button" class="news-trigger toggle-btn w-full text-start rounded-2xl px-4 py-3.5 bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/35 flex items-center justify-between gap-3 transition-all cursor-pointer">
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white/[0.06] text-[11px] font-medium text-gray-400 tabular-nums">
+                30.04.2025
+              </span>
+              <div id="news5Title" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                Actualización de UI/UX: nuevos temas de diseño
+              </div>
+            </div>
+            <svg class="news-chevron w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="article hidden mt-2 rounded-2xl bg-black/45 border border-emerald-500/20 px-4 sm:px-6 py-4 text-sm sm:text-[15px] text-gray-200 leading-relaxed">
+            <p id="news5p1">
+              Hemos renovado la interfaz: añadimos nuevos esquemas de color, mejoramos la navegación y optimizamos los controles para una experiencia más cómoda.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
   </main>
 
-  <!-- Нижний бар (копирайт) — как AOF: fixed + lgx-nav -->
-  <div id="pageFooterBar"
-     class="w-full lgx-nav lgx-blur mt-auto shrink-0"
-     style="border-bottom:0 !important; box-shadow:none !important; margin:0 !important;">
-  <div class="max-w-[74rem] mx-auto px-4 py-2 text-center text-[12px] sm:text-sm font-semibold text-gray-700 dark:text-gray-300 select-none">
-    Copyright © 2025-2026 "Predictor-Pro". <span id="rightsLabel">All rights reserved.</span>
-  </div>
-</div>
+  <!-- Футер -->
+  <footer id="pageFooterBar" class="w-full mt-auto shrink-0 border-t border-emerald-500/15 bg-black/45 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 text-center text-xs sm:text-sm font-medium text-gray-400 select-none">
+      Copyright © 2025-2026 <span class="text-gray-200 font-semibold">"Predictor-Pro"</span>. <span id="rightsLabel">Todos los derechos reservados.</span>
+    </div>
+  </footer>
 
   <script>
     document.documentElement.classList.add('dark');
 
+    // Раскрытие новостей (аккордеон)
     document.querySelectorAll('.toggle-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        btn.nextElementSibling.nextElementSibling.classList.toggle('hidden');
+        const item = btn.closest('.news-item');
+        const article = item ? item.querySelector('.article') : null;
+        if (!item || !article) return;
+        const willOpen = article.classList.contains('hidden');
+        article.classList.toggle('hidden', !willOpen);
+        item.classList.toggle('is-open', willOpen);
       });
     });
 
-    /* ==== Онлайн-индикатор (как AOF): 1..3 шаг, не сбрасывается при обновлении ==== */
+    /* ==== Онлайн-индикатор (сохраняется между обновлениями) ==== */
     const usersEl = document.getElementById('activeUsersCount');
     const MIN_USERS = 20;
     const MAX_USERS = 80;
     const LS_KEY = 'pp_online_users_v1';
-    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
-    let saved = null;
-    try { saved = parseInt(localStorage.getItem(LS_KEY), 10); } catch(_) {}
-    let currentUsers = Number.isFinite(saved) ? clamp(saved, MIN_USERS, MAX_USERS)
+
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+    let savedUsers = null;
+    try { savedUsers = parseInt(localStorage.getItem(LS_KEY), 10); } catch (_) {}
+    let currentUsers = Number.isFinite(savedUsers)
+      ? clamp(savedUsers, MIN_USERS, MAX_USERS)
       : Math.floor(MIN_USERS + Math.random() * (MAX_USERS - MIN_USERS + 1));
+
     usersEl.textContent = currentUsers;
-    try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch(_) {}
+    try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch (_) {}
+
     function updateUsers() {
       const step = 1 + Math.floor(Math.random() * 3);
-      const dir  = Math.random() < 0.5 ? -1 : 1;
+      const dir = Math.random() < 0.5 ? -1 : 1;
       currentUsers = clamp(currentUsers + dir * step, MIN_USERS, MAX_USERS);
       usersEl.textContent = currentUsers;
-      try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch(_) {}
+      try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch (_) {}
     }
     setInterval(updateUsers, 5000);
 
     // ==================== I18N (5 языков) ====================
     const I18N = {
       ar: {
-        langName:'العربية', langTag:'ar-DZ', dir:'rtl',
-        title:'PredictorPro – الصفحة الرئيسية',
-        themeAria:'تبديل السمة',
-        support:'الدعم',
-        langCaption:'اللغة',
-        usersOnline:'المستخدمون عبر الإنترنت',
-        back:'رجوع',
-        games:{ aviator:'أفياتور', penalty:'ضربة جزاء', mines:'الألغام', apple:'تفاحة الحظ' },
-        newsHeader:'أخبار المشروع',
-        rights:'جميع الحقوق محفوظة.',
-        faqTitle:'الأسئلة الشائعة',
-        faqIntro1:'هذه الصفحة غير متوفرة حالياً بسبب الصيانة التقنية.',
-        faqIntro2:'يرجى المحاولة لاحقاً. شكراً لتفهمك!',
-        q1:'كيف تعمل التوقعات؟', a1:'نقوم بتحليل البيانات لاختيار أفضل توقيت.',
-        q2:'ما دقة التوقعات؟', a2:'مع إدارة صحيحة لرأس المال تكون النتائج أفضل.',
-        news:[
+        langName: 'العربية', langTag: 'ar-DZ', dir: 'rtl',
+        title: 'PredictorPro – الصفحة الرئيسية',
+        support: 'الدعم',
+        langCaption: 'اللغة',
+        usersOnline: 'المستخدمون عبر الإنترنت',
+        back: 'رجوع',
+        gamesHeader: 'الألعاب المتاحة',
+        gamesSubheader: 'اختر لعبة لبدء الإشارات',
+        activeTag: 'نشط',
+        games: { aviator: 'أفياتور', penalty: 'ضربة جزاء', mines: 'الألغام', apple: 'تفاحة الحظ' },
+        newsHeader: 'أخبار المشروع',
+        rights: 'جميع الحقوق محفوظة.',
+        faqTitle: 'الأسئلة الشائعة',
+        faqIntro1: 'هذه الصفحة غير متوفرة حالياً بسبب الصيانة التقنية.',
+        faqIntro2: 'يرجى المحاولة لاحقاً. شكراً لتفهمك!',
+        q1: 'كيف تعمل التوقعات؟', a1: 'نقوم بتحليل البيانات لاختيار أفضل توقيت.',
+        q2: 'ما دقة التوقعات؟', a2: 'مع إدارة صحيحة لرأس المال تكون النتائج أفضل.',
+        news: [
           {
-            title:'يا إخوة! فوز تاريخي لجورجي رييس!',
-            imgAlt:'خورخي مع سيارته الجديدة',
-            p:[
+            title: 'يا إخوة! فوز تاريخي لجورجي رييس!',
+            imgAlt: 'خورخي مع سيارته الجديدة',
+            p: [
               'يا إخوة، اليوم عيد كبير! 🎉 أهنئ تلميذي وصديقي وأخي خورخي رييس من تروخيو الذي فاز بأكبر جائزة في تاريخ PredictorPro: ‏2,000,000 PEN! 😱💰',
               'كان خورخي معي منذ البداية. كان سائقًا بالكاد يكفيه الإيجار، لكنه لم يشتكِ — كان يستمع ويتعلم ويتبع الإشارات دون اختراع. واليوم… حققها!',
               '🎁 بمناسبة فوزه أهديه سيارة جديدة مع تسليم المفاتيح بيدي، لأنه يستحق ذلك!',
-              '🔥 ولجميع إخوتي في القناة أطلق أسبوع الشكر: ✅ إذا شحنت من 50 PEN تحصل على +500 PEN هدية ⏳ لمدة 7 أيام فقط. فقط من هنا.',
+              '🔥 ولجميع إخوتي في القناة أطلق أسبوع الشكر:<br>✅ إذا شحنت من 50 PEN تحصل على +500 PEN هدية<br>⏳ لمدة 7 أيام فقط. فقط من هنا.',
               'هذا ليس حظًا، بل عمل وإيمان وقرارات صحيحة. خورخي ربح… والآن دورك.'
             ]
           },
           {
-            title:'ذكرى إطلاق مشروع PredictorPro',
-            p:[
-              'مشروعنا PredictorPro يُتم عامه الأول! خلال هذه الفترة حقق مئات المشاركين نتائج مذهلة وغيّروا حياتهم وبدؤوا في جني أرباح مهمة. شكرًا للجميع على الدعم — نحن الآن عائلة كبيرة بأهداف جديدة. احتفالًا بالمناسبة سيكون PredictorPro مجانيًا لمدة شهر كامل. نتمنى لكم التوفيق والانتصارات!'
-            ]
+            title: 'ذكرى إطلاق مشروع PredictorPro',
+            p: ['مشروعنا PredictorPro يُتم عامه الأول! خلال هذه الفترة حقق مئات المشاركين نتائج مذهلة وغيّروا حياتهم وبدؤوا في جني أرباح مهمة. شكرًا للجميع على الدعم — نحن الآن عائلة كبيرة بأهداف جديدة. احتفالًا بالمناسبة سيكون PredictorPro مجانيًا لمدة شهر كامل. نتمنى لكم التوفيق والانتصارات!']
           },
-          { title:'تحديث لعبة «الألغام»', p:[ 'قمنا اليوم بتحسينات كبيرة على نظام التنبؤ للعبة «الألغام». بفضل التحليل العميق للبيانات بلغت دقتنا 97٪. جرّب بنفسك!' ] },
-          { title:'ميزة جديدة: «سجل الرهانات»', p:[ 'أطلقنا «سجل الرهانات» — الآن يمكنك مراجعة وتحليل جميع توقعاتك لكل جلسة في مكان واحد.' ] },
-          { title:'تطوير تطبيق PredictorPro للهواتف', p:[ 'نطوّر بنشاط PredictorPro للهواتف. الإطلاق المخطط: 28 مايو 2025.' ] },
-          { title:'تحديث واجهة المستخدم/التجربة', p:[ 'جدّدنا الواجهة: أضفنا مخططات ألوان جديدة، وحسّنّا التنقل، وخصصنا عناصر التحكم لتجربة أكثر راحة.' ] }
+          { title: 'تحديث لعبة «الألغام»', p: ['قمنا اليوم بتحسينات كبيرة على نظام التنبؤ للعبة «الألغام». بفضل التحليل العميق للبيانات بلغت دقتنا 97٪. جرّب بنفسك!'] },
+          { title: 'ميزة جديدة: «سجل الرهانات»', p: ['أطلقنا «سجل الرهانات» — الآن يمكنك مراجعة وتحليل جميع توقعاتك لكل جلسة في مكان واحد.'] },
+          { title: 'تطوير تطبيق PredictorPro للهواتف', p: ['نطوّر بنشاط PredictorPro للهواتف. الإطلاق المخطط: 28 مايو 2025.'] },
+          { title: 'تحديث واجهة المستخدم/التجربة', p: ['جدّدنا الواجهة: أضفنا مخططات ألوان جديدة، وحسّنّا التنقل، وخصصنا عناصر التحكم لتجربة أكثر راحة.'] }
         ]
       },
       es: {
-        langName:'Español', langTag:'es-PE', dir:'ltr',
-        title:'PredictorPro – Página principal',
-        themeAria:'Cambiar tema',
-        support:'Soporte',
-        langCaption:'Idioma',
-        usersOnline:'Usuarios en línea',
-        back:'Atrás',
-        games:{ aviator:'Aviator', penalty:'Penalty', mines:'Mines', apple:'Apple Of Fortune' },
-        newsHeader:'Noticias del proyecto',
-        rights:'Todos los derechos reservados.',
-        faqTitle:'Preguntas frecuentes',
-        faqIntro1:'Esta sección está en mantenimiento.',
-        faqIntro2:'Vuelve a intentarlo más tarde. ¡Gracias!',
-        q1:'¿Cómo funcionan las previsiones?', a1:'Analizamos datos para elegir el mejor momento.',
-        q2:'¿Qué precisión tienen?', a2:'Con buena gestión del bankroll, mejora la estabilidad.',
-        news:[
+        langName: 'Español', langTag: 'es-PE', dir: 'ltr',
+        title: 'PredictorPro – Página principal',
+        support: 'Soporte',
+        langCaption: 'Idioma',
+        usersOnline: 'Usuarios en línea',
+        back: 'Atrás',
+        gamesHeader: 'Juegos disponibles',
+        gamesSubheader: 'Selecciona una señal para comenzar',
+        activeTag: 'Activo',
+        games: { aviator: 'Aviator', penalty: 'Penalty', mines: 'Mines', apple: 'Apple Of Fortune' },
+        newsHeader: 'Noticias del proyecto',
+        rights: 'Todos los derechos reservados.',
+        faqTitle: 'Preguntas frecuentes',
+        faqIntro1: 'Esta sección está en mantenimiento.',
+        faqIntro2: 'Vuelve a intentarlo más tarde. ¡Gracias!',
+        q1: '¿Cómo funcionan las previsiones?', a1: 'Analizamos datos para elegir el mejor momento.',
+        q2: '¿Qué precisión tienen?', a2: 'Con buena gestión del bankroll, mejora la estabilidad.',
+        news: [
           {
-            title:'¡Hermanoooos, victoria histórica de Jorge Reyes!',
-            imgAlt:'Jorge con su nuevo auto',
-            p:[
+            title: '¡Hermanoooos, victoria histórica de Jorge Reyes!',
+            imgAlt: 'Jorge con su nuevo auto',
+            p: [
               '¡Hermanoooos, hoy es fiesta total! 🎉 Quiero felicitar a mi alumno, mi amigo y mi hermano del alma — Jorge Reyes de Trujillo, que acaba de ganar el premio más grande en la historia de PredictorPro: ¡2 000 000 PEN! 😱💰',
               'Jorge estuvo conmigo desde el inicio. Era chofer y apenas le alcanzaba para el alquiler. Pero no se quejaba — escuchaba, aprendía y seguía las señales. Sin inventar nada. Y hoy, hermanos... ¡lo logró!',
               '🎁 En honor a su victoria, le regalo un auto nuevo, con las llaves entregadas en mano. Porque se lo merece, ¡carajo!',
-              '🔥 Y para todos mis hermanos del canal, lanzo la semana del agradecimiento: ✅ Si recargas desde 50 PEN, recibes +500 PEN de regalo ⏳ Solo por 7 días. Solo para mi gente. Solo desde aquí.',
+              '🔥 Y para todos mis hermanos del canal, lanzo la semana del agradecimiento:<br>✅ Si recargas desde 50 PEN, recibes +500 PEN de regalo<br>⏳ Solo por 7 días. Solo para mi gente. Solo desde aquí.',
               'Esto no es suerte. Es trabajo, fe y decisiones correctas. Jorge ya ganó. ¿Y tú? Es tu momento.'
             ]
           },
           {
-            title:'Aniversario del proyecto PredictorPro',
-            p:[ '¡Nuestro proyecto PredictorPro cumple un año! En este tiempo, cientos de participantes lograron resultados extraordinarios, cambiaron su vida y empezaron a ganar sumas importantes. Gracias a todos por su apoyo: ahora somos una gran familia que apunta a nuevas metas. Para celebrar, PredictorPro será gratuito durante todo un mes. ¡Les deseamos mucha suerte y grandes victorias!' ]
+            title: 'Aniversario del proyecto PredictorPro',
+            p: ['¡Nuestro proyecto PredictorPro cumple un año! En este tiempo, cientos de participantes lograron resultados extraordinarios, cambiaron su vida y empezaron a ganar sumas importantes. Gracias a todos por su apoyo: ahora somos una gran familia que apunta a nuevas metas. Para celebrar, PredictorPro será gratuito durante todo un mes. ¡Les deseamos mucha suerte y grandes victorias!']
           },
-          { title:'Actualización del juego «Minas»', p:[ 'Hoy mejoramos sustancialmente el sistema de predicciones para «Minas». Gracias a un análisis profundo de datos, nuestra precisión alcanza el 97 %. ¡Compruébalo tú mismo!' ] },
-          { title:'Anuncio de la nueva función «Historial de apuestas»', p:[ 'Lanzamos «Historial de apuestas»: ahora puedes revisar y analizar todas tus predicciones de cada sesión en un solo lugar.' ] },
-          { title:'Desarrollo de la aplicación móvil PredictorPro', p:[ 'Estamos desarrollando activamente la aplicación móvil PredictorPro. Lanzamiento previsto: 28 de mayo de 2025.' ] },
-          { title:'Actualización de UI/UX: nuevos temas de diseño', p:[ 'Hemos renovado la interfaz: añadimos nuevos esquemas de color, mejoramos la navegación y optimizamos los controles para una experiencia más cómoda.' ] }
+          { title: 'Actualización del juego «Minas»', p: ['Hoy mejoramos sustancialmente el sistema de predicciones para «Minas». Gracias a un análisis profundo de datos, nuestra precisión alcanza el 97 %. ¡Compruébalo tú mismo!'] },
+          { title: 'Anuncio de la nueva función «Historial de apuestas»', p: ['Lanzamos «Historial de apuestas»: ahora puedes revisar y analizar todas tus predicciones de cada sesión en un solo lugar.'] },
+          { title: 'Desarrollo de la aplicación móvil PredictorPro', p: ['Estamos desarrollando activamente la aplicación móvil PredictorPro. Lanzamiento previsto: 28 de mayo de 2025.'] },
+          { title: 'Actualización de UI/UX: nuevos temas de diseño', p: ['Hemos renovado la interfaz: añadimos nuevos esquemas de color, mejoramos la navegación y optimizamos los controles para una experiencia más cómoda.'] }
         ]
       },
       en: {
-        langName:'English', langTag:'en', dir:'ltr',
-        title:'PredictorPro – Home',
-        themeAria:'Toggle theme',
-        support:'Support',
-        langCaption:'Language',
-        usersOnline:'Users online',
-        back:'Back',
-        games:{ aviator:'Aviator', penalty:'Penalty', mines:'Mines', apple:'Apple of Fortune' },
-        newsHeader:'Project news',
-        rights:'All rights reserved.',
-        faqTitle:'FAQ',
-        faqIntro1:'This section is under maintenance.',
-        faqIntro2:'Please try again later.',
-        q1:'How do the forecasts work?', a1:'We analyze data to choose the best timing.',
-        q2:'How accurate are they?', a2:'With proper bankroll management, results improve.',
-        news:[
+        langName: 'English', langTag: 'en', dir: 'ltr',
+        title: 'PredictorPro – Home',
+        support: 'Support',
+        langCaption: 'Language',
+        usersOnline: 'Users online',
+        back: 'Back',
+        gamesHeader: 'Available games',
+        gamesSubheader: 'Select a signal module to start',
+        activeTag: 'Active',
+        games: { aviator: 'Aviator', penalty: 'Penalty', mines: 'Mines', apple: 'Apple of Fortune' },
+        newsHeader: 'Project news',
+        rights: 'All rights reserved.',
+        faqTitle: 'FAQ',
+        faqIntro1: 'This section is under maintenance.',
+        faqIntro2: 'Please try again later.',
+        q1: 'How do the forecasts work?', a1: 'We analyze data to choose the best timing.',
+        q2: 'How accurate are they?', a2: 'With proper bankroll management, results improve.',
+        news: [
           {
-            title:'Brothers! A historic win by Jorge Reyes!',
-            imgAlt:'Jorge with his new car',
-            p:[
+            title: 'Brothers! A historic win by Jorge Reyes!',
+            imgAlt: 'Jorge with his new car',
+            p: [
               'Brothers, today is a full-on celebration! 🎉 Congrats to my student, friend, and brother — Jorge Reyes from Trujillo — who just won the biggest prize in PredictorPro history: 2,000,000 PEN! 😱💰',
               'Jorge has been with me since the start. He was a driver barely covering rent, but never complained — he listened, learned, and followed the signals. No improvising. And today he made it!',
               '🎁 In honor of his victory I\'m gifting him a brand-new car, keys in hand — he truly earned it!',
-              '🔥 For everyone in our channel I\'m launching a Thanksgiving Week: ✅ Top up from 50 PEN and get +500 PEN bonus ⏳ Only 7 days. Only for our people. Only from here.',
+              '🔥 For everyone in our channel I\'m launching a Thanksgiving Week:<br>✅ Top up from 50 PEN and get +500 PEN bonus<br>⏳ Only 7 days. Only for our people. Only from here.',
               'This is not luck — it\'s work, faith, and good decisions. Jorge already won. Your turn.'
             ]
           },
-          { title:'PredictorPro project anniversary', p:[ 'Our PredictorPro project turns one! In this time, hundreds achieved standout results, changed their lives, and started earning serious money. Thank you for your support — we are now a big family aiming for new goals. To celebrate, PredictorPro is free for a full month. Wishing you luck and big wins!' ] },
-          { title:'“Mines” game update', p:[ 'We significantly improved the prediction system for “Mines”. Thanks to deep data analysis our accuracy reaches 97%. Try it yourself!' ] },
-          { title:'New feature: “Bet history”', p:[ 'We launched “Bet history”: now you can review and analyze all your session predictions in one place.' ] },
-          { title:'PredictorPro mobile app development', p:[ 'We are actively developing the PredictorPro mobile app. Planned release: May 28, 2025.' ] },
-          { title:'UI/UX refresh: new themes', p:[ 'We revamped the interface: added new color schemes, improved navigation, and optimized controls for a smoother experience.' ] }
+          { title: 'PredictorPro project anniversary', p: ['Our PredictorPro project turns one! In this time, hundreds achieved standout results, changed their lives, and started earning serious money. Thank you for your support — we are now a big family aiming for new goals. To celebrate, PredictorPro is free for a full month. Wishing you luck and big wins!'] },
+          { title: '“Mines” game update', p: ['We significantly improved the prediction system for “Mines”. Thanks to deep data analysis our accuracy reaches 97%. Try it yourself!'] },
+          { title: 'New feature: “Bet history”', p: ['We launched “Bet history”: now you can review and analyze all your session predictions in one place.'] },
+          { title: 'PredictorPro mobile app development', p: ['We are actively developing the PredictorPro mobile app. Planned release: May 28, 2025.'] },
+          { title: 'UI/UX refresh: new themes', p: ['We revamped the interface: added new color schemes, improved navigation, and optimized controls for a smoother experience.'] }
         ]
       },
       pl: {
-        langName:'Polski', langTag:'pl', dir:'ltr',
-        title:'PredictorPro – Strona główna',
-        themeAria:'Przełącz motyw',
-        support:'Wsparcie',
-        langCaption:'Język',
-        usersOnline:'Użytkownicy online',
-        back:'Wstecz',
-        games:{ aviator:'Aviator', penalty:'Rzut karny', mines:'Miny', apple:'Jabłko Fortuny' },
-        newsHeader:'Aktualności projektu',
-        rights:'Wszelkie prawa zastrzeżone.',
-        faqTitle:'FAQ',
-        faqIntro1:'Ta sekcja jest w trakcie prac serwisowych.',
-        faqIntro2:'Spróbuj ponownie później.',
-        q1:'Jak działają prognozy?', a1:'Analizujemy dane, by wybrać najlepszy moment.',
-        q2:'Jaka jest skuteczność?', a2:'Przy dobrej strategii zarządzania jest stabilniej.',
-        news:[
+        langName: 'Polski', langTag: 'pl', dir: 'ltr',
+        title: 'PredictorPro – Strona główna',
+        support: 'Wsparcie',
+        langCaption: 'Język',
+        usersOnline: 'Użytkownicy online',
+        back: 'Wstecz',
+        gamesHeader: 'Dostępne gry',
+        gamesSubheader: 'Wybierz moduł sygnałów, aby rozpocząć',
+        activeTag: 'Aktywny',
+        games: { aviator: 'Aviator', penalty: 'Rzut karny', mines: 'Miny', apple: 'Jabłko Fortuny' },
+        newsHeader: 'Aktualności projektu',
+        rights: 'Wszelkie prawa zastrzeżone.',
+        faqTitle: 'FAQ',
+        faqIntro1: 'Ta sekcja jest w trakcie prac serwisowych.',
+        faqIntro2: 'Spróbuj ponownie później.',
+        q1: 'Jak działają prognozy?', a1: 'Analizujemy dane, by wybrać najlepszy moment.',
+        q2: 'Jaka jest skuteczność?', a2: 'Przy dobrej strategii zarządzania jest stabilniej.',
+        news: [
           {
-            title:'Bracia! Historyczne zwycięstwo Jorge Reyesa!',
-            imgAlt:'Jorge ze swoim nowym samochodem',
-            p:[
+            title: 'Bracia! Historyczne zwycięstwo Jorge Reyesa!',
+            imgAlt: 'Jorge ze swoim nowym samochodem',
+            p: [
               'Bracia, dziś świętujemy! 🎉 Gratulacje dla mojego ucznia, przyjaciela i brata — Jorge Reyesa z Trujillo — który właśnie wygrał największą nagrodę w historii PredictorPro: 2 000 000 PEN! 😱💰',
               'Jorge był ze mną od początku. Był kierowcą, ledwo starczało mu na czynsz, ale nie narzekał — słuchał, uczył się i podążał za sygnałami. Bez kombinowania. I dziś dopiął swego!',
               '🎁 Z okazji zwycięstwa podarowałem mu nowy samochód — kluczyki wręczone osobiście. Zasłużył!',
-              '🔥 Dla wszystkich z naszego kanału ogłaszam Tydzień Podziękowań: ✅ Doładuj od 50 PEN i otrzymaj +500 PEN bonusu ⏳ Tylko 7 dni. Tylko dla swoich. Tylko stąd.',
+              '🔥 Dla wszystkich z naszego kanału ogłaszam Tydzień Podziękowań:<br>✅ Doładuj od 50 PEN i otrzymaj +500 PEN bonusu<br>⏳ Tylko 7 dni. Tylko dla swoich. Tylko stąd.',
               'To nie jest szczęście — to praca, wiara i właściwe decyzje. Jorge już wygrał. Teraz Ty.'
             ]
           },
-          { title:'Rocznica projektu PredictorPro', p:[ 'Nasz projekt PredictorPro kończy rok! W tym czasie setki uczestników osiągnęły znakomite wyniki, odmieniły życie i zaczęły dobrze zarabiać. Dziękujemy za wsparcie — jesteśmy jedną, wielką rodziną z nowymi celami. Z tej okazji PredictorPro będzie darmowy przez cały miesiąc. Powodzenia i wielkich wygranych!' ] },
-          { title:'Aktualizacja gry „Miny”', p:[ 'Dziś mocno usprawniliśmy system predykcji dla „Min”. Dzięki głębokiej analizie danych nasza skuteczność sięga 97%. Sprawdź sam!' ] },
-          { title:'Nowa funkcja: „Historia zakładów”', p:[ 'Wprowadziliśmy „Historię zakładów”: teraz przejrzysz i przeanalizujesz wszystkie swoje prognozy z każdej sesji w jednym miejscu.' ] },
-          { title:'Prace nad aplikacją mobilną PredictorPro', p:[ 'Aktywnie tworzymy aplikację mobilną PredictorPro. Planowana premiera: 28 maja 2025.' ] },
-          { title:'Odświeżenie UI/UX: nowe motywy', p:[ 'Odnowiliśmy interfejs: dodaliśmy nowe schematy kolorów, ulepszyliśmy nawigację i zoptymalizowaliśmy sterowanie dla wygodniejszej pracy.' ] }
+          { title: 'Rocznica projektu PredictorPro', p: ['Nasz projekt PredictorPro kończy rok! W tym czasie setki uczestników osiągnęły znakomite wyniki, odmieniły życie i zaczęły dobrze zarabiać. Dziękujemy za wsparcie — jesteśmy jedną, wielką rodziną z nowymi celami. Z tej okazji PredictorPro będzie darmowy przez cały miesiąc. Powodzenia i wielkich wygranych!'] },
+          { title: 'Aktualizacja gry „Miny”', p: ['Dziś mocno usprawniliśmy system predykcji dla „Min”. Dzięki głębokiej analizie danych nasza skuteczność sięga 97%. Sprawdź sam!'] },
+          { title: 'Nowa funkcja: „Historia zakładów”', p: ['Wprowadziliśmy „Historię zakładów”: teraz przejrzysz i przeanalizujesz wszystkie swoje prognozy z każdej sesji w jednym miejscu.'] },
+          { title: 'Prace nad aplikacją mobilną PredictorPro', p: ['Aktywnie tworzymy aplikację mobilną PredictorPro. Planowana premiera: 28 maja 2025.'] },
+          { title: 'Odświeżenie UI/UX: nowe motywy', p: ['Odnowiliśmy interfejs: dodaliśmy nowe schematy kolorów, ulepszyliśmy nawigację i zoptymalizowaliśmy sterowanie dla wygodniejszej pracy.'] }
         ]
       },
       fr: {
-        langName:'Français', langTag:'fr', dir:'ltr',
-        title:'PredictorPro – Page d’accueil',
-        themeAria:'Changer de thème',
-        support:'Support',
-        langCaption:'Langue',
-        usersOnline:'Utilisateurs en ligne',
-        back:'Retour',
-        games:{ aviator:'Aviator', penalty:'Penalty', mines:'Mines', apple:'Pomme de la Fortune' },
-        newsHeader:'Actualités du projet',
-        rights:'Tous droits réservés.',
-        faqTitle:'FAQ',
-        faqIntro1:'Cette section est en maintenance.',
-        faqIntro2:'Veuillez réessayer plus tard.',
-        q1:'Comment fonctionnent les prévisions ?', a1:'Nous analysons les données pour choisir le bon moment.',
-        q2:'Quel est leur niveau de précision ?', a2:'Avec une bonne gestion, la stabilité augmente.',
-        news:[
+        langName: 'Français', langTag: 'fr', dir: 'ltr',
+        title: 'PredictorPro – Page d’accueil',
+        support: 'Support',
+        langCaption: 'Langue',
+        usersOnline: 'Utilisateurs en ligne',
+        back: 'Retour',
+        gamesHeader: 'Jeux disponibles',
+        gamesSubheader: 'Sélectionnez un jeu pour lancer les signaux',
+        activeTag: 'Actif',
+        games: { aviator: 'Aviator', penalty: 'Penalty', mines: 'Mines', apple: 'Pomme de la Fortune' },
+        newsHeader: 'Actualités du projet',
+        rights: 'Tous droits réservés.',
+        faqTitle: 'FAQ',
+        faqIntro1: 'Cette section est en maintenance.',
+        faqIntro2: 'Veuillez réessayer plus tard.',
+        q1: 'Comment fonctionnent les prévisions ?', a1: 'Nous analysons les données pour choisir le bon moment.',
+        q2: 'Quel est leur niveau de précision ?', a2: 'Avec une bonne gestion, la stabilité augmente.',
+        news: [
           {
-            title:'Frères ! Victoire historique de Jorge Reyes !',
-            imgAlt:'Jorge avec sa nouvelle voiture',
-            p:[
+            title: 'Frères ! Victoire historique de Jorge Reyes !',
+            imgAlt: 'Jorge avec sa nouvelle voiture',
+            p: [
               'Frères, c’est la fête aujourd’hui ! 🎉 Félicitations à mon élève, ami et frère — Jorge Reyes de Trujillo — qui vient de remporter le plus grand prix de l’histoire de PredictorPro : 2 000 000 PEN ! 😱💰',
               'Jorge est avec moi depuis le début. Chauffeur, il avait tout juste de quoi payer le loyer, mais il ne se plaignait pas — il écoutait, apprenait et suivait les signaux, sans improviser. Et aujourd’hui, il a réussi !',
               '🎁 En son honneur, je lui offre une voiture neuve, clés en main — il le mérite amplement !',
-              '🔥 Pour tous les frères du canal, je lance la Semaine de remerciement : ✅ Recharge à partir de 50 PEN = +500 PEN offerts ⏳ Pendant 7 jours seulement. Uniquement ici.',
+              '🔥 Pour tous les frères du canal, je lance la Semaine de remerciement :<br>✅ Recharge à partir de 50 PEN = +500 PEN offerts<br>⏳ Pendant 7 jours seulement. Uniquement ici.',
               'Ce n’est pas de la chance : c’est du travail, de la foi et de bonnes décisions. Jorge a gagné. À vous de jouer.'
             ]
           },
-          { title:'Anniversaire du projet PredictorPro', p:[ 'Notre projet PredictorPro fête sa première année ! Durant cette période, des centaines de participants ont obtenu des résultats remarquables, changé leur vie et commencé à bien gagner. Merci à tous pour votre soutien — nous sommes désormais une grande famille tournée vers de nouveaux objectifs. Pour célébrer, PredictorPro sera gratuit pendant un mois. Bonne chance et belles victoires !' ] },
-          { title:'Mise à jour du jeu « Mines »', p:[ 'Nous avons nettement amélioré le système de prédiction pour « Mines ». Grâce à une analyse approfondie des données, notre précision atteint 97 %. Essayez par vous-même !' ] },
-          { title:'Nouvelle fonctionnalité : « Historique des paris »', p:[ 'Nous lançons « Historique des paris » : vous pouvez désormais consulter et analyser toutes vos prédictions de chaque session en un seul endroit.' ] },
-          { title:'Développement de l’app mobile PredictorPro', p:[ 'Nous développons activement l’application mobile PredictorPro. Lancement prévu : 28 mai 2025.' ] },
-          { title:'Mise à jour UI/UX : nouveaux thèmes', p:[ 'Nous avons modernisé l’interface : nouveaux jeux de couleurs, navigation améliorée et contrôles optimisés pour une expérience plus confortable.' ] }
+          { title: 'Anniversaire du projet PredictorPro', p: ['Notre projet PredictorPro fête sa première année ! Durant cette période, des centaines de participants ont obtenu des résultats remarquables, changé leur vie et commencé à bien gagner. Merci à tous pour votre soutien — nous sommes désormais une grande famille tournée vers de nouveaux objectifs. Pour célébrer, PredictorPro sera gratuit pendant un mois. Bonne chance et belles victoires !'] },
+          { title: 'Mise à jour du jeu « Mines »', p: ['Nous avons nettement amélioré le système de prédiction pour « Mines ». Grâce à une analyse approfondie des données, notre précision atteint 97 %. Essayez par vous-même !'] },
+          { title: 'Nouvelle fonctionnalité : « Historique des paris »', p: ['Nous lançons « Historique des paris » : vous pouvez désormais consulter et analyser toutes vos prédictions de chaque session en un seul endroit.'] },
+          { title: 'Développement de l’app mobile PredictorPro', p: ['Nous développons activement l’application mobile PredictorPro. Lancement prévu : 28 mai 2025.'] },
+          { title: 'Mise à jour UI/UX : nouveaux thèmes', p: ['Nous avons modernisé l’interface : nouveaux jeux de couleurs, navigation améliorée et contrôles optimisés pour une expérience plus confortable.'] }
         ]
       }
     };
 
-    // Узлы для подстановки
     const htmlEl = document.documentElement;
     const docTitle = document.getElementById('docTitle');
     const supportLabelTop = document.getElementById('supportLabelTop');
     const langBtn = document.getElementById('langBtn');
     const langBtnLabel = document.getElementById('langBtnLabel');
     const langCaptionEl = document.getElementById('langCaption');
+    const langModalTitle = document.getElementById('langModalTitle');
     const rightsEl = document.getElementById('rightsLabel');
+    const onlineTooltipEl = document.getElementById('onlineTooltip');
 
+    const gamesHeader = document.getElementById('gamesHeader');
+    const gamesSubheader = document.getElementById('gamesSubheader');
     const gameAviator = document.getElementById('gameAviator');
     const gamePenalty = document.getElementById('gamePenalty');
-    const gameMines   = document.getElementById('gameMines');
-    const gameApple   = document.getElementById('gameApple');
+    const gameMines = document.getElementById('gameMines');
+    const gameApple = document.getElementById('gameApple');
 
     const newsHeader = document.getElementById('newsHeader');
-
-    // Новости – элементы
     const news0Title = document.getElementById('news0Title');
-    const news0Img   = document.getElementById('news0Img');
+    const news0Img = document.getElementById('news0Img');
     const news0p1 = document.getElementById('news0p1');
     const news0p2 = document.getElementById('news0p2');
     const news0p3 = document.getElementById('news0p3');
@@ -1105,20 +923,15 @@
 
     const news1Title = document.getElementById('news1Title');
     const news1p1 = document.getElementById('news1p1');
-
     const news2Title = document.getElementById('news2Title');
     const news2p1 = document.getElementById('news2p1');
-
     const news3Title = document.getElementById('news3Title');
     const news3p1 = document.getElementById('news3p1');
-
     const news4Title = document.getElementById('news4Title');
     const news4p1 = document.getElementById('news4p1');
-
     const news5Title = document.getElementById('news5Title');
     const news5p1 = document.getElementById('news5p1');
 
-    // Элементы модалок/моб.меню
     const langOverlay = document.getElementById('langOverlay');
     const langOverlayBg = document.getElementById('langOverlayBg');
     const langBackBtn = document.getElementById('langBackBtn');
@@ -1129,7 +942,6 @@
     const faqOverlayBg = document.getElementById('faqOverlayBg');
     const faqBackBtn = document.getElementById('faqBackBtn');
     const faqBackText = document.getElementById('faqBackText');
-
     const faqTitle = document.getElementById('faqTitle');
     const faqIntro1 = document.getElementById('faqIntro1');
     const faqIntro2 = document.getElementById('faqIntro2');
@@ -1138,8 +950,6 @@
     const faqQ2 = document.getElementById('faqQ2');
     const faqA2 = document.getElementById('faqA2');
 
-    const onlineTooltipEl = document.getElementById('onlineTooltip');
-
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const mobileMenuWrap = document.getElementById('mobileMenuWrap');
     const mobileMenuBg = document.getElementById('mobileMenuBg');
@@ -1147,209 +957,166 @@
     const mobileFaqBtn = document.getElementById('mobileFaqBtn');
     const mobileSupportBtn = document.getElementById('mobileSupportBtn');
     const mobileLangText = document.getElementById('mobileLangText');
+    const mobileLangValue = document.getElementById('mobileLangValue');
     const mobileSupportText = document.getElementById('mobileSupportText');
-
     const faqBtnTopEl = document.getElementById('faqButtonTop');
 
     let currentLang = 'es';
 
-    // Применение языка (адаптировано под AOF-структуру)
-    function applyLang(code){
-      currentLang = (I18N[code] ? code : 'ar');
+    function applyLang(code) {
+      currentLang = I18N[code] ? code : 'es';
       const dict = I18N[currentLang];
 
       htmlEl.lang = dict.langTag;
-      htmlEl.dir  = dict.dir;
+      htmlEl.dir = dict.dir;
 
       if (docTitle) docTitle.textContent = dict.title;
-
       if (langBtnLabel) langBtnLabel.textContent = dict.langName;
-      if (langBtn) langBtn.setAttribute('aria-label', dict.langName);
+      if (langBtn) langBtn.setAttribute('aria-label', dict.langCaption);
+      if (langCaptionEl) langCaptionEl.textContent = dict.langCaption;
+      if (langModalTitle) langModalTitle.textContent = dict.langCaption;
+      if (supportLabelTop) supportLabelTop.textContent = dict.support;
+      if (onlineTooltipEl) onlineTooltipEl.textContent = dict.usersOnline;
+      if (langBackText) langBackText.textContent = dict.back;
+      if (faqBackText) faqBackText.textContent = dict.back;
 
-      if (langCaptionEl) langCaptionEl.textContent = dict.langCaption || 'Language';
+      if (mobileLangText) mobileLangText.textContent = dict.langCaption;
+      if (mobileLangValue) mobileLangValue.textContent = dict.langName;
+      if (mobileSupportText) mobileSupportText.textContent = dict.support;
 
-      if (supportLabelTop) supportLabelTop.textContent = dict.support || 'Support';
-
-      if (onlineTooltipEl) onlineTooltipEl.textContent = dict.usersOnline || 'Users online';
-
-      if (langBackText) langBackText.textContent = dict.back || 'Back';
-      if (faqBackText)  faqBackText.textContent  = dict.back || 'Back';
-
-      if (mobileLangText) mobileLangText.textContent = dict.langCaption || 'Language';
-      if (mobileSupportText) mobileSupportText.textContent = dict.support || 'Support';
+      if (gamesHeader) gamesHeader.textContent = dict.gamesHeader;
+      if (gamesSubheader) gamesSubheader.textContent = dict.gamesSubheader;
+      document.querySelectorAll('.active-badge').forEach(el => {
+        el.textContent = dict.activeTag;
+      });
 
       if (gameAviator) gameAviator.textContent = dict.games.aviator;
       if (gamePenalty) gamePenalty.textContent = dict.games.penalty;
-      if (gameMines)   gameMines.textContent   = dict.games.mines;
-      if (gameApple)   gameApple.textContent   = dict.games.apple;
+      if (gameMines) gameMines.textContent = dict.games.mines;
+      if (gameApple) gameApple.textContent = dict.games.apple;
 
       if (newsHeader) newsHeader.textContent = dict.newsHeader;
+      if (rightsEl) rightsEl.textContent = dict.rights;
 
-      if (rightsEl && dict.rights) rightsEl.textContent = dict.rights;
+      // Подсветка активного языка в модалке
+      langModalList.querySelectorAll('.lang-item').forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('bg-emerald-500/15', isActive);
+        btn.classList.toggle('text-emerald-300', isActive);
+        const dot = btn.querySelector('.lang-check');
+        if (dot) dot.classList.toggle('hidden', !isActive);
+      });
 
-      // FAQ тексты (центральная модалка)
-      if (faqTitle)  faqTitle.textContent  = dict.faqTitle || 'FAQ';
-      if (faqIntro1) faqIntro1.textContent = dict.faqIntro1 || '';
-      if (faqIntro2) faqIntro2.textContent = dict.faqIntro2 || '';
-      if (faqQ1)     faqQ1.textContent     = dict.q1 || '';
-      if (faqA1)     faqA1.textContent     = dict.a1 || '';
-      if (faqQ2)     faqQ2.textContent     = dict.q2 || '';
-      if (faqA2)     faqA2.textContent     = dict.a2 || '';
+      // FAQ
+      if (faqTitle) faqTitle.textContent = dict.faqTitle;
+      if (faqIntro1) faqIntro1.textContent = dict.faqIntro1;
+      if (faqIntro2) faqIntro2.textContent = dict.faqIntro2;
+      if (faqQ1) faqQ1.textContent = dict.q1;
+      if (faqA1) faqA1.textContent = dict.a1;
+      if (faqQ2) faqQ2.textContent = dict.q2;
+      if (faqA2) faqA2.textContent = dict.a2;
 
-      // Новости (как было)
+      // Новости
       const n = dict.news;
       if (n && n[0]) {
         news0Title.textContent = n[0].title;
         if (news0Img && n[0].imgAlt) news0Img.alt = n[0].imgAlt;
-        [news0p1, news0p2, news0p3, news0p4, news0p5].forEach((el, i) => { if (el && n[0].p[i] !== undefined) el.innerHTML = n[0].p[i]; });
+        [news0p1, news0p2, news0p3, news0p4, news0p5].forEach((el, i) => {
+          if (el && n[0].p[i] !== undefined) el.innerHTML = n[0].p[i];
+        });
       }
-      if (n && n[1]) { news1Title.textContent = n[1].title; if (news1p1) news1p1.textContent = n[1].p[0]; }
-      if (n && n[2]) { news2Title.textContent = n[2].title; if (news2p1) news2p1.textContent = n[2].p[0]; }
-      if (n && n[3]) { news3Title.textContent = n[3].title; if (news3p1) news3p1.textContent = n[3].p[0]; }
-      if (n && n[4]) { news4Title.textContent = n[4].title; if (news4p1) news4p1.textContent = n[4].p[0]; }
-      if (n && n[5]) { news5Title.textContent = n[5].title; if (news5p1) news5p1.textContent = n[5].p[0]; }
+      if (n && n[1]) { news1Title.textContent = n[1].title; news1p1.textContent = n[1].p[0]; }
+      if (n && n[2]) { news2Title.textContent = n[2].title; news2p1.textContent = n[2].p[0]; }
+      if (n && n[3]) { news3Title.textContent = n[3].title; news3p1.textContent = n[3].p[0]; }
+      if (n && n[4]) { news4Title.textContent = n[4].title; news4p1.textContent = n[4].p[0]; }
+      if (n && n[5]) { news5Title.textContent = n[5].title; news5p1.textContent = n[5].p[0]; }
 
-      try { localStorage.setItem('preferredLang', currentLang); } catch(_){}
+      try { localStorage.setItem('preferredLang', currentLang); } catch (_) {}
     }
 
-    /* ===== Язык: модалка по центру (как AOF) ===== */
-    function openLangMenu(){
-      if (!langOverlay) return;
+    /* ===== Модалка языка ===== */
+    function openLangMenu() {
       langOverlay.classList.remove('hidden');
-      if (langBtn) langBtn.setAttribute('aria-expanded','true');
+      if (langBtn) langBtn.setAttribute('aria-expanded', 'true');
     }
-    function closeLangMenu(){
-      if (!langOverlay) return;
+    function closeLangMenu() {
       langOverlay.classList.add('hidden');
-      if (langBtn) langBtn.setAttribute('aria-expanded','false');
+      if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
     }
 
     if (langBtn) {
       langBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = !langOverlay.classList.contains('hidden');
-        if (isOpen) closeLangMenu(); else openLangMenu();
+        langOverlay.classList.contains('hidden') ? openLangMenu() : closeLangMenu();
       });
     }
-    if (langBackBtn) {
-      langBackBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
+    langBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLangMenu(); });
+    langOverlayBg.addEventListener('click', closeLangMenu);
+    langModalList.querySelectorAll('button[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLang(btn.getAttribute('data-lang') || 'es');
         closeLangMenu();
       });
-    }
-    if (langOverlayBg) {
-      langOverlayBg.addEventListener('click', () => closeLangMenu());
-    }
-    if (langModalList) {
-      langModalList.addEventListener('click', (e) => e.stopPropagation());
-      langModalList.querySelectorAll('button[data-lang]').forEach(btn=>{
-        btn.addEventListener('click', ()=>{
-          const code = btn.getAttribute('data-lang') || 'ar';
-          applyLang(code);
-          closeLangMenu();
-        });
-      });
-    }
+    });
 
-    /* ===== FAQ: модалка по центру (как AOF) ===== */
-    function openFaq(){
-      if (!faqOverlay) return;
-      faqOverlay.classList.remove('hidden');
-    }
-    function closeFaq(){
-      if (!faqOverlay) return;
-      faqOverlay.classList.add('hidden');
-    }
-    function toggleFaq(){
-      const isOpen = faqOverlay && !faqOverlay.classList.contains('hidden');
-      if (isOpen) closeFaq(); else openFaq();
-    }
+    /* ===== Модалка FAQ ===== */
+    function openFaq() { faqOverlay.classList.remove('hidden'); }
+    function closeFaq() { faqOverlay.classList.add('hidden'); }
+    function toggleFaq() { faqOverlay.classList.contains('hidden') ? openFaq() : closeFaq(); }
+
     if (faqBtnTopEl) faqBtnTopEl.addEventListener('click', (e) => { e.stopPropagation(); toggleFaq(); });
-    if (faqBackBtn) faqBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeFaq(); });
-    if (faqOverlayBg) faqOverlayBg.addEventListener('click', () => closeFaq());
+    faqBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeFaq(); });
+    faqOverlayBg.addEventListener('click', closeFaq);
 
-    if (document.getElementById('faqPanel')) {
-      document.getElementById('faqPanel').addEventListener('click', (e) => e.stopPropagation());
-    }
-
-    /* ===== Мобильное бургер-меню (как AOF) ===== */
-    function openMobileMenu(){
-      if (!mobileMenuWrap || !mobileMenuToggle) return;
+    /* ===== Мобильное меню ===== */
+    function openMobileMenu() {
       mobileMenuWrap.classList.add('open');
       mobileMenuToggle.classList.add('open');
-      mobileMenuToggle.setAttribute('aria-expanded','true');
+      mobileMenuToggle.setAttribute('aria-expanded', 'true');
     }
-    function closeMobileMenu(){
-      if (!mobileMenuWrap || !mobileMenuToggle) return;
+    function closeMobileMenu() {
       mobileMenuWrap.classList.remove('open');
       mobileMenuToggle.classList.remove('open');
-      mobileMenuToggle.setAttribute('aria-expanded','false');
-    }
-    function toggleMobileMenu(){
-      const isOpen = mobileMenuWrap && mobileMenuWrap.classList.contains('open');
-      if (isOpen) closeMobileMenu(); else openMobileMenu();
+      mobileMenuToggle.setAttribute('aria-expanded', 'false');
     }
 
-    if (mobileMenuToggle) {
-      mobileMenuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleMobileMenu();
-      });
-    }
-    if (mobileMenuBg) mobileMenuBg.addEventListener('click', () => closeMobileMenu());
-
-    if (mobileLangBtn) {
-      mobileLangBtn.addEventListener('click', () => {
-        closeMobileMenu();
-        openLangMenu();
-      });
-    }
-    if (mobileFaqBtn) {
-      mobileFaqBtn.addEventListener('click', () => {
-        closeMobileMenu();
-        toggleFaq();
-      });
-    }
-    if (mobileSupportBtn) {
-      mobileSupportBtn.addEventListener('click', () => {
-        closeMobileMenu();
-      });
-    }
+    mobileMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileMenuWrap.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+    });
+    mobileMenuBg.addEventListener('click', closeMobileMenu);
+    mobileLangBtn.addEventListener('click', () => { closeMobileMenu(); openLangMenu(); });
+    mobileFaqBtn.addEventListener('click', () => { closeMobileMenu(); openFaq(); });
+    mobileSupportBtn.addEventListener('click', closeMobileMenu);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape'){
+      if (e.key === 'Escape') {
         closeLangMenu();
         closeFaq();
         closeMobileMenu();
       }
     });
 
-    /* ===== DO: сохраняем высоту шапки для mobile menu (как AOF) ===== */
-    (function syncHeaderHeight(){
-      const root = document.documentElement;
+    /* ===== Синхронизация высоты шапки для мобильного меню ===== */
+    (function syncHeaderHeight() {
       const headerEl = document.querySelector('header');
       if (!headerEl) return;
-
-      function update(){
-        const hh = headerEl.getBoundingClientRect().height;
-        root.style.setProperty('--pp-header-h', hh + 'px');
-      }
+      const update = () => {
+        document.documentElement.style.setProperty('--pp-header-h', headerEl.getBoundingClientRect().height + 'px');
+      };
       window.addEventListener('resize', update);
       requestAnimationFrame(update);
-      setTimeout(update, 0);
     })();
 
-    // init language (как было, но через новую applyLang)
-    (function initLang(){
+    // Инициализация языка
+    (function initLang() {
       let code = 'es';
       try {
         const saved = localStorage.getItem('preferredLang');
         if (saved && I18N[saved]) code = saved;
-      } catch(_){}
+      } catch (_) {}
       applyLang(code);
     })();
   </script>
 </body>
 </html>
-
-
