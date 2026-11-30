@@ -1,1094 +1,712 @@
 <!DOCTYPE html>
-<html lang="ar-DZ" class="dark">
+<html lang="es-PE" dir="ltr" class="dark">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>PredictorPro – تفاح الحظ</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title id="docTitle">PredictorPro – Manzana de la fortuna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script> tailwind.config = { darkMode: 'class' };</script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+
   <style>
-    /* ===== Фон страницы (паттерн), поверх — liquid glass ===== */
-    body.diamond-bg{ background: none !important; position: relative; }
-    body.diamond-bg::before{
-      content:""; position: fixed; inset:0; z-index:-1; pointer-events:none;
-      background-color:#fff;
+    :root {
+      color-scheme: dark;
+      --pp-header-h: 72px;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Единый фирменный фон со страницей входа и main.html */
+    body.diamond-bg {
+      background-color: #030706;
       background-image:
-        linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 65%),
-        repeating-linear-gradient(45deg, rgba(22,163,74,.12) 0 12px, rgba(22,163,74,0) 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,.12) 0 12px, rgba(22,163,74,0) 12px 24px),
-        linear-gradient(to bottom, #ecfdf5, #d1fae5);
-      background-size:auto,40px 40px,40px 40px,auto;
-      background-position: top left, center, center, center;
-    }
-    .dark body.diamond-bg::before{
-      background-color:#000;
-      background-image:
-        linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0) 65%),
-        repeating-linear-gradient(45deg, rgba(22,163,74,.2) 0 12px, rgba(22,163,74,0) 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,.2) 0 12px, rgba(22,163,74,0) 12px 24px),
-        linear-gradient(to bottom, #052e16, #065f46);
-      background-size:auto,40px 40px,40px 40px,auto;
-      background-position: top left, center, center, center;
+        radial-gradient(circle at 50% 10%, rgba(16, 185, 129, 0.20) 0%, rgba(5, 46, 22, 0.08) 38%, rgba(0, 0, 0, 0) 68%),
+        linear-gradient(to bottom, rgba(3, 7, 6, 0.92) 0%, rgba(3, 7, 6, 0.74) 45%, rgba(4, 30, 19, 0.58) 100%),
+        repeating-linear-gradient(45deg, rgba(34, 197, 94, 0.11) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(34, 197, 94, 0.11) 0 1px, transparent 1px 28px),
+        linear-gradient(to bottom, #020504, #052e16 70%, #064e3b 100%);
+      background-size: auto, auto, 40px 40px, 40px 40px, auto;
+      background-attachment: fixed;
     }
 
-    /* ======= Apple Liquid Glass — базовые утилиты ======= */
-    .lgx-blur{ backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .lgx-sheen{ position:relative; overflow:hidden; }
-    .lgx-sheen::before{
-      content:""; position:absolute; left:-30%; top:-40%; width:160%; height:160%;
-      background: radial-gradient(140px 180px at 25% 30%, rgba(255,255,255,.35), transparent 60%);
-      filter: blur(12px); pointer-events: none; mix-blend-mode: screen;
-    }
-    @media (max-width: 640px){
-      .lgx-sheen::before{
-        left:-35%; top:-45%; width:170%; height:170%;
-        background: radial-gradient(120px 150px at 28% 28%, rgba(255,255,255,.32), transparent 62%);
-      }
-    }
-    .lgx-card{
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.08));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow:
-        0 10px 30px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.22),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-    }
-    .dark .lgx-card{
-      background: linear-gradient(135deg, rgba(0,0,0,.38), rgba(0,0,0,.2));
-      border-color: rgba(34,197,94,.55);
-    }
-    .lgx-chip{
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.08));
-      border: 1px solid rgba(34,197,94,.5);
-      box-shadow:
-        0 8px 24px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.25),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-    }
-    .dark .lgx-chip{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.55);
+    html[dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
     }
 
-    /* ===== FIX: Support без backdrop-filter (убирает полосу на 100%) ===== */
-    .no-backdrop{
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-    .no-backdrop.lgx-card{
-      background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.12)) !important;
-    }
-    .dark .no-backdrop.lgx-card{
-      background: linear-gradient(135deg, rgba(0,0,0,.50), rgba(0,0,0,.26)) !important;
-    }
-    .no-backdrop.lgx-chip{
-      background: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.14)) !important;
-    }
-    .dark .no-backdrop.lgx-chip{
-      background: linear-gradient(135deg, rgba(0,0,0,.52), rgba(0,0,0,.26)) !important;
-    }
-
-    .lgx-btn{
-      border-radius: 1rem; font-weight: 600;
-      background: linear-gradient(135deg, rgba(34,197,94,.28), rgba(34,197,94,.12));
-      border: 1px solid rgba(34,197,94,.55);
-      box-shadow:
-        0 10px 28px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.25),
-        inset 0 -1px 0 rgba(255,255,255,.12);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-      touch-action: manipulation;
-      transform: translate3d(0,0,0);
-    }
-    .lgx-btn:hover{ transform: translate3d(0,-1px,0); border-color: rgba(34,197,94,.7); }
-    .lgx-btn:active{ transform: translate3d(0,0,0); }
-    .lgx-btn.solid{ background: linear-gradient(135deg, rgba(16,185,129,.40), rgba(16,185,129,.18)); }
-
-    .lgx-nav{
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      border-bottom: 1px solid rgba(34,197,94,.4);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18);
-    }
-    .dark .lgx-nav{
-      background: linear-gradient(135deg, rgba(0,0,0,.5), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.5);
-    }
-
-    /* ======= НОВЫЙ ДИЗАЙН КНОПОК ВЕРХНЕГО БАРА ======= */
-    .nav-badge{
-      border-radius: 9999px;
-      padding: .45rem .65rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      border: 1px solid rgba(34,197,94,.40);
-      box-shadow:
-        0 8px 22px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.22);
-      transition: transform .18s ease;
-      transform: translate3d(0,0,0);
-    }
-    .dark .nav-badge{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.5);
-    }
-    .nav-badge:hover{ transform: translate3d(0,-1px,0); }
-
-    .online-dot{
-      position: relative; width: .75rem; height: .75rem; border-radius: 9999px;
-      background: radial-gradient(circle at 40% 40%, #22c55e, #16a34a);
-      box-shadow: 0 0 10px rgba(34,197,94,.7);
-      flex: 0 0 auto;
-    }
-    .online-dot::after{
-      content:""; position:absolute; inset: -6px;
-      border-radius: 9999px; border: 2px solid rgba(34,197,94,.45);
-      animation: online-pulse 1.6s infinite ease-out;
-    }
-    @keyframes online-pulse{
-      0%{ transform: scale(.6); opacity:.8; }
-      70%{ transform: scale(1.25); opacity:0; }
-      100%{ transform: scale(1.25); opacity:0; }
-    }
-
-    /* ===== ONLINE WAVES + GLASS INDICATOR + ALIGN ===== */
-    .online-pill{
-      border: 0 !important;
-      padding: .30rem .55rem !important;
-      gap: .45rem !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)) !important;
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.22),
-        inset 0 -1px 0 rgba(255,255,255,.10) !important;
-      position: relative;
-      overflow: hidden;
-    }
-    .online-pill::before{
-      content:""; position:absolute; left:-35%; top:-55%; width:170%; height:170%;
-      background: radial-gradient(140px 180px at 28% 28%, rgba(255,255,255,.30), transparent 62%);
-      filter: blur(12px);
-      pointer-events:none;
-      mix-blend-mode: screen;
-      opacity: .9;
-    }
-    .dark .online-pill{
-      background: linear-gradient(135deg, rgba(0,0,0,.48), rgba(0,0,0,.28)) !important;
-      box-shadow:
-        0 10px 26px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.12),
-        inset 0 -1px 0 rgba(255,255,255,.06) !important;
-    }
-    .dark .online-pill::before{ opacity: .55; }
-
-    .online-signal{
-      --cx: 50%;
-      --cy: 50%;
-      position: relative;
-      width: 1.65rem;
-      height: 1.65rem;
-      display: inline-block;
-      flex: 0 0 auto;
-    }
-    .online-signal .wave{
-      position:absolute;
-      left: var(--cx);
-      top: var(--cy);
-      width: .28rem;
-      height: .28rem;
-      border-radius: 9999px;
-      border: 2px solid rgba(34,197,94,.40);
-      transform: translate(-50%,-50%) scale(.25);
-      opacity: 0;
-      animation: wave-out 1.6s infinite ease-out;
-      pointer-events: none;
-    }
-    .online-signal .wave2{ animation-delay: .53s; opacity:0; }
-    .online-signal .wave3{ animation-delay: 1.06s; opacity:0; }
-    @keyframes wave-out{
-      0%{ transform: translate(-50%,-50%) scale(.35); opacity:.55; }
-      70%{ transform: translate(-50%,-50%) scale(4.2); opacity:0; }
-      100%{ transform: translate(-50%,-50%) scale(4.2); opacity:0; }
-    }
-
-    .online-signal .online-dot{
-      position: absolute;
-      left: var(--cx);
-      top: var(--cy);
-      transform: translate(-50%,-50%);
-      width: .52rem;
-      height: .52rem;
-      box-shadow: 0 0 12px rgba(34,197,94,.72);
-    }
-    .online-signal .online-dot::after{
-      inset: -7px;
-      border-color: rgba(34,197,94,.42);
-    }
-
-    .online-tooltip{
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      padding: .35rem .55rem;
-      border-radius: .75rem;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow: 0 10px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-size: 12px;
-      font-weight: 600;
-      color: #166534;
-      white-space: nowrap;
-      opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity .18s ease, transform .18s ease;
-      pointer-events: none;
-      z-index: 60;
-    }
-    .dark .online-tooltip{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.55);
-      color: #4ade80;
-    }
-    .online-pill:hover .online-tooltip{
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #activeUsersCount{ line-height: 1; display: inline-flex; align-items: center; }
-
-    .lang-btn{ gap:.5rem; }
-
-    .glass-menu{
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-      border: 1px solid rgba(34,197,94,.45);
-      box-shadow: 0 12px 26px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.18);
-      border-radius: .75rem;
-      overflow: hidden;
-    }
-    .dark .glass-menu{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.28));
-      border-color: rgba(34,197,94,.55);
-    }
-    .glass-menu button:hover{ background: rgba(255,255,255,.16); }
-    .dark .glass-menu button:hover{ background: rgba(255,255,255,.08); }
-
-    /* ====== УБРАТЬ "ПОЛОСУ" ОТ ФОКУСА (FIX) ====== */
-    #langBtn:focus,
-    #langMenu button:focus,
-    #faqButton:focus,
-    #faqButtonTop:focus,
-    .support-link:focus,
-    .support-top:focus,
-    #langBackBtn:focus,
-    #faqBackBtn:focus{
-      outline: none !important;
-      box-shadow: none !important;
-    }
-    #langBtn:focus-visible,
-    #langMenu button:focus-visible,
-    #faqButton:focus-visible,
-    #faqButtonTop:focus-visible,
-    .support-link:focus-visible,
-    .support-top:focus-visible,
-    #langBackBtn:focus-visible,
-    #faqBackBtn:focus-visible{
-      outline: none !important;
-      box-shadow: 0 0 0 3px rgba(34,197,94,.35) !important;
-    }
-
-    /* ====== Ячейки игры ====== */
-    .aof-cell{
-      display:flex; align-items:center; justify-content:center; border-radius:.5rem;
-      height: 2.25rem; font-size: .825rem;
-      overflow: hidden; border: 1px solid rgba(34,197,94,.35);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.08);
-    }
-    @media (min-width: 640px){ .aof-cell{ height: 2.75rem; font-size: .875rem; } }
-    .aof-closed{
-      color: #fff;
-      background: linear-gradient(135deg, rgba(16,185,129,.28), rgba(16,185,129,.12));
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .aof-fresh{
-      color:#fff; border-color: rgba(34,197,94,.7);
-      background: linear-gradient(135deg, rgba(34,197,94,.38), rgba(34,197,94,.18));
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .aof-rotten{
-      color:#fff; border-color: rgba(239,68,68,.55);
-      background: linear-gradient(135deg, rgba(239,68,68,.34), rgba(239,68,68,.16));
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .aof-coeff{
-      color: #111;
-      background: linear-gradient(135deg, rgba(255,255,255,.32), rgba(255,255,255,.12));
-      border-color: rgba(107,114,128,.45);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      font-weight: 600; line-height: 1; white-space: nowrap; padding: 0 .25rem;
-      overflow: hidden; text-overflow: ellipsis;
-      font-size: 10px;
-    }
-    @media (min-width: 640px){ .aof-coeff{ font-size: 12px; } }
-    .dark .aof-coeff{ color:#fff; background: linear-gradient(135deg, rgba(0,0,0,.38), rgba(0,0,0,.22)); }
-
-    /* ==== Анимации ==== */
-    @keyframes aof-shake-kf {
-      0%,100% { transform: translate3d(0,0,0); }
-      20% { transform: translate3d(-2px,0,0) rotate(-1deg); }
-      40% { transform: translate3d(2px,0,0) rotate(1deg); }
-      60% { transform: translate3d(-1px,0,0) rotate(-1deg); }
-      80% { transform: translate3d(1px,0,0) rotate(1deg); }
-    }
-    .aof-shake { animation: aof-shake-kf 0.6s ease-in-out; }
-
-    @keyframes aof-crack-kf {
-      0%   { transform: scale(1);   filter: drop-shadow(0 0 0 rgba(34,197,94,0)); }
-      60%  { transform: scale(1.08);filter: drop-shadow(0 0 10px rgba(34,197,94,.6)); }
-      100% { transform: scale(1);   filter: drop-shadow(0 0 0 rgba(34,197,94,0)); }
-    }
-    .aof-crack { animation: aof-crack-kf .6s ease; }
-
-    .dot { display:inline-block; width:.25rem; height:.25rem; border-radius:9999px; background:currentColor; margin-left:.15rem; opacity:.35; animation:aof-dot 1.2s infinite; }
-    .dot:nth-child(2){ animation-delay:.15s; }
-    .dot:nth-child(3){ animation-delay:.3s; }
-    @keyframes aof-dot { 0%,60%,100%{ transform: translateY(0); opacity:.35 } 30%{ transform: translateY(-2px); opacity:1 } }
-
-    /* ===== FIX: у окна игры ===== */
-    #aofWindow{
-      box-shadow:
-        0 10px 30px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.22);
-      transform: translateZ(0);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-
-      position: fixed;
-      top: var(--aof-stack-top);
-      left: 50%;
-      transform: translateX(-50%) translateZ(0);
-      width: calc(100% - 2rem);
-      max-width: 42rem;
-      z-index: 20;
-    }
-    .dark #aofWindow{
-      box-shadow:
-        0 10px 30px rgba(0,0,0,.26),
-        inset 0 1px 0 rgba(255,255,255,.12);
-    }
-
-    /* Вернуть зелёную окантовку кнопке поддержки */
-    .fixed.bottom-4.right-4.lgx-card{ border-color: rgba(34,197,94,.45) !important; }
-    .dark .fixed.bottom-4.right-4.lgx-card{ border-color: rgba(34,197,94,.55) !important; }
-    .fixed.bottom-4.right-4 a.lgx-chip{ border-color: rgba(34,197,94,.50) !important; }
-    .dark .fixed.bottom-4.right-4 a.lgx-chip{ border-color: rgba(34,197,94,.55) !important; }
-
-    /* HARD KILL */
-    * { -webkit-tap-highlight-color: transparent; }
-    :focus,:focus-visible,:active{ outline:none !important; box-shadow:none !important; }
-    button,a,[role="button"],[tabindex]{ outline:none !important; box-shadow:none !important; -webkit-tap-highlight-color: transparent; }
-    button::-moz-focus-inner{ border:0; }
-
-    /* Язык-меню fixed */
-    #langMenu{
-      position: fixed !important;
-      z-index: 2147483647 !important;
-      top: 0;
-      left: 0;
-    }
-    header{ z-index: 9990 !important; }
-
-    /* ===== FIXED SIZE: Language фикс, Online свободный ===== */
-    .top-pill{
-      width: 8rem;
-      height: 2.25rem;
-      padding: .25rem .5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-    }
-    .top-pill .online-dot{ width: .5rem; height: .5rem; }
-
-    /* ===== Online укорочен ===== */
-    .online-pill{
-      height: 2.25rem;
-      display: inline-flex;
-      align-items: center;
-      width: auto;
-    }
-
-    /* ===== Font for ALL buttons ===== */
-    :root{
-      --pp-btn-font: ui-rounded, -apple-system, system-ui, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif;
-
-      --aof-window-h: 0px;
-      --aof-stack-top: 7.25rem;
-      --pp-header-h: 0px;
-    }
-    button, .nav-badge, #faqButton + span, #supportLabel, #supportLabelTop, #langCaption{
-      font-family: var(--pp-btn-font);
-    }
-
-    /* ===== Click zones: only image box ===== */
-    #langBtn, #faqButton, #faqButtonTop{ line-height: 0; }
-    #langCaption{ text-align:center; width:100%; pointer-events:none; }
-
-    /* ====== НОВОЕ: МОДАЛКА ВЫБОРА ЯЗЫКА + ЗАМЫЛИВАНИЕ ФОНА ====== */
-    .lang-modal-backdrop{
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(0,0,0,.18);
-    }
-    .dark .lang-modal-backdrop{ background: rgba(0,0,0,.35); }
-
-    /* ====== ИЗМЕНЕНО: фиксируем кнопки под фиксированным полем при скролле ====== */
-    #aofActionsBar{
-      position: fixed !important;
-      top: calc(var(--aof-stack-top) + var(--aof-window-h) + 1rem) !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
-      width: calc(100% - 2rem) !important;
-      max-width: 42rem !important;
-      z-index: 20 !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-    }
-
-    /* ====== корректное RTL (общая страница) ====== */
-    html[dir="rtl"] body{
-      direction: rtl;
-      text-align: right;
-    }
-    html[dir="rtl"] #langBackBtn .pp-back-icon,
-    html[dir="rtl"] #faqBackBtn .pp-back-icon{
-      left: auto !important;
-      right: .75rem !important;
-      transform: translateY(-50%) rotate(180deg) !important;
-    }
-
-    /* ====== ИЗМЕНЕНО: НЕ зеркалим игровое поле в RTL ====== */
+    /* Не зеркалим игровое поле в RTL */
     html[dir="rtl"] #aofWindow,
-    html[dir="rtl"] #aofGrid{
+    html[dir="rtl"] #aofGrid {
       direction: ltr !important;
       text-align: left !important;
     }
 
-    /* ===== ДОБАВЛЕНО: MOBILE MENU (бургер -> крестик + выезд панели) ===== */
-    .mobile-burger{
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: .6rem;
-      gap: .28rem;
-      flex-direction: column;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      border: 1px solid rgba(34,197,94,.40);
-      box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform .18s ease;
-      transform: translate3d(0,0,0);
-      touch-action: manipulation;
+    /* Стеклянные поверхности */
+    .glass-bar {
+      background: rgba(5, 11, 9, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.18);
     }
-    .dark .mobile-burger{
-      background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.24));
-      border-color: rgba(34,197,94,.5);
-    }
-    .mobile-burger:hover{ transform: translate3d(0,-1px,0); }
 
-    .mobile-burger .hm-line{
-      width: 1.3rem;
+    .glass-card {
+      position: relative;
+      background: rgba(9, 16, 14, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.82);
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 12% auto 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    /* Анимация появления */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Тултип онлайна */
+    .online-tooltip {
+      position: absolute;
+      top: calc(100% + 8px);
+      inset-inline-start: 0;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.65rem;
+      background: rgba(9, 17, 14, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+      z-index: 60;
+    }
+    .online-pill:hover .online-tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Бургер -> крестик */
+    .mobile-burger .hm-line {
+      width: 1.15rem;
       height: 2px;
       border-radius: 9999px;
-      background: rgba(22,163,74,.95);
-      transition: transform .18s ease, opacity .18s ease, width .18s ease;
+      background: #6ee7b7;
+      transition: transform 0.2s ease, opacity 0.2s ease, width 0.2s ease;
       transform-origin: center;
     }
-    .dark .mobile-burger .hm-line{ background: rgba(74,222,128,.95); }
-
-    .mobile-burger.open .hm-line:nth-child(1){
-      transform: translateY(.42rem) rotate(45deg);
+    .mobile-burger.open .hm-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
     }
-    .mobile-burger.open .hm-line:nth-child(2){
+    .mobile-burger.open .hm-line:nth-child(2) {
       opacity: 0;
-      width: .2rem;
+      width: 0.2rem;
     }
-    .mobile-burger.open .hm-line:nth-child(3){
-      transform: translateY(-.42rem) rotate(-45deg);
+    .mobile-burger.open .hm-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
     }
 
-    @media (max-width: 639px){
-      #mobileMenuWrap{
+    @media (max-width: 639px) {
+      #mobileMenuWrap {
         opacity: 0;
         pointer-events: none;
-        transition: opacity .18s ease;
+        transition: opacity 0.2s ease;
       }
-      #mobileMenuWrap.open{
+      #mobileMenuWrap.open {
         opacity: 1;
         pointer-events: auto;
       }
-      #mobileMenuPanel{
-        transform: translateX(120%);
-        transition: transform .22s ease;
+      #mobileMenuPanel {
+        transform: translateY(-10px) scale(0.97);
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      #mobileMenuWrap.open #mobileMenuPanel{
-        transform: translateX(0);
-      }
-    }
-
-    .mobile-menu-item{
-      display:flex;
-      align-items:center;
-      gap:.75rem;
-      width:100%;
-      padding:.55rem .6rem;
-      border-radius: .85rem;
-      border: 1px solid rgba(34,197,94,.35);
-      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .dark .mobile-menu-item{
-      background: linear-gradient(135deg, rgba(0,0,0,.35), rgba(0,0,0,.18));
-      border-color: rgba(34,197,94,.45);
-    }
-    .mobile-menu-item:hover{ transform: translateY(-1px); border-color: rgba(34,197,94,.6); }
-    .mobile-menu-label{
-      font-weight: 700;
-      font-size: 13px;
-      color: #166534;
-      white-space: nowrap;
-    }
-    .dark .mobile-menu-label{ color: #4ade80; }
-
-    /* =========================================================
-       ✅ ИЗМЕНЕНИЕ 1: чуть увеличить верхний бар на мобайле
-       ========================================================= */
-    @media (max-width: 639px){
-      header .max-w-\[74rem\]{
-        padding-top: .65rem !important;
-        padding-bottom: .65rem !important;
+      #mobileMenuWrap.open #mobileMenuPanel {
+        transform: translateY(0) scale(1);
       }
     }
 
-    /* =========================================================
-       ✅ ИЗМЕНЕНИЕ 2: КНОПКА ПРОГНОЗОВ — ОДНОТОН + BLUR ВИДИМЫЙ,
-       БЕЗ ПОЛОСЫ (blur на ::before, а не на кнопке)
-       ========================================================= */
-    #aofBtn{
-      position: relative;
-      isolation: isolate;
+    /* ====== Ячейки Apple of Fortune ====== */
+    .aof-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.65rem;
+      height: 2.35rem;
       overflow: hidden;
-      border-radius: 1rem !important;
-
-      color: #fff !important;
-      text-shadow: 0 2px 14px rgba(0,0,0,.55);
-
-      background: transparent !important;
-      border: 1px solid rgba(34,197,94,.70) !important;
-
-      box-shadow: 0 10px 28px rgba(0,0,0,.22) !important;
-
-      outline: none !important;
-      -webkit-appearance: none;
-      appearance: none;
-
-      /* ✅ ВОТ ЕДИНСТВЕННОЕ ИЗМЕНЕНИЕ: blur как у поля (lgx-blur = 10px) */
-      backdrop-filter: blur(10px) !important;
-      -webkit-backdrop-filter: blur(10px) !important;
-
-      transform: translateZ(0);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-      mask-image: radial-gradient(white, black);
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
-    #aofBtn:hover{
-      border-color: rgba(34,197,94,.82) !important;
-    }
-    #aofBtn:focus,
-    #aofBtn:focus-visible{
-      outline: none !important;
-      box-shadow: 0 10px 28px rgba(0,0,0,.22) !important;
+    @media (min-width: 640px) {
+      .aof-cell {
+        height: 2.85rem;
+        border-radius: 0.75rem;
+      }
     }
 
-    /* (важно) убираем blur отсюда, чтобы не было двойного */
-    #aofBtn::before{
-      content:"";
-      position:absolute;
-      inset:-26px;
-      border-radius: inherit;
-      z-index:-1;
-      pointer-events:none;
-
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-
-      /* лёгкая, ОДНОТОННАЯ подложка чтобы blur читался */
-      background: rgba(255,255,255,.08);
-
-      transform: translateZ(0);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-      mask-image: radial-gradient(white, black);
-    }
-    .dark #aofBtn::before{
-      background: rgba(0,0,0,.22);
+    .aof-closed {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(6, 78, 59, 0.18) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* ОДНОТОННЫЙ стеклянный тон поверх (без градиента, без затемнения справа) */
-    #aofBtn::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius: inherit;
-      z-index:-1;
-      pointer-events:none;
-
-      /* однотонная зелёная “стеклянность”, достаточно прозрачная чтобы blur был виден */
-      background: rgba(16,185,129,.22);
-
-      transform: translateZ(0);
-
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-      mask-image: radial-gradient(white, black);
+    .aof-active-row {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.28) 100%);
+      box-shadow: 0 0 14px -4px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
-    .dark #aofBtn::after{
-      background: rgba(16,185,129,.16);
+
+    .aof-fresh {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.34) 0%, rgba(5, 150, 105, 0.22) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.75);
+      box-shadow: 0 0 18px -4px rgba(52, 211, 153, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .aof-rotten {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.24) 0%, rgba(127, 29, 29, 0.22) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.40);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .aof-coeff {
+      color: #a7f3d0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+      padding: 0 0.25rem;
+      font-size: 10px;
+    }
+    @media (min-width: 640px) {
+      .aof-coeff { font-size: 12px; }
+    }
+    .aof-coeff.is-current {
+      color: #022c22;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border-color: rgba(110, 231, 183, 0.9);
+      box-shadow: 0 0 14px -2px rgba(52, 211, 153, 0.55);
+    }
+
+    /* Анимации ячеек */
+    @keyframes aof-shake-kf {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-2px, 0, 0) rotate(-1.2deg); }
+      40% { transform: translate3d(2px, 0, 0) rotate(1.2deg); }
+      60% { transform: translate3d(-1px, 0, 0) rotate(-0.8deg); }
+      80% { transform: translate3d(1px, 0, 0) rotate(0.8deg); }
+    }
+    .aof-shake { animation: aof-shake-kf 0.55s ease-in-out; }
+
+    @keyframes aof-crack-kf {
+      0%   { transform: scale(0.94); filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+      55%  { transform: scale(1.07); filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.7)); }
+      100% { transform: scale(1);    filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+    }
+    .aof-crack { animation: aof-crack-kf 0.55s ease; }
+
+    /* Точки загрузки */
+    .dot {
+      display: inline-block;
+      width: 0.28rem;
+      height: 0.28rem;
+      border-radius: 9999px;
+      background: currentColor;
+      margin-inline-start: 0.2rem;
+      opacity: 0.35;
+      animation: aof-dot 1.2s infinite;
+    }
+    .dot:nth-of-type(2) { animation-delay: 0.16s; }
+    .dot:nth-of-type(3) { animation-delay: 0.32s; }
+    @keyframes aof-dot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+      30% { transform: translateY(-2px); opacity: 1; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white dark:bg-black text-gray-900 dark:text-white relative diamond-bg" style="min-height:100dvh;">
+
+<body class="min-h-screen flex flex-col text-white diamond-bg selection:bg-emerald-500/30 selection:text-emerald-200" style="min-height:100dvh;">
 
   <!-- Шапка -->
-  <header class="fixed top-0 left-0 right-0 z-30 lgx-nav lgx-blur">
-    <div class="max-w-[74rem] mx-auto px-4 py-2 flex items-center justify-between gap-3 sm:gap-4 flex-wrap">
+  <header class="fixed top-0 inset-x-0 z-40 glass-bar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-3">
 
-      <!-- Логотип + Онлайн-индикатор слева -->
-      <div class="flex items-center gap-3 sm:gap-4">
+      <!-- Левая часть: логотип + онлайн -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <a href="main.html"
-           class="shrink-0 inline-flex items-center justify-center p-0 transition-transform hover:scale-[1.02] focus:outline-none"
+           class="shrink-0 inline-flex items-center gap-2.5 group focus:outline-none"
            aria-label="Home">
           <img
             src="images/logo-predictorpro-liquid.png"
             alt="PredictorPro"
-            onerror="this.onerror=null; this.src='images/PredictorPro.jpg';"
-            class="h-[4.25rem] sm:h-[5.25rem] lg:h-[5.75rem] w-auto select-none pointer-events-none -my-2" />
+            onerror="this.onerror=null; this.src='images/PredictorPro.jpg'; this.classList.add('rounded-full','border','border-emerald-400/50');"
+            class="h-11 sm:h-13 w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]" />
         </a>
 
-        <div class="nav-badge online-pill text-[13px] font-semibold text-green-700 dark:text-green-400 relative">
-          <span class="online-signal" aria-hidden="true">
-            <span class="wave wave1"></span>
-            <span class="wave wave2"></span>
-            <span class="wave wave3"></span>
-            <span class="online-dot"></span>
+        <div class="online-pill relative inline-flex items-center gap-2 h-9 px-3 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs sm:text-sm font-semibold select-none">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]"></span>
           </span>
           <span id="activeUsersCount" class="tabular-nums leading-none">—</span>
-          <span id="onlineTooltip" class="online-tooltip">Users online</span>
+          <span id="onlineTooltip" class="online-tooltip">Usuarios en línea</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 sm:gap-4">
+      <!-- Правая часть -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div id="desktopTopActions" class="hidden sm:flex items-center gap-2.5">
+          <!-- Язык -->
+          <button id="langBtn"
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-label="Select language"
+                  class="h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-emerald-400/25 hover:border-emerald-400/50 text-gray-100 text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langBtnLabel">Español</span>
+            <span id="langCaption" class="sr-only">Idioma</span>
+          </button>
+
+          <!-- FAQ -->
+          <button id="faqButtonTop"
+                  type="button"
+                  aria-label="FAQ"
+                  class="h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-emerald-400/45 text-gray-100 text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+            </svg>
+            <span>FAQ</span>
+          </button>
+
+          <!-- Поддержка -->
+          <a href="https://t.me/Pedro_PredictorPro_bot"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Support chat"
+             class="support-top h-10 px-4 rounded-full bg-gradient-to-r from-emerald-500/20 to-green-500/20 hover:from-emerald-500/35 hover:to-green-500/35 border border-emerald-400/40 text-emerald-200 text-sm font-semibold inline-flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span id="supportLabelTop">Soporte</span>
+          </a>
+        </div>
+
+        <!-- Мобильный бургер -->
         <button id="mobileMenuToggle"
-                class="sm:hidden mobile-burger focus:outline-none"
+                type="button"
                 aria-label="Menu"
-                aria-expanded="false">
+                aria-expanded="false"
+                class="sm:hidden mobile-burger w-10 h-10 rounded-xl bg-white/[0.06] border border-emerald-400/30 flex flex-col items-center justify-center gap-[4px] transition-colors hover:bg-white/[0.12] cursor-pointer">
           <span class="hm-line"></span>
           <span class="hm-line"></span>
           <span class="hm-line"></span>
         </button>
-
-        <div id="desktopTopActions" class="hidden sm:flex items-center gap-3 sm:gap-4">
-          <!-- Выбор языка -->
-          <div class="relative flex flex-col items-center w-16 sm:w-20">
-            <button id="langBtn"
-                    class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                    aria-haspopup="true" aria-expanded="false" aria-label="اختيار اللغة">
-              <img
-                src="images/lang-button.png"
-                alt=""
-                class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none" />
-              <span id="langBtnLabel" class="sr-only">العربية</span>
-            </button>
-            <span id="langCaption" class="mt-1 text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none">
-              Язык
-            </span>
-
-            <div id="langMenu" class="hidden w-32 glass-menu text-sm py-1">
-              <button data-lang="ar" class="w-full text-right px-3 py-2 focus:outline-none">العربية</button>
-              <button data-lang="es" class="w-full text-left  px-3 py-2 focus:outline-none">Español</button>
-              <button data-lang="en" class="w-full text-left  px-3 py-2 focus:outline-none">English</button>
-              <button data-lang="pl" class="w-full text-left  px-3 py-2 focus:outline-none">Polski</button>
-              <button data-lang="fr" class="w-full text-left  px-3 py-2 focus:outline-none">Français</button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="flex flex-col items-center gap-1 w-16 sm:w-20">
-              <button id="faqButtonTop"
-                      class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                      aria-label="FAQ">
-                <img
-                  src="images/faq-logo.png"
-                  alt=""
-                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-                  onerror="(function(img){
-                    const list=[
-                      'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-                      'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-                      'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-                    ];
-                    const i=(parseInt(img.dataset.try||'0',10));
-                    if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-                    else { img.style.display='none'; }
-                  })(this);" />
-              </button>
-              <span class="text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">FAQ</span>
-            </div>
-
-            <div class="flex flex-col items-center gap-1 w-16 sm:w-20">
-              <a href="https://t.me/Pedro_PredictorPro_bot"
-                 class="support-top inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-                 target="_blank" rel="noopener noreferrer" aria-label="Support chat">
-                <img
-                  src="images/support-icon.png"
-                  alt="Support"
-                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-                  onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';"
-                />
-              </a>
-              <span id="supportLabelTop" class="text-[11px] leading-none font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">
-                الدعم
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </header>
 
-  <div id="mobileMenuWrap" class="sm:hidden fixed inset-0 z-[9988]">
-    <div id="mobileMenuBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Мобильное меню -->
+  <div id="mobileMenuWrap" class="sm:hidden fixed inset-0 z-50">
+    <div id="mobileMenuBg" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
 
     <div id="mobileMenuPanel"
-         class="absolute right-4 w-56 lgx-card lgx-blur lgx-sheen p-3"
-         style="top: calc(var(--pp-header-h) + .5rem);">
-      <div class="flex flex-col gap-2">
-        <button id="mobileLangBtn" class="mobile-menu-item focus:outline-none" aria-label="Language">
-          <img src="images/lang-button.png" alt="" class="w-10 h-10 object-contain pointer-events-none select-none">
-          <span id="mobileLangText" class="mobile-menu-label">Язык</span>
+         class="absolute end-4 w-60 rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/25 shadow-2xl shadow-black/80 p-2.5"
+         style="top: calc(var(--pp-header-h) + 0.5rem);">
+      <div class="flex flex-col gap-1.5">
+        <button id="mobileLangBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/5 hover:border-emerald-400/30 text-sm font-semibold text-gray-100 transition-colors cursor-pointer">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="mobileLangText">Idioma</span>
+          </span>
+          <span id="mobileLangValue" class="text-xs text-emerald-300 font-medium">Español</span>
         </button>
 
-        <button id="mobileFaqBtn" class="mobile-menu-item focus:outline-none" aria-label="FAQ">
-          <img src="images/faq-logo.png" alt="" class="w-10 h-10 object-contain pointer-events-none select-none"
-               onerror="(function(img){
-                 const list=[
-                   'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-                   'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-                   'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-                 ];
-                 const i=(parseInt(img.dataset.try||'0',10));
-                 if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-                 else { img.style.display='none'; }
-               })(this);">
-          <span class="mobile-menu-label">FAQ</span>
+        <button id="mobileFaqBtn" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/5 hover:border-emerald-400/30 text-sm font-semibold text-gray-100 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+          </svg>
+          <span>FAQ</span>
         </button>
 
         <a id="mobileSupportBtn"
            href="https://t.me/Pedro_PredictorPro_bot"
-           target="_blank" rel="noopener noreferrer"
-           class="mobile-menu-item focus:outline-none"
-           aria-label="Support chat">
-          <img src="images/support-icon.png" alt="Support" class="w-10 h-10 object-contain pointer-events-none select-none"
-               onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';">
-          <span id="mobileSupportText" class="mobile-menu-label">الدعم</span>
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-sm font-semibold text-emerald-200 transition-colors">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="mobileSupportText">Soporte</span>
         </a>
       </div>
     </div>
   </div>
 
-  <div id="langOverlay" class="hidden fixed inset-0 z-[9998] flex items-center justify-center px-4">
-    <div id="langOverlayBg" class="absolute inset-0 lang-modal-backdrop"></div>
+  <!-- Модалка выбора языка -->
+  <div id="langOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="langOverlayBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="relative w-full max-w-xs sm:max-w-sm glass-menu">
-      <button id="langBackBtn" class="relative w-full px-3 py-2 font-semibold focus:outline-none">
-        <span class="pp-back-icon absolute left-3 top-1/2 -translate-y-1/2 text-green-700 dark:text-green-400" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="relative w-full max-w-xs rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <button id="langBackBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-        </span>
-        <span id="langBackText" class="block w-full text-center">Back</span>
-      </button>
-      <div class="h-px bg-black/10 dark:bg-white/10"></div>
+          <span id="langBackText">Atrás</span>
+        </button>
+        <span id="langModalTitle" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Idioma</span>
+      </div>
 
-      <div id="langModalList" class="py-1 text-sm">
-        <button data-lang="ar" class="w-full text-right px-3 py-2 focus:outline-none">العربية</button>
-        <button data-lang="es" class="w-full text-left  px-3 py-2 focus:outline-none">Español</button>
-        <button data-lang="en" class="w-full text-left  px-3 py-2 focus:outline-none">English</button>
-        <button data-lang="pl" class="w-full text-left  px-3 py-2 focus:outline-none">Polski</button>
-        <button data-lang="fr" class="w-full text-left  px-3 py-2 focus:outline-none">Français</button>
+      <div id="langModalList" class="p-2 space-y-1 text-sm">
+        <button data-lang="ar" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">العربية</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="es" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Español</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="en" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">English</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="pl" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Polski</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
+        <button data-lang="fr" type="button" class="lang-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors cursor-pointer">
+          <span class="font-medium">Français</span>
+          <span class="lang-check hidden text-emerald-400 text-xs">●</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="fixed right-4 bottom-[3.25rem] z-20 flex flex-col items-center gap-4 select-none lg-hidden hidden">
-    <div class="flex flex-col items-center gap-1">
-      <button id="faqButton"
-              class="inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none cursor-pointer transition-transform hover:scale-[1.03] focus:outline-none"
-              aria-label="FAQ">
-        <img
-          src="images/faq-logo.png"
-          alt=""
-          class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-          onerror="(function(img){
-            const list=[
-              'images/faq-logo.png','images/faq-logo.webp','images/faq-logo.jpg','images/faq-logo.jpeg',
-              'images/FAQ-logo.png','images/FAQ-logo.webp','images/FAQ-logo.jpg','images/FAQ-logo.jpeg',
-              'images/faq.png','images/faq.webp','images/faq.jpg','images/faq.jpeg'
-            ];
-            const i=(parseInt(img.dataset.try||'0',10));
-            if(i < list.length-1){ img.dataset.try=String(i+1); img.src=list[i+1]; }
-            else { img.style.display='none'; }
-          })(this);" />
-      </button>
-      <span class="text-xs sm:text-sm font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">FAQ</span>
-    </div>
+  <!-- Модалка FAQ -->
+  <div id="faqOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="faqOverlayBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="flex flex-col items-center gap-1">
-      <a href="https://t.me/Pedro_PredictorPro_bot"
-         class="support-link inline-flex items-center justify-center p-0 m-0 bg-transparent border-0 shadow-none rounded-none transition-transform hover:scale-105 focus:outline-none"
-         target="_blank" rel="noopener noreferrer" aria-label="Support chat">
-        <img
-          src="images/support-icon.png"
-          alt="Support"
-          class="w-16 h-16 sm:w-20 sm:h-20 object-contain block pointer-events-none select-none"
-          onerror="this.onerror=null; this.src='images/—Pngtree—technical support_3767452.png';"
-        />
-      </a>
-      <span id="supportLabel" class="text-xs sm:text-sm font-semibold text-green-700 dark:text-green-400 whitespace-nowrap select-none pointer-events-none">
-        الدعم
-      </span>
-    </div>
-  </div>
-
-  <div id="faqOverlay" class="hidden fixed inset-0 z-[9997] flex items-center justify-center px-4">
-    <div id="faqOverlayBg" class="absolute inset-0 lang-modal-backdrop"></div>
-
-    <div class="relative w-full max-w-xs sm:max-w-sm glass-menu">
-      <button id="faqBackBtn" class="relative w-full px-3 py-2 font-semibold focus:outline-none">
-        <span class="pp-back-icon absolute left-3 top-1/2 -translate-y-1/2 text-green-700 dark:text-green-400" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="relative w-full max-w-md rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <button id="faqBackBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-        </span>
-        <span id="faqBackText" class="block w-full text-center">Back</span>
-      </button>
-      <div class="h-px bg-black/10 dark:bg-white/10"></div>
-
-      <div id="faqPanel" class="p-4 max-h-[70vh] overflow-auto">
-        <h3 id="faqTitle" class="text-lg font-semibold mb-2">الأسئلة الشائعة – تفاح الحظ</h3>
-        <p id="faqIntro1" class="text-sm mb-2">صفحة «تفاح الحظ» غير متوفرة حالياً بسبب الصيانة التقنية.</p>
-        <p id="faqIntro2" class="text-sm mb-4">يرجى المحاولة لاحقاً. شكراً لتفهمك!</p>
-
-        <h4 id="faqQ1" class="text-md font-semibold mb-1">كيف تعمل التوقعات؟</h4>
-        <p id="faqA1" class="text-sm mb-3">نقوم بتحليل توزيع الأرباح والحالة الحالية للعبة «تفاح الحظ» لاختيار أفضل توقيت للمراهنة.</p>
-
-        <h4 id="faqQ2" class="text-md font-semibold mb-1">ما دقة التوقعات؟</h4>
-        <p id="faqA2" class="text-sm">مع إدارة صحيحة لرأس المال، تتجاوز دقة توقعاتنا 80٪.</p>
+          <span id="faqBackText">Atrás</span>
+        </button>
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">FAQ</span>
       </div>
-    </div>
-  </div>
 
-  <main class="flex-1 flex flex-col items-center pt-28 sm:pt-36 lg:pt-48 pb-44 sm:pb-28 space-y-4 px-4">
-    <div class="w-full max-w-2xl">
-      <div id="aofWindow" class="relative lgx-card lgx-blur lgx-sheen p-4 sm:p-6 shadow-lg">
-        <div id="aofGrid" class="grid grid-cols-6 grid-rows-10 gap-1.5 sm:gap-3 select-none"></div>
+      <div id="faqPanel" class="p-5 max-h-[72vh] overflow-y-auto space-y-4">
+        <div>
+          <h3 id="faqTitle" class="text-lg font-bold text-white mb-1.5">Preguntas frecuentes – Manzana de la fortuna</h3>
+          <p id="faqIntro1" class="text-sm text-gray-400 leading-relaxed"></p>
+          <p id="faqIntro2" class="text-sm text-gray-400 leading-relaxed"></p>
+        </div>
 
-        <div id="aofStatus"
-             class="hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20
-                    lgx-chip lgx-blur px-3 py-1 text-xs sm:text-sm font-semibold pointer-events-none select-none
-                    min-w-[12rem] text-center">
-          <span id="aofStatusText">Analyzing database</span>
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 space-y-1">
+          <h4 id="faqQ1" class="text-sm font-semibold text-emerald-300"></h4>
+          <p id="faqA1" class="text-sm text-gray-300 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 space-y-1">
+          <h4 id="faqQ2" class="text-sm font-semibold text-emerald-300"></h4>
+          <p id="faqA2" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
       </div>
     </div>
+  </div>
 
-    <div id="aofActionsBar" class="w-full max-w-2xl">
-      <div class="flex justify-center gap-3">
-        <button id="aofBtn" class="lgx-btn text-white solid h-11 w-56 px-4 truncate whitespace-nowrap focus:outline-none">
-          احصل على التنبؤ
-        </button>
+  <!-- Основной контент -->
+  <main class="flex-1 w-full max-w-2xl mx-auto flex flex-col items-center justify-center pt-24 sm:pt-28 pb-10 px-4 gap-4">
 
-        <button id="aofReset"
-                class="lgx-chip lgx-blur inline-flex items-center justify-center rounded-full
-                       h-11 w-11 text-gray-900 dark:text-white text-xs sm:text-sm font-semibold
-                       transition-transform hover:scale-105 focus:outline-none"
-                aria-label="Reset">
-          <img src="images/7646bf17f356f37147352829310cbf50.png" alt="Reset" class="w-4 h-4 sm:w-5 sm:h-5 filter dark:invert"/>
-        </button>
+    <!-- Заголовок модуля + кнопка назад -->
+    <div class="w-full flex items-center justify-between gap-3 animate-fade-up">
+      <a href="main.html"
+         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-emerald-400/40 text-xs sm:text-sm font-semibold text-gray-200 transition-all">
+        <svg class="w-4 h-4 text-emerald-400 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span id="navBackLabel">Atrás</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <h1 id="gameHeading" class="text-sm sm:text-base font-bold text-white tracking-tight">Apple of Fortune</h1>
+        <span id="stepCounter" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-bold text-emerald-300 tabular-nums">
+          0 / 10
+        </span>
       </div>
+    </div>
+
+    <!-- Игровое поле -->
+    <div id="aofWindow" class="w-full glass-card rounded-3xl p-3.5 sm:p-5 animate-fade-up">
+      <div id="aofGrid" class="grid grid-cols-6 grid-rows-10 gap-1.5 sm:gap-2.5 select-none"></div>
+
+      <!-- Плавающий статус анализа / результата -->
+      <div id="aofStatus"
+           class="hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20
+                  px-4 py-2.5 rounded-2xl backdrop-blur-xl border shadow-2xl shadow-black/70
+                  text-xs sm:text-sm font-bold pointer-events-none select-none
+                  max-w-[90%] min-w-[13rem] text-center transition-all">
+        <span id="aofStatusText">Analyzing database</span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Панель действий -->
+    <div id="aofActionsBar" class="w-full flex items-center justify-center gap-3 animate-fade-up" style="animation-delay: 0.06s;">
+      <button id="aofBtn"
+              type="button"
+              class="flex-1 max-w-sm h-12 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 active:scale-[0.99] text-gray-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 hover:shadow-emerald-500/40 truncate whitespace-nowrap transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed">
+        Obtener predicción
+      </button>
+
+      <button id="aofReset"
+              type="button"
+              aria-label="Reset"
+              class="h-12 w-12 shrink-0 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-emerald-400/30 hover:border-emerald-400/60 text-emerald-300 inline-flex items-center justify-center shadow-lg shadow-black/40 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
     </div>
   </main>
 
-  <div id="resetConfirm" class="hidden fixed inset-0 z-[9999] flex items-center justify-center px-4">
-    <div class="absolute inset-0 bg-black/35"></div>
+  <!-- Модалка подтверждения сброса -->
+  <div id="resetConfirm" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div id="resetConfirmBg" class="absolute inset-0 bg-black/65 backdrop-blur-md"></div>
 
-    <div class="relative w-full max-w-sm lgx-card lgx-blur lgx-sheen p-4">
-      <div id="resetTitle" class="text-center font-semibold text-sm sm:text-base leading-snug break-words">
-        Сбросить серию сигналов?
+    <div class="relative w-full max-w-sm rounded-2xl bg-[#0a1310]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-black/80 p-5 animate-fade-up">
+      <div id="resetTitle" class="text-center font-bold text-base text-white leading-snug break-words">
+        ¿Restablecer la serie de señales?
       </div>
 
-      <div class="mt-3 flex gap-3 justify-center w-full">
+      <div class="mt-4 flex gap-3 w-full">
         <button id="resetYes"
-                class="lgx-btn lgx-blur text-white solid h-10 px-3 focus:outline-none flex-1 min-w-0 text-[13px] sm:text-sm text-center whitespace-normal leading-snug">
-          Да, сбросить
+                type="button"
+                class="flex-1 min-w-0 h-11 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-gray-950 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+          Sí, restablecer
         </button>
 
         <button id="resetNo"
-                class="lgx-chip lgx-blur inline-flex items-center justify-center
-                       h-10 px-3 text-gray-900 dark:text-white text-[13px] sm:text-sm font-semibold
-                       transition-transform hover:scale-105 focus:outline-none flex-1 min-w-0 text-center whitespace-normal leading-snug">
-          Нет, продолжить
+                type="button"
+                class="flex-1 min-w-0 h-11 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-gray-200 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+          No, continuar
         </button>
       </div>
     </div>
   </div>
 
-  <div id="pageFooterBar"
-     class="w-full lgx-nav lgx-blur mt-auto shrink-0"
-     style="border-bottom:0 !important; box-shadow:none !important; margin:0 !important;">
-  <div class="max-w-[74rem] mx-auto px-4 py-2 text-center text-[12px] sm:text-sm font-semibold text-gray-700 dark:text-gray-300 select-none">
-    Copyright © 2025-2026 "Predictor-Pro". <span id="rightsText">All rights reserved.</span>
-  </div>
-</div>
+  <!-- Футер -->
+  <footer id="pageFooterBar" class="w-full mt-auto shrink-0 border-t border-emerald-500/15 bg-black/45 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 text-center text-xs sm:text-sm font-medium text-gray-400 select-none">
+      Copyright © 2025-2026 <span class="text-gray-200 font-semibold">"Predictor-Pro"</span>. <span id="rightsText">Todos los derechos reservados.</span>
+    </div>
+  </footer>
 
   <script>
+    document.documentElement.classList.add('dark');
+
+    /* ==== Онлайн-индикатор (единый ключ с main.html) ==== */
     const usersEl = document.getElementById('activeUsersCount');
     const MIN_USERS = 20;
     const MAX_USERS = 80;
     const LS_KEY = 'pp_online_users_v1';
-    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
-    let saved = null;
-    try { saved = parseInt(localStorage.getItem(LS_KEY), 10); } catch(_) {}
-    let currentUsers = Number.isFinite(saved) ? clamp(saved, MIN_USERS, MAX_USERS)
-      : Math.floor(MIN_USERS + Math.random() * (MAX_USERS - MAX_USERS + 1));
+
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+    let savedUsers = null;
+    try { savedUsers = parseInt(localStorage.getItem(LS_KEY), 10); } catch (_) {}
+    let currentUsers = Number.isFinite(savedUsers)
+      ? clamp(savedUsers, MIN_USERS, MAX_USERS)
+      : Math.floor(MIN_USERS + Math.random() * (MAX_USERS - MIN_USERS + 1));
+
     usersEl.textContent = currentUsers;
-    try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch(_) {}
+    try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch (_) {}
+
     function updateUsers() {
       const step = 1 + Math.floor(Math.random() * 3);
-      const dir  = Math.random() < 0.5 ? -1 : 1;
+      const dir = Math.random() < 0.5 ? -1 : 1;
       currentUsers = clamp(currentUsers + dir * step, MIN_USERS, MAX_USERS);
       usersEl.textContent = currentUsers;
-      try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch(_) {}
+      try { localStorage.setItem(LS_KEY, String(currentUsers)); } catch (_) {}
     }
     setInterval(updateUsers, 5000);
 
+    /* ==== I18N (5 языков) ==== */
     const I18N = {
-      ar: { langName:'العربية', langTag:'ar-DZ', dir:'rtl', title:'PredictorPro – تفاح الحظ',
-        back:'رجوع', online:'متصل', ariaLang:'اختيار اللغة',
-        langCaption:'اللغة', support:'الدعم', btnGet:'احصل على التنبؤ',
-        analyzing:'يتم تحليل قاعدة البيانات', nextPrompt:'هل تريد الحصول على التنبؤ التالي؟',
-        nextBtn:'احصل على التنبؤ التالي', successRate:'نسبة النجاح',
-        unstable:'تم رصد بيانات غير مستقرة، ننصح بتثبيت الربح!',
-        faqTitle:'الأسئلة الشائعة – تفاح الحظ',
-        faqIntro1:'صفحة «تفاح الحظ» غير متوفرة حالياً بسبب الصيانة التقنية.',
-        faqIntro2:'يرجى المحاولة لاحقاً. شكراً لتفهمك!',
-        q1:'كيف تعمل التوقعات؟', a1:'نقوم بتحليل توزيع الأرباح والحالة الحالية للعبة «تفاح الحظ» لاختيار أفضل توقيت للمراهنة.',
-        q2:'ما دقة التوقعات؟', a2:'مع إدارة صحيحة لرأس المال، تتجاوز دقة توقعاتنا 80٪.',
-        resetTitle:'هل تريد إعادة ضبط سلسلة الإشارات؟',
-        resetYes:'نعم، أعد الضبط', resetNo:'لا، تابع',
-        rights:'جميع الحقوق محفوظة.', usersOnline:'المستخدمون عبر الإنترنت'
+      ar: {
+        langName: 'العربية', langTag: 'ar-DZ', dir: 'rtl',
+        title: 'PredictorPro – تفاح الحظ',
+        gameName: 'تفاح الحظ',
+        back: 'رجوع', ariaLang: 'اختيار اللغة',
+        langCaption: 'اللغة', support: 'الدعم',
+        btnGet: 'احصل على التنبؤ',
+        analyzing: 'يتم تحليل قاعدة البيانات',
+        nextPrompt: 'هل تريد الحصول على التنبؤ التالي؟',
+        nextBtn: 'احصل على التنبؤ التالي',
+        successRate: 'نسبة النجاح',
+        unstable: 'تم رصد بيانات غير مستقرة، ننصح بتثبيت الربح!',
+        faqTitle: 'الأسئلة الشائعة – تفاح الحظ',
+        faqIntro1: 'صفحة «تفاح الحظ» غير متوفرة حالياً بسبب الصيانة التقنية.',
+        faqIntro2: 'يرجى المحاولة لاحقاً. شكراً لتفهمك!',
+        q1: 'كيف تعمل التوقعات؟',
+        a1: 'نقوم بتحليل توزيع الأرباح والحالة الحالية للعبة «تفاح الحظ» لاختيار أفضل توقيت للمراهنة.',
+        q2: 'ما دقة التوقعات؟',
+        a2: 'مع إدارة صحيحة لرأس المال، تتجاوز دقة توقعاتنا 80٪.',
+        resetTitle: 'هل تريد إعادة ضبط سلسلة الإشارات؟',
+        resetYes: 'نعم، أعد الضبط', resetNo: 'لا، تابع',
+        rights: 'جميع الحقوق محفوظة.',
+        usersOnline: 'المستخدمون عبر الإنترنت'
       },
-      es: { langName:'Español', langTag:'es-PE', dir:'ltr', title:'PredictorPro – Manzana de la fortuna',
-        back:'Atrás', online:'En línea', ariaLang:'Seleccionar idioma',
-        langCaption:'Idioma', support:'Soporte', btnGet:'Obtener predicción',
-        analyzing:'Analizando la base de datos', nextPrompt:'¿Obtener la siguiente predicción?',
-        nextBtn:'Obtener la siguiente predicción', successRate:'Porcentaje de éxito',
-        unstable:'Se detectaron datos inestables, recomendamos asegurar la ganancia.',
-        faqTitle:'Preguntas frecuentes – Manzana de la fortuna',
-        faqIntro1:'La página «Manzana de la fortuna» está en mantenimiento.',
-        faqIntro2:'Vuelve a intentarlo más tarde. ¡Gracias por tu comprensión!',
-        q1:'¿Cómo funcionan las previsiones?', a1:'Analizamos la distribución de pagos...',
-        q2:'¿Qué precisión tienen?', a2:'Con una correcta gestión del bankroll...',
-        resetTitle:'¿Restablecer la serie de señales?',
-        resetYes:'Sí, restablecer', resetNo:'No, continuar',
-        rights:'Todos los derechos reservados.', usersOnline:'Usuarios en línea'
+      es: {
+        langName: 'Español', langTag: 'es-PE', dir: 'ltr',
+        title: 'PredictorPro – Manzana de la fortuna',
+        gameName: 'Apple of Fortune',
+        back: 'Atrás', ariaLang: 'Seleccionar idioma',
+        langCaption: 'Idioma', support: 'Soporte',
+        btnGet: 'Obtener predicción',
+        analyzing: 'Analizando la base de datos',
+        nextPrompt: '¿Obtener la siguiente predicción?',
+        nextBtn: 'Obtener la siguiente predicción',
+        successRate: 'Porcentaje de éxito',
+        unstable: 'Se detectaron datos inestables, recomendamos asegurar la ganancia.',
+        faqTitle: 'Preguntas frecuentes – Manzana de la fortuna',
+        faqIntro1: 'La página «Manzana de la fortuna» está en mantenimiento.',
+        faqIntro2: 'Vuelve a intentarlo más tarde. ¡Gracias por tu comprensión!',
+        q1: '¿Cómo funcionan las previsiones?',
+        a1: 'Analizamos la distribución de pagos y el estado actual del juego para elegir el mejor momento.',
+        q2: '¿Qué precisión tienen?',
+        a2: 'Con una correcta gestión del bankroll, la precisión supera el 80 %.',
+        resetTitle: '¿Restablecer la serie de señales?',
+        resetYes: 'Sí, restablecer', resetNo: 'No, continuar',
+        rights: 'Todos los derechos reservados.',
+        usersOnline: 'Usuarios en línea'
       },
-      en: { langName:'English', langTag:'en', dir:'ltr', title:'PredictorPro – Apple of Fortune',
-        back:'Back', online:'Online', ariaLang:'Select language',
-        langCaption:'Language', support:'Support', btnGet:'Get prediction',
-        analyzing:'Analyzing database', nextPrompt:'Get the next prediction?',
-        nextBtn:'Get the next prediction', successRate:'Success rate',
-        unstable:'Unstable data detected — we recommend securing profit!',
-        faqTitle:'FAQ – Apple of Fortune',
-        faqIntro1:'The “Apple of Fortune” page is currently under maintenance.',
-        faqIntro2:'Please try again later. Thanks for your understanding!',
-        q1:'How do the forecasts work?', a1:'We analyze payout distribution...',
-        q2:'How accurate are they?', a2:'With proper bankroll management...',
-        resetTitle:'Reset the signal series?',
-        resetYes:'Yes, reset', resetNo:'No, continue',
-        rights:'All rights reserved.', usersOnline:'Users online'
+      en: {
+        langName: 'English', langTag: 'en', dir: 'ltr',
+        title: 'PredictorPro – Apple of Fortune',
+        gameName: 'Apple of Fortune',
+        back: 'Back', ariaLang: 'Select language',
+        langCaption: 'Language', support: 'Support',
+        btnGet: 'Get prediction',
+        analyzing: 'Analyzing database',
+        nextPrompt: 'Get the next prediction?',
+        nextBtn: 'Get the next prediction',
+        successRate: 'Success rate',
+        unstable: 'Unstable data detected — we recommend securing profit!',
+        faqTitle: 'FAQ – Apple of Fortune',
+        faqIntro1: 'The “Apple of Fortune” page is currently under maintenance.',
+        faqIntro2: 'Please try again later. Thanks for your understanding!',
+        q1: 'How do the forecasts work?',
+        a1: 'We analyze payout distribution and current game state to pick the best timing.',
+        q2: 'How accurate are they?',
+        a2: 'With proper bankroll management, forecast accuracy exceeds 80%.',
+        resetTitle: 'Reset the signal series?',
+        resetYes: 'Yes, reset', resetNo: 'No, continue',
+        rights: 'All rights reserved.',
+        usersOnline: 'Users online'
       },
-      pl: { langName:'Polski', langTag:'pl', dir:'ltr', title:'PredictorPro – Jabłko Fortuny',
-        back:'Wstecz', online:'Online', ariaLang:'Wybierz język',
-        langCaption:'Język', support:'Wsparcie', btnGet:'Pobierz prognozę',
-        analyzing:'Analiza bazy danych', nextPrompt:'Pobrać następną prognozę?',
-        nextBtn:'Pobierz następną prognozę', successRate:'Skuteczność',
-        unstable:'Wykryto niestabilne dane — zalecamy zabezpieczyć zysk!',
-        faqTitle:'FAQ – Jabłko Fortuny',
-        faqIntro1:'Strona „Jabłko Fortuny” jest w trakcie prac serwisowych.',
-        faqIntro2:'Spróbuj ponownie później. Dziękujemy za wyrozumiałość!',
-        q1:'Jak działają prognozy?', a1:'Analizujemy rozkład wypłat...',
-        q2:'Jaka jest ich skuteczność?', a2:'Przy właściwym zarządzaniu...',
-        resetTitle:'Zresetować serię sygnałów?',
-        resetYes:'Tak, zresetuj', resetNo:'Nie, kontynuuj',
-        rights:'Wszelkie prawa zastrzeżone.', usersOnline:'Użytkownicy online'
+      pl: {
+        langName: 'Polski', langTag: 'pl', dir: 'ltr',
+        title: 'PredictorPro – Jabłko Fortuny',
+        gameName: 'Jabłko Fortuny',
+        back: 'Wstecz', ariaLang: 'Wybierz język',
+        langCaption: 'Język', support: 'Wsparcie',
+        btnGet: 'Pobierz prognozę',
+        analyzing: 'Analiza bazy danych',
+        nextPrompt: 'Pobrać następną prognozę?',
+        nextBtn: 'Pobierz następną prognozę',
+        successRate: 'Skuteczność',
+        unstable: 'Wykryto niestabilne dane — zalecamy zabezpieczyć zysk!',
+        faqTitle: 'FAQ – Jabłko Fortuny',
+        faqIntro1: 'Strona „Jabłko Fortuny” jest w trakcie prac serwisowych.',
+        faqIntro2: 'Spróbuj ponownie później. Dziękujemy za wyrozumiałość!',
+        q1: 'Jak działają prognozy?',
+        a1: 'Analizujemy rozkład wypłat oraz aktualny stan gry, aby wybrać najlepszy moment.',
+        q2: 'Jaka jest ich skuteczność?',
+        a2: 'Przy właściwym zarządzaniu bankrollem skuteczność przekracza 80%.',
+        resetTitle: 'Zresetować serię sygnałów?',
+        resetYes: 'Tak, zresetuj', resetNo: 'Nie, kontynuuj',
+        rights: 'Wszelkie prawa zastrzeżone.',
+        usersOnline: 'Użytkownicy online'
       },
-      fr: { langName:'Français', langTag:'fr', dir:'ltr', title:'PredictorPro – Pomme de la fortune',
-        back:'Retour', online:'En ligne', ariaLang:'Choisir la langue',
-        langCaption:'Langue', support:'Support', btnGet:'Obtenir la prédiction',
-        analyzing:'Analyse de la base de données', nextPrompt:'Obtenir la prédiction suivante ?',
-        nextBtn:'Obtenir la prédiction suivante', successRate:'Taux de réussite',
-        unstable:'Données instables détectées — nous conseillons de sécuriser le profit !',
-        faqTitle:'FAQ – Pomme de la fortune',
-        faqIntro1:'La page « Pomme de la fortune » est en maintenance.',
-        faqIntro2:'Veuillez réessayer plus tard. Merci de votre compréhension !',
-        q1:'Comment fonctionnent les prévisions ?', a1:'Nous analysons la distribution...',
-        q2:'Quel est leur niveau de précision ?', a2:'Avec une bonne gestion...',
-        resetTitle:'Réinitialiser la série de signaux ?',
-        resetYes:'Oui, réinitialiser', resetNo:'Non, continuer',
-        rights:'Tous droits réservés.', usersOnline:'Utilisateurs en ligne'
+      fr: {
+        langName: 'Français', langTag: 'fr', dir: 'ltr',
+        title: 'PredictorPro – Pomme de la fortune',
+        gameName: 'Pomme de la fortune',
+        back: 'Retour', ariaLang: 'Choisir la langue',
+        langCaption: 'Langue', support: 'Support',
+        btnGet: 'Obtenir la prédiction',
+        analyzing: 'Analyse de la base de données',
+        nextPrompt: 'Obtenir la prédiction suivante ?',
+        nextBtn: 'Obtenir la prédiction suivante',
+        successRate: 'Taux de réussite',
+        unstable: 'Données instables détectées — nous conseillons de sécuriser le profit !',
+        faqTitle: 'FAQ – Pomme de la fortune',
+        faqIntro1: 'La page « Pomme de la fortune » est en maintenance.',
+        faqIntro2: 'Veuillez réessayer plus tard. Merci de votre compréhension !',
+        q1: 'Comment fonctionnent les prévisions ?',
+        a1: 'Nous analysons la distribution des gains et l’état actuel du jeu pour choisir le meilleur moment.',
+        q2: 'Quel est leur niveau de précision ?',
+        a2: 'Avec une bonne gestion de bankroll, la précision dépasse 80 %.',
+        resetTitle: 'Réinitialiser la série de signaux ?',
+        resetYes: 'Oui, réinitialiser', resetNo: 'Non, continuer',
+        rights: 'Tous droits réservés.',
+        usersOnline: 'Utilisateurs en ligne'
       }
     };
 
     const htmlEl = document.documentElement;
-    const titleEl = document.getElementsByTagName('title')[0];
+    const titleEl = document.getElementById('docTitle');
     const langBtn = document.getElementById('langBtn');
     const langLbl = document.getElementById('langBtnLabel');
     const langCaptionEl = document.getElementById('langCaption');
+    const langModalTitle = document.getElementById('langModalTitle');
     const onlineTooltipEl = document.getElementById('onlineTooltip');
-    const supportLabel = document.getElementById('supportLabel');
     const supportLabelTop = document.getElementById('supportLabelTop');
+    const navBackLabel = document.getElementById('navBackLabel');
+    const gameHeading = document.getElementById('gameHeading');
+    const stepCounter = document.getElementById('stepCounter');
 
-    const aofBtn  = document.getElementById('aofBtn');
+    const aofBtn = document.getElementById('aofBtn');
     const statusBar = document.getElementById('aofStatus');
     const statusText = document.getElementById('aofStatusText');
     const statusDots = Array.from(statusBar.querySelectorAll('.dot'));
 
-    const faqBtnEl = document.getElementById('faqButton');
     const faqBtnTopEl = document.getElementById('faqButtonTop');
-    const faqPanel = document.getElementById('faqPanel');
-
     const faqTitle = document.getElementById('faqTitle');
     const faqIntro1 = document.getElementById('faqIntro1');
     const faqIntro2 = document.getElementById('faqIntro2');
@@ -1099,7 +717,7 @@
 
     const resetTitleEl = document.getElementById('resetTitle');
     const resetYesEl = document.getElementById('resetYes');
-    const resetNoEl  = document.getElementById('resetNo');
+    const resetNoEl = document.getElementById('resetNo');
 
     const langOverlay = document.getElementById('langOverlay');
     const langOverlayBg = document.getElementById('langOverlayBg');
@@ -1121,358 +739,306 @@
     const mobileFaqBtn = document.getElementById('mobileFaqBtn');
     const mobileSupportBtn = document.getElementById('mobileSupportBtn');
     const mobileLangText = document.getElementById('mobileLangText');
+    const mobileLangValue = document.getElementById('mobileLangValue');
     const mobileSupportText = document.getElementById('mobileSupportText');
 
-    let currentLang = 'ar';
+    let currentLang = 'es';
     let statusMode = 'hidden';
     let lastOutcome = null;
 
-    function setDotsVisible(show){
+    function setDotsVisible(show) {
       statusDots.forEach(d => { d.style.display = show ? 'inline-block' : 'none'; });
     }
-    function formatSuccess(d, val){
-      return `${d.successRate} ${val}%`;
-    }
-    function renderStatus(){
-      const d = I18N[currentLang] || I18N.ar;
 
-      if (statusMode === 'hidden'){
+    function applyStatusStyle(tone) {
+      statusBar.classList.remove(
+        'bg-[#0a1411]/95', 'border-emerald-400/45', 'text-emerald-200',
+        'bg-amber-950/90', 'border-amber-400/50', 'text-amber-200'
+      );
+      if (tone === 'warn') {
+        statusBar.classList.add('bg-amber-950/90', 'border-amber-400/50', 'text-amber-200');
+      } else {
+        statusBar.classList.add('bg-[#0a1411]/95', 'border-emerald-400/45', 'text-emerald-200');
+      }
+    }
+
+    function renderStatus() {
+      const d = I18N[currentLang] || I18N.es;
+
+      if (statusMode === 'hidden') {
         statusBar.classList.add('hidden');
         return;
       }
 
       statusBar.classList.remove('hidden');
 
-      if (statusMode === 'analyzing'){
+      if (statusMode === 'analyzing') {
+        applyStatusStyle('default');
         setDotsVisible(true);
         statusText.textContent = d.analyzing;
         return;
       }
 
-      if (statusMode === 'outcome'){
+      if (statusMode === 'outcome') {
         setDotsVisible(false);
-        if (lastOutcome && lastOutcome.type === 'warn') statusText.textContent = d.unstable;
-        else if (lastOutcome && lastOutcome.type === 'rate') statusText.textContent = formatSuccess(d, lastOutcome.value);
-        else statusText.textContent = '';
+        if (lastOutcome && lastOutcome.type === 'warn') {
+          applyStatusStyle('warn');
+          statusText.textContent = d.unstable;
+        } else if (lastOutcome && lastOutcome.type === 'rate') {
+          applyStatusStyle('default');
+          statusText.textContent = `${d.successRate} ${lastOutcome.value}%`;
+        } else {
+          statusText.textContent = '';
+        }
         return;
       }
 
-      if (statusMode === 'done'){
+      if (statusMode === 'done') {
+        applyStatusStyle('default');
         setDotsVisible(false);
         statusText.textContent = d.nextPrompt;
-        return;
       }
     }
 
-    function applyLang(code){
-      currentLang = (I18N[code] ? code : 'ar');
+    function applyLang(code) {
+      currentLang = I18N[code] ? code : 'es';
       const d = I18N[currentLang];
 
       htmlEl.lang = d.langTag;
-      htmlEl.dir  = d.dir;
+      htmlEl.dir = d.dir;
 
       if (titleEl) titleEl.textContent = d.title;
       if (langLbl) langLbl.textContent = d.langName;
       if (langCaptionEl) langCaptionEl.textContent = d.langCaption;
+      if (langModalTitle) langModalTitle.textContent = d.langCaption;
       if (langBtn) langBtn.setAttribute('aria-label', d.ariaLang);
 
-      if (onlineTooltipEl) onlineTooltipEl.textContent = d.usersOnline || 'Users online';
-      if (supportLabel) supportLabel.textContent = d.support;
+      if (onlineTooltipEl) onlineTooltipEl.textContent = d.usersOnline;
       if (supportLabelTop) supportLabelTop.textContent = d.support;
+      if (navBackLabel) navBackLabel.textContent = d.back;
+      if (gameHeading) gameHeading.textContent = d.gameName;
 
       if (aofBtn) aofBtn.textContent = (statusMode === 'done') ? d.nextBtn : d.btnGet;
-
       renderStatus();
 
-      if (faqTitle)  faqTitle.textContent  = d.faqTitle;
+      if (faqTitle) faqTitle.textContent = d.faqTitle;
       if (faqIntro1) faqIntro1.textContent = d.faqIntro1;
       if (faqIntro2) faqIntro2.textContent = d.faqIntro2;
-      if (faqQ1)     faqQ1.textContent     = d.q1;
-      if (faqA1)     faqA1.textContent     = d.a1;
-      if (faqQ2)     faqQ2.textContent     = d.q2;
-      if (faqA2)     faqA2.textContent     = d.a2;
+      if (faqQ1) faqQ1.textContent = d.q1;
+      if (faqA1) faqA1.textContent = d.a1;
+      if (faqQ2) faqQ2.textContent = d.q2;
+      if (faqA2) faqA2.textContent = d.a2;
 
       if (resetTitleEl) resetTitleEl.textContent = d.resetTitle;
-      if (resetYesEl)   resetYesEl.textContent   = d.resetYes;
-      if (resetNoEl)    resetNoEl.textContent    = d.resetNo;
+      if (resetYesEl) resetYesEl.textContent = d.resetYes;
+      if (resetNoEl) resetNoEl.textContent = d.resetNo;
 
       if (langBackText) langBackText.textContent = d.back;
-      if (faqBackText)  faqBackText.textContent  = d.back;
+      if (faqBackText) faqBackText.textContent = d.back;
+      if (rightsTextEl) rightsTextEl.textContent = d.rights;
 
-      if (rightsTextEl) rightsTextEl.textContent = d.rights || 'All rights reserved.';
+      if (mobileLangText) mobileLangText.textContent = d.langCaption;
+      if (mobileLangValue) mobileLangValue.textContent = d.langName;
+      if (mobileSupportText) mobileSupportText.textContent = d.support;
 
-      if (mobileLangText) mobileLangText.textContent = d.langCaption || 'Language';
-      if (mobileSupportText) mobileSupportText.textContent = d.support || 'Support';
+      langModalList.querySelectorAll('.lang-item').forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('bg-emerald-500/15', isActive);
+        btn.classList.toggle('text-emerald-300', isActive);
+        const dot = btn.querySelector('.lang-check');
+        if (dot) dot.classList.toggle('hidden', !isActive);
+      });
 
-      try { localStorage.setItem('preferredLang', currentLang); } catch(_){}
+      try { localStorage.setItem('preferredLang', currentLang); } catch (_) {}
     }
 
-    function openLangMenu(){
-      if (!langOverlay) return;
+    /* ==== Модалки и мобильное меню ==== */
+    function openLangMenu() {
       langOverlay.classList.remove('hidden');
-      if (langBtn) langBtn.setAttribute('aria-expanded','true');
+      if (langBtn) langBtn.setAttribute('aria-expanded', 'true');
     }
-    function closeLangMenu(){
-      if (!langOverlay) return;
+    function closeLangMenu() {
       langOverlay.classList.add('hidden');
-      if (langBtn) langBtn.setAttribute('aria-expanded','false');
+      if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
     }
 
     if (langBtn) {
       langBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = !langOverlay.classList.contains('hidden');
-        if (isOpen) closeLangMenu(); else openLangMenu();
+        langOverlay.classList.contains('hidden') ? openLangMenu() : closeLangMenu();
       });
     }
-
-    if (langBackBtn) {
-      langBackBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
+    langBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLangMenu(); });
+    langOverlayBg.addEventListener('click', closeLangMenu);
+    langModalList.querySelectorAll('button[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLang(btn.getAttribute('data-lang') || 'es');
         closeLangMenu();
       });
-    }
-
-    if (langOverlayBg) {
-      langOverlayBg.addEventListener('click', () => closeLangMenu());
-    }
-
-    if (langModalList) {
-      langModalList.addEventListener('click', (e) => e.stopPropagation());
-      langModalList.querySelectorAll('button[data-lang]').forEach(btn=>{
-        btn.addEventListener('click', ()=>{
-          const code = btn.getAttribute('data-lang') || 'ar';
-          applyLang(code);
-          closeLangMenu();
-        });
-      });
-    }
-
-    function openFaq(){
-      if (!faqOverlay) return;
-      faqOverlay.classList.remove('hidden');
-    }
-    function closeFaq(){
-      if (!faqOverlay) return;
-      faqOverlay.classList.add('hidden');
-    }
-    function toggleFaq(){
-      const isOpen = faqOverlay && !faqOverlay.classList.contains('hidden');
-      if (isOpen) closeFaq(); else openFaq();
-    }
-    if (faqBtnEl) faqBtnEl.addEventListener('click', (e) => { e.stopPropagation(); toggleFaq(); });
-    if (faqBtnTopEl) faqBtnTopEl.addEventListener('click', (e) => { e.stopPropagation(); toggleFaq(); });
-
-    if (faqBackBtn) faqBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeFaq(); });
-    if (faqOverlayBg) faqOverlayBg.addEventListener('click', () => closeFaq());
-    if (faqPanel) faqPanel.addEventListener('click', (e) => e.stopPropagation());
-
-    function openMobileMenu(){
-      if (!mobileMenuWrap || !mobileMenuToggle) return;
-      mobileMenuWrap.classList.add('open');
-      mobileMenuToggle.classList.add('open');
-      mobileMenuToggle.setAttribute('aria-expanded','true');
-    }
-    function closeMobileMenu(){
-      if (!mobileMenuWrap || !mobileMenuToggle) return;
-      mobileMenuWrap.classList.remove('open');
-      mobileMenuToggle.classList.remove('open');
-      mobileMenuToggle.setAttribute('aria-expanded','false');
-    }
-    function toggleMobileMenu(){
-      const isOpen = mobileMenuWrap && mobileMenuWrap.classList.contains('open');
-      if (isOpen) closeMobileMenu(); else openMobileMenu();
-    }
-
-    if (mobileMenuToggle) {
-      mobileMenuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleMobileMenu();
-      });
-    }
-    if (mobileMenuBg) mobileMenuBg.addEventListener('click', () => closeMobileMenu());
-
-    if (mobileLangBtn) {
-      mobileLangBtn.addEventListener('click', () => {
-        closeMobileMenu();
-        openLangMenu();
-      });
-    }
-    if (mobileFaqBtn) {
-      mobileFaqBtn.addEventListener('click', () => {
-        closeMobileMenu();
-        toggleFaq();
-      });
-    }
-    if (mobileSupportBtn) {
-      mobileSupportBtn.addEventListener('click', () => {
-        closeMobileMenu();
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape'){
-        closeLangMenu();
-        closeFaq();
-        closeMobileMenu();
-      }
     });
 
-    (function initLang(){
-      let code = 'ar';
-      try { const saved = localStorage.getItem('preferredLang'); if (saved && I18N[saved]) code = saved; } catch(_){}
-      applyLang(code);
+    function openFaq() { faqOverlay.classList.remove('hidden'); }
+    function closeFaq() { faqOverlay.classList.add('hidden'); }
+    if (faqBtnTopEl) faqBtnTopEl.addEventListener('click', (e) => { e.stopPropagation(); faqOverlay.classList.contains('hidden') ? openFaq() : closeFaq(); });
+    faqBackBtn.addEventListener('click', (e) => { e.stopPropagation(); closeFaq(); });
+    faqOverlayBg.addEventListener('click', closeFaq);
+
+    function openMobileMenu() {
+      mobileMenuWrap.classList.add('open');
+      mobileMenuToggle.classList.add('open');
+      mobileMenuToggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeMobileMenu() {
+      mobileMenuWrap.classList.remove('open');
+      mobileMenuToggle.classList.remove('open');
+      mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    }
+    mobileMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileMenuWrap.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+    });
+    mobileMenuBg.addEventListener('click', closeMobileMenu);
+    mobileLangBtn.addEventListener('click', () => { closeMobileMenu(); openLangMenu(); });
+    mobileFaqBtn.addEventListener('click', () => { closeMobileMenu(); openFaq(); });
+    mobileSupportBtn.addEventListener('click', closeMobileMenu);
+
+    (function syncHeaderHeight() {
+      const headerEl = document.querySelector('header');
+      if (!headerEl) return;
+      const update = () => {
+        document.documentElement.style.setProperty('--pp-header-h', headerEl.getBoundingClientRect().height + 'px');
+      };
+      window.addEventListener('resize', update);
+      requestAnimationFrame(update);
     })();
 
+    /* ==== Игровая сетка Apple of Fortune ==== */
     const aofGrid = document.getElementById('aofGrid');
-    const COLS = 6, ROWS = 10;
-    const PRED_COLS = 5;
+    const COLS = 6, ROWS = 10, PRED_COLS = 5;
 
     const COEFFS_TOP_TO_BOTTOM = [
-      'x349.68','x69.93','x27.97','x11.28','x6.71',
-      'x4.02','x2.41','x1.93','x1.54','x1.23'
+      'x349.68', 'x69.93', 'x27.97', 'x11.28', 'x6.71',
+      'x4.02', 'x2.41', 'x1.93', 'x1.54', 'x1.23'
     ];
 
-    const FRESH_IMG  = 'images/fresh%20apple.png';
+    const FRESH_IMG = 'images/fresh%20apple.png';
     const ROTTEN_IMG = 'images/rotten%20apple.png';
 
-    const matrix = Array.from({length: COLS}, () => Array(ROWS).fill(null));
+    const matrix = Array.from({ length: COLS }, () => Array(ROWS).fill(null));
 
-    function buildGrid(){
+    function buildGrid() {
       aofGrid.innerHTML = '';
       for (let r = 0; r < ROWS; r++) {
+        const rowIndexFromBottom = ROWS - 1 - r;
         for (let c = 0; c < COLS; c++) {
           const cell = document.createElement('div');
-          cell.className = 'aof-cell aof-closed';
-          cell.dataset.state = 'closed';
-
           if (c === PRED_COLS) {
-            const label = COEFFS_TOP_TO_BOTTOM[r] || '';
             cell.className = 'aof-cell aof-coeff';
-            cell.textContent = label;
+            cell.textContent = COEFFS_TOP_TO_BOTTOM[r] || '';
           } else {
-            cell.textContent = '';
+            cell.className = 'aof-cell aof-closed';
+            cell.dataset.state = 'closed';
           }
-
           aofGrid.appendChild(cell);
-          const rowIndexFromBottom = ROWS - 1 - r;
           matrix[c][rowIndexFromBottom] = cell;
         }
       }
+      highlightCurrentRow();
     }
-    buildGrid();
-
-    (function syncAofFixedStack(){
-      const root = document.documentElement;
-      const win  = document.getElementById('aofWindow');
-      const bar  = document.getElementById('aofActionsBar');
-      const headerEl = document.querySelector('header');
-      const bottomBarEl = document.getElementById('pageFooterBar');
-      if (!win || !bar || !headerEl || !bottomBarEl) return;
-
-      function update(){
-        const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
-
-        const hh = headerEl.getBoundingClientRect().height;
-        const hb = bottomBarEl.getBoundingClientRect().height;
-
-        const hw = win.getBoundingClientRect().height;
-        const ha = bar.getBoundingClientRect().height;
-
-        root.style.setProperty('--aof-window-h', hw + 'px');
-        root.style.setProperty('--pp-header-h', hh + 'px');
-
-        const gWA = rem * 1;
-        const free = window.innerHeight - (hh + hb + hw + ha + gWA);
-        const g = Math.max(0, free / 2);
-
-        root.style.setProperty('--aof-stack-top', (hh + g) + 'px');
-      }
-
-      window.addEventListener('resize', update);
-      requestAnimationFrame(update);
-      setTimeout(update, 0);
-    })();
 
     let currentRow = 0;
     let busy = false;
     let analyzingRow = null;
 
-    function shakeRow(row){
-      for (let c = 0; c < PRED_COLS; c++){
-        const cell = matrix[c][row];
+    function highlightCurrentRow() {
+      stepCounter.textContent = `${currentRow} / ${ROWS}`;
+      for (let r = 0; r < ROWS; r++) {
+        const coeffCell = matrix[PRED_COLS][r];
+        if (coeffCell) {
+          coeffCell.classList.toggle('is-current', r === currentRow && currentRow < ROWS);
+        }
+        for (let c = 0; c < PRED_COLS; c++) {
+          const cell = matrix[c][r];
+          if (cell && cell.dataset.state === 'closed') {
+            cell.classList.toggle('aof-active-row', r === currentRow && currentRow < ROWS);
+          }
+        }
+      }
+    }
 
+    buildGrid();
+
+    function shakeRow(row) {
+      for (let c = 0; c < PRED_COLS; c++) {
+        const cell = matrix[c][row];
         const onEnd = () => {
           cell.classList.remove('aof-shake');
-
           if (statusMode === 'analyzing' && analyzingRow === row) {
             void cell.offsetWidth;
             cell.classList.add('aof-shake');
-            cell.addEventListener('animationend', onEnd, { once:true });
+            cell.addEventListener('animationend', onEnd, { once: true });
           }
         };
-
         cell.classList.add('aof-shake');
-        cell.addEventListener('animationend', onEnd, { once:true });
+        cell.addEventListener('animationend', onEnd, { once: true });
       }
     }
-    function revealRow(row){
+
+    function revealRow(row) {
       const goodCol = Math.floor(Math.random() * PRED_COLS);
-      for (let c = 0; c < PRED_COLS; c++){
+      for (let c = 0; c < PRED_COLS; c++) {
         const cell = matrix[c][row];
         const isGood = (c === goodCol);
-
-        cell.className = 'aof-cell ' + (isGood ? 'aof-fresh' : 'aof-rotten');
-        if (isGood) cell.classList.add('aof-crack');
-
+        cell.dataset.state = isGood ? 'fresh' : 'rotten';
+        cell.className = 'aof-cell ' + (isGood ? 'aof-fresh aof-crack' : 'aof-rotten');
         cell.innerHTML =
-          `<img src="${isGood ? FRESH_IMG : ROTTEN_IMG}" alt="${isGood ? 'fresh' : 'rotten'}"
-                class="w-[85%] h-[85%] object-contain select-none pointer-events-none">`;
-
-        if (isGood) cell.addEventListener('animationend', () => cell.classList.remove('aof-crack'), { once:true });
+          `<img src="${isGood ? FRESH_IMG : ROTTEN_IMG}" alt="${isGood ? 'fresh' : 'rotten'}" class="w-[82%] h-[82%] object-contain select-none pointer-events-none">`;
+        if (isGood) {
+          cell.addEventListener('animationend', () => cell.classList.remove('aof-crack'), { once: true });
+        }
       }
     }
 
-    function rnd1(min, max){
+    function rnd1(min, max) {
       return (min + Math.random() * (max - min)).toFixed(1);
     }
-    function outcomeForSignal(n){
-      if (n === 1) return { type:'rate', value: rnd1(96.4, 98.6) };
-      if (n === 2) return { type:'rate', value: rnd1(94.2, 96.3) };
-      if (n === 3) return { type:'rate', value: rnd1(91.8, 92.1) };
-      if (n === 4) return (Math.random() < 0.25) ? { type:'warn' } : { type:'rate', value: rnd1(84.1, 92.0) };
-      if (n === 5) return (Math.random() < 0.50) ? { type:'warn' } : { type:'rate', value: rnd1(78.3, 84.0) };
-      if (n === 6) return (Math.random() < 0.75) ? { type:'warn' } : { type:'rate', value: rnd1(73.5, 78.2) };
-      if (n === 7) return (Math.random() < 0.85) ? { type:'warn' } : { type:'rate', value: rnd1(67.5, 73.4) };
-      if (n === 8) return (Math.random() < 0.95) ? { type:'warn' } : { type:'rate', value: rnd1(60.7, 67.4) };
-      if (n === 9) return (Math.random() < 0.98) ? { type:'warn' } : { type:'rate', value: rnd1(52.3, 60.6) };
-      if (n === 10) return (Math.random() < 0.9999) ? { type:'warn' } : { type:'rate', value: rnd1(41.4, 52.2) };
-      return { type:'warn' };
+
+    function outcomeForSignal(n) {
+      if (n === 1) return { type: 'rate', value: rnd1(96.4, 98.6) };
+      if (n === 2) return { type: 'rate', value: rnd1(94.2, 96.3) };
+      if (n === 3) return { type: 'rate', value: rnd1(91.8, 92.1) };
+      if (n === 4) return (Math.random() < 0.25) ? { type: 'warn' } : { type: 'rate', value: rnd1(84.1, 92.0) };
+      if (n === 5) return (Math.random() < 0.50) ? { type: 'warn' } : { type: 'rate', value: rnd1(78.3, 84.0) };
+      if (n === 6) return (Math.random() < 0.75) ? { type: 'warn' } : { type: 'rate', value: rnd1(73.5, 78.2) };
+      if (n === 7) return (Math.random() < 0.85) ? { type: 'warn' } : { type: 'rate', value: rnd1(67.5, 73.4) };
+      if (n === 8) return (Math.random() < 0.95) ? { type: 'warn' } : { type: 'rate', value: rnd1(60.7, 67.4) };
+      if (n === 9) return (Math.random() < 0.98) ? { type: 'warn' } : { type: 'rate', value: rnd1(52.3, 60.6) };
+      if (n === 10) return (Math.random() < 0.9999) ? { type: 'warn' } : { type: 'rate', value: rnd1(41.4, 52.2) };
+      return { type: 'warn' };
     }
 
-    function setStatus(mode, outcome){
+    function setStatus(mode, outcome) {
       statusMode = mode;
       if (mode === 'outcome') lastOutcome = outcome || null;
       renderStatus();
-
-      const d = I18N[currentLang] || I18N.ar;
+      const d = I18N[currentLang] || I18N.es;
       if (aofBtn) aofBtn.textContent = (statusMode === 'done') ? d.nextBtn : d.btnGet;
     }
 
     const ANALYZE_MS = 5000;
-    const TEXT_MS    = 5000;
+    const TEXT_MS = 5000;
     let tAnalyze = null;
-    let tText    = null;
+    let tText = null;
 
-    function resetBoard(){
+    function resetBoard() {
       if (tAnalyze) { clearTimeout(tAnalyze); tAnalyze = null; }
-      if (tText)    { clearTimeout(tText);    tText = null; }
-
+      if (tText) { clearTimeout(tText); tText = null; }
       analyzingRow = null;
 
-      for (let r = 0; r < ROWS; r++){
-        for (let c = 0; c < PRED_COLS; c++){
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < PRED_COLS; c++) {
           const cell = matrix[c][r];
+          cell.dataset.state = 'closed';
           cell.className = 'aof-cell aof-closed';
           cell.textContent = '';
         }
@@ -1481,77 +1047,78 @@
       busy = false;
       lastOutcome = null;
       setStatus('hidden');
+      highlightCurrentRow();
 
-      const d = I18N[currentLang] || I18N.ar;
+      const d = I18N[currentLang] || I18N.es;
       aofBtn.disabled = false;
-      aofBtn.classList.remove('opacity-50','cursor-not-allowed');
       aofBtn.textContent = d.btnGet;
     }
 
     aofBtn.addEventListener('click', () => {
       if (busy) return;
-
-      if (currentRow >= ROWS) {
-        resetBoard();
-      }
+      if (currentRow >= ROWS) resetBoard();
 
       if (tAnalyze) { clearTimeout(tAnalyze); tAnalyze = null; }
-      if (tText)    { clearTimeout(tText);    tText = null; }
+      if (tText) { clearTimeout(tText); tText = null; }
 
       busy = true;
       aofBtn.disabled = true;
-      aofBtn.classList.add('opacity-50','cursor-not-allowed');
 
       const stepNo = currentRow + 1;
-
       setStatus('analyzing');
       analyzingRow = currentRow;
       shakeRow(currentRow);
 
       tAnalyze = setTimeout(() => {
         analyzingRow = null;
-
         revealRow(currentRow);
         currentRow += 1;
+        highlightCurrentRow();
 
         const out = outcomeForSignal(stepNo);
         setStatus('outcome', out);
 
         tText = setTimeout(() => {
           setStatus('hidden');
-
           busy = false;
           aofBtn.disabled = false;
-          aofBtn.classList.remove('opacity-50','cursor-not-allowed');
-
-          if (currentRow >= ROWS) {
-            setStatus('done');
-          }
+          if (currentRow >= ROWS) setStatus('done');
         }, TEXT_MS);
-
       }, ANALYZE_MS);
     });
 
+    /* ==== Подтверждение сброса ==== */
     const resetBtn = document.getElementById('aofReset');
     const resetConfirm = document.getElementById('resetConfirm');
+    const resetConfirmBg = document.getElementById('resetConfirmBg');
     const resetYes = document.getElementById('resetYes');
-    const resetNo  = document.getElementById('resetNo');
+    const resetNo = document.getElementById('resetNo');
 
-    function openResetConfirm(){ resetConfirm.classList.remove('hidden'); }
-    function closeResetConfirm(){ resetConfirm.classList.add('hidden'); }
+    function openResetConfirm() { resetConfirm.classList.remove('hidden'); }
+    function closeResetConfirm() { resetConfirm.classList.add('hidden'); }
 
     resetBtn.addEventListener('click', openResetConfirm);
+    resetConfirmBg.addEventListener('click', closeResetConfirm);
+    resetYes.addEventListener('click', () => { closeResetConfirm(); resetBoard(); });
+    resetNo.addEventListener('click', closeResetConfirm);
 
-    resetYes.addEventListener('click', () => {
-      closeResetConfirm();
-      resetBoard();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLangMenu();
+        closeFaq();
+        closeMobileMenu();
+        closeResetConfirm();
+      }
     });
 
-    resetNo.addEventListener('click', () => {
-      closeResetConfirm();
-    });
+    (function initLang() {
+      let code = 'es';
+      try {
+        const saved = localStorage.getItem('preferredLang');
+        if (saved && I18N[saved]) code = saved;
+      } catch (_) {}
+      applyLang(code);
+    })();
   </script>
 </body>
 </html>
-
-
